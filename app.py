@@ -1,0 +1,404 @@
+import os, secrets, hashlib, hmac, json, re, io
+from pathlib import Path
+from intelligence import extract
+import time
+from database import connect, ensure_expiration, DuplicateAccount, PostgresConnection
+from fastapi import FastAPI, HTTPException, Request, UploadFile, File, Form
+from fastapi.responses import FileResponse, StreamingResponse, Response
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+import qrcode
+ROOT=Path(__file__).parent
+DATA=Path(os.getenv('HEARTSTRINGS_DATA',str(ROOT/'data')))
+DATA.mkdir(parents=True,exist_ok=True)
+app=FastAPI(title='HeartStrings',version='0.18.0')
+@app.middleware('http')
+async def privacy_headers(request, call_next):
+    response = await call_next(request)
+    response.headers['Referrer-Policy'] = 'no-referrer'
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'DENY'
+    if request.url.path.startswith('/api/'):
+        response.headers['Cache-Control'] = 'private, no-store'
+        response.headers['X-Content-Type-Options'] = 'nosniff'
+    return response
+
+def db():
+    return connect(DATA)
+with db() as c:
+    c.executescript('''CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,email TEXT UNIQUE,password TEXT); CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,user_id TEXT REFERENCES users(id)); CREATE TABLE IF NOT EXISTS stories(id TEXT PRIMARY KEY,owner TEXT REFERENCES users(id),name TEXT,relation TEXT,public INTEGER DEFAULT 0); CREATE TABLE IF NOT EXISTS members(story TEXT REFERENCES stories(id),user_id TEXT REFERENCES users(id),PRIMARY KEY(story,user_id)); CREATE TABLE IF NOT EXISTS invites(token TEXT PRIMARY KEY,story TEXT REFERENCES stories(id)); CREATE TABLE IF NOT EXISTS memories(id TEXT PRIMARY KEY,story TEXT REFERENCES stories(id),author TEXT REFERENCES users(id),kind TEXT,body TEXT,approved INTEGER DEFAULT 0); CREATE TABLE IF NOT EXISTS media(id TEXT PRIMARY KEY,story TEXT REFERENCES stories(id),author TEXT REFERENCES users(id),name TEXT,mime TEXT,approved INTEGER DEFAULT 0);''')
+with db() as c:
+    ensure_expiration(c, 'sessions')
+    ensure_expiration(c, 'invites')
+    c.execute('CREATE TABLE IF NOT EXISTS fact_reviews(story TEXT, source TEXT, field TEXT, value TEXT, accepted INTEGER, PRIMARY KEY(story,source,field,value))')
+with db() as c:
+    c.execute("CREATE TABLE IF NOT EXISTS interviews(story TEXT REFERENCES stories(id), participant TEXT REFERENCES users(id), skipped TEXT NOT NULL DEFAULT '[]', revision INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(story,participant))")
+    c.execute("CREATE TABLE IF NOT EXISTS interview_turns(story TEXT, participant TEXT, revision INTEGER, field TEXT, memory TEXT, PRIMARY KEY(story,participant,revision))")
+with db() as c:
+    if isinstance(c, PostgresConnection):
+        c.execute("CREATE TABLE IF NOT EXISTS media_candidates(id TEXT PRIMARY KEY, story TEXT, media TEXT, locator TEXT, body TEXT, memory TEXT)")
+        # PostgreSQL B-tree entries cannot index arbitrary 20k-character text directly.
+        c.execute("CREATE UNIQUE INDEX IF NOT EXISTS media_candidate_dedup ON media_candidates(media,locator,md5(body))")
+    else:
+        c.execute("CREATE TABLE IF NOT EXISTS media_candidates(id TEXT PRIMARY KEY, story TEXT, media TEXT, locator TEXT, body TEXT, memory TEXT, UNIQUE(media,locator,body))")
+if os.getenv('HEARTSTRINGS_PERSIST_VECTORS') == '1':
+    if not os.getenv('HEARTSTRINGS_DATABASE_URL'):
+        raise RuntimeError('Persistent vectors require HEARTSTRINGS_DATABASE_URL')
+    from vector_store import setup
+    with db() as c:
+        setup(c)
+def uid(): return secrets.token_urlsafe(18)
+def digest(x): return hashlib.sha256(x.encode()).hexdigest()
+def password(p,s): return hashlib.scrypt(p.encode(),salt=bytes.fromhex(s),n=16384,r=8,p=1).hex()
+def user(r):
+    auth=r.headers.get('Authorization','')
+    if not auth.startswith('Bearer ') or not auth[7:]: raise HTTPException(401,'Sign in required')
+    token=auth[7:]
+    with db() as c: row=c.execute('SELECT user_id FROM sessions WHERE token=? AND expires>?',(digest(token),int(time.time()))).fetchone()
+    if not row: raise HTTPException(401,'Sign in required')
+    return row[0]
+def access(c,s,u=None,write=False,owner=False):
+    row=c.execute('SELECT * FROM stories WHERE id=?',(s,)).fetchone()
+    if not row: raise HTTPException(404,'Story not found')
+    if row['owner']==u: return row
+    if not owner and u and c.execute('SELECT 1 FROM members WHERE story=? AND user_id=?',(s,u)).fetchone(): return row
+    if not owner and not write and row['public']: return row
+    raise HTTPException(404,'Story not found')
+def optional(r):
+    return user(r) if r.headers.get('Authorization') else None
+class Credentials(BaseModel):
+    email:str=Field(min_length=3,max_length=254); password:str=Field(min_length=10,max_length=128)
+class Story(BaseModel):
+    name:str=Field(min_length=1,max_length=120); relation:str=Field(default='',max_length=80)
+class Memory(BaseModel):
+    body:str=Field(min_length=1,max_length=20000); kind:str='memory'
+class Question(BaseModel):
+    question:str=Field(min_length=1,max_length=1000)
+    previous_question:str|None=Field(default=None,max_length=1000)
+class Publish(BaseModel): public:bool
+@app.post('/api/register')
+def register(v:Credentials):
+    s=secrets.token_hex(16); u=uid()
+    try:
+        with db() as c: c.execute('INSERT INTO users VALUES(?,?,?)',(u,v.email.lower().strip(),s+':'+password(v.password,s)))
+    except DuplicateAccount: raise HTTPException(409,'Account exists')
+    return login(v)
+@app.post('/api/login')
+def login(v:Credentials):
+    with db() as c:
+        row=c.execute('SELECT * FROM users WHERE email=?',(v.email.lower().strip(),)).fetchone()
+        if not row: raise HTTPException(401,'Invalid credentials')
+        s,p=row['password'].split(':')
+        if not hmac.compare_digest(password(v.password,s),p): raise HTTPException(401,'Invalid credentials')
+        t=uid(); c.execute('INSERT INTO sessions(token,user_id,expires) VALUES(?,?,?)',(digest(t),row['id'],int(time.time())+86400))
+    return {'token':t}
+@app.post('/api/logout')
+def logout(r:Request):
+    user(r)
+    with db() as c: c.execute('DELETE FROM sessions WHERE token=?',(digest(r.headers['Authorization'].removeprefix('Bearer ')),))
+    return {'ok':True}
+@app.get('/api/stories')
+def stories(r:Request):
+    u=user(r)
+    with db() as c: return [dict(x) for x in c.execute('SELECT * FROM stories WHERE owner=? OR id IN (SELECT story FROM members WHERE user_id=?)',(u,u))]
+@app.post('/api/stories')
+def create(v:Story,r:Request):
+    u=user(r); s=uid()
+    with db() as c: c.execute('INSERT INTO stories VALUES(?,?,?,?,0)',(s,u,v.name,v.relation))
+    return {'id':s}
+@app.get('/api/stories/{s}')
+def get(s:str,r:Request):
+    u=optional(r)
+    with db() as c:
+        row=access(c,s,u); own=row['owner']==u
+        contributor=bool(own or (u and c.execute('SELECT 1 FROM members WHERE story=? AND user_id=?',(s,u)).fetchone()))
+        viewer=u if contributor else None
+        return {'id':s,'name':row['name'],'relation':row['relation'],'public':bool(row['public']),'owner':own,'can_contribute':contributor,'memories':[dict(x) for x in c.execute('SELECT id,kind,body,approved FROM memories WHERE story=? AND (author=? OR (kind!=\'letter\' AND (approved=1 OR ?)))',(s,viewer,own))],'media':[dict(x) for x in c.execute('SELECT id,name,mime,approved FROM media WHERE story=? AND (approved=1 OR author=? OR ?)',(s,viewer,own))]}
+@app.post('/api/stories/{s}/memories')
+def add(s:str,v:Memory,r:Request):
+    u=user(r); m=uid()
+    if v.kind not in ('memory','tribute','interview','timeline','letter'): raise HTTPException(422,'Invalid kind')
+    with db() as c:
+        row=access(c,s,u,write=True); c.execute('INSERT INTO memories VALUES(?,?,?,?,?,?)',(m,s,u,v.kind,v.body,int(row['owner']==u and v.kind!='letter')))
+    return {'id':m}
+@app.post('/api/stories/{s}/approve/{m}')
+def approve(s:str,m:str,r:Request):
+    with db() as c:
+        access(c,s,user(r),owner=True); c.execute('UPDATE memories SET approved=1 WHERE story=? AND id=? AND kind!=\'letter\'',(s,m)); c.execute('UPDATE media SET approved=1 WHERE story=? AND id=?',(s,m))
+    return {'ok':True}
+@app.post('/api/stories/{s}/publish')
+def publish(s:str,v:Publish,r:Request):
+    with db() as c: access(c,s,user(r),owner=True); c.execute('UPDATE stories SET public=? WHERE id=?',(int(v.public),s))
+    return {'public':v.public}
+@app.post('/api/stories/{s}/invite')
+def invite(s:str,r:Request):
+    t=uid()
+    with db() as c: access(c,s,user(r),owner=True); c.execute('INSERT INTO invites(token,story,expires) VALUES(?,?,?)',(digest(t),s,int(time.time())+7*86400))
+    return {'token':t,'expires_in_seconds':7*86400}
+@app.get('/api/stories/{s}/collaboration')
+def collaboration(s:str,r:Request):
+    with db() as c:
+        access(c,s,user(r),owner=True)
+        return {'members':[dict(x) for x in c.execute('SELECT users.id,users.email FROM members JOIN users ON users.id=members.user_id WHERE members.story=? ORDER BY users.email',(s,))], 'pending_invites':c.execute('SELECT COUNT(*) FROM invites WHERE story=? AND expires>?',(s,int(time.time()))).fetchone()[0]}
+@app.delete('/api/stories/{s}/members/{member}')
+def revoke_member(s:str,member:str,r:Request):
+    with db() as c:
+        access(c,s,user(r),owner=True)
+        c.execute('DELETE FROM members WHERE story=? AND user_id=?',(s,member))
+    return {'ok':True}
+@app.delete('/api/stories/{s}/invites')
+def revoke_invites(s:str,r:Request):
+    with db() as c:
+        access(c,s,user(r),owner=True)
+        c.execute('DELETE FROM invites WHERE story=?',(s,))
+    return {'ok':True}
+@app.post('/api/join/{t}')
+def join(t:str,r:Request):
+    u=user(r)
+    with db() as c:
+        c.execute('BEGIN IMMEDIATE'); row=c.execute('SELECT story FROM invites WHERE token=? AND expires>?',(digest(t),int(time.time()))).fetchone()
+        if not row: raise HTTPException(404,'Invalid invitation')
+        c.execute('INSERT INTO members VALUES(?,?) ON CONFLICT(story,user_id) DO NOTHING',(row[0],u)); c.execute('DELETE FROM invites WHERE token=?',(digest(t),))
+    return {'id':row[0]}
+@app.post('/api/stories/{s}/media')
+async def upload(s:str,r:Request,file:UploadFile=File(...)):
+    u=user(r); m=uid(); mime=file.content_type or ''
+    allowed={'image/jpeg','image/png','image/webp','audio/mpeg','audio/wav','audio/webm','audio/mp4','video/mp4','video/webm','application/pdf'}
+    if mime not in allowed: raise HTTPException(415,'Unsupported media')
+    with db() as c: row=access(c,s,u,write=True)
+    content=await file.read(25*1024*1024+1)
+    if not content: raise HTTPException(422,'Empty media file')
+    if len(content)>25*1024*1024: raise HTTPException(413,'Maximum 25 MB')
+    try:
+        with db() as c:
+            c.execute('BEGIN IMMEDIATE')
+            row=access(c,s,u,write=True)
+            (DATA/m).write_bytes(content)
+            c.execute('INSERT INTO media VALUES(?,?,?,?,?,?)',(m,s,u,Path(file.filename or 'media').name,mime,int(row['owner']==u)))
+    except Exception:
+        (DATA/m).unlink(missing_ok=True)
+        raise
+    return {'id':m}
+@app.get('/api/stories/{s}/media/{m}')
+def media(s:str,m:str,r:Request):
+    u=optional(r)
+    with db() as c:
+        row=access(c,s,u); f=c.execute('SELECT * FROM media WHERE story=? AND id=?',(s,m)).fetchone()
+        member=bool(u and c.execute('SELECT 1 FROM members WHERE story=? AND user_id=?',(s,u)).fetchone())
+        if not f or not (f['approved'] or (member and f['author']==u) or row['owner']==u): raise HTTPException(404,'Media not found')
+    return FileResponse(DATA/m,media_type=f['mime'],headers={'X-Content-Type-Options':'nosniff','Cache-Control':'private, no-store','Content-Security-Policy':"default-src 'none'; sandbox"})
+@app.get('/api/stories/{s}/qr')
+def qr(s:str,r:Request):
+    with db() as c: access(c,s,optional(r))
+    base=os.getenv('PUBLIC_BASE_URL',str(r.base_url).rstrip('/')); b=io.BytesIO(); qrcode.make(base+'/?story='+s).save(b,format='PNG'); return Response(b.getvalue(),media_type='image/png')
+@app.get('/api/stories/{s}/export')
+def export(s:str,r:Request):
+    import zipfile
+    u=user(r); b=io.BytesIO()
+    with db() as c:
+        access(c,s,u,owner=True); data=get(s,r)
+        with zipfile.ZipFile(b,'w',zipfile.ZIP_DEFLATED) as z:
+            z.writestr('story.json',json.dumps(data,indent=2));
+            for f in data['media']: z.write(DATA/f['id'],'media/'+f['id'])
+    return Response(b.getvalue(),media_type='application/zip',headers={'Content-Disposition':'attachment; filename=story.zip'})
+def corpus(c,s): return [dict(x) for x in c.execute("SELECT m.id,m.body,m.kind,mc.media AS media_id,mc.locator,it.field AS interview_field FROM memories m LEFT JOIN media_candidates mc ON mc.memory=m.id LEFT JOIN interview_turns it ON it.memory=m.id WHERE m.story=? AND m.approved=1 AND m.kind!='letter'",(s,))]
+from memory_assistant import answer as memory_answer
+
+@app.post('/api/stories/{s}/ask')
+def ask(s:str,v:Question,r:Request):
+    with db() as c:
+        access(c,s,optional(r)); docs=corpus(c,s)
+    return memory_answer(v.question,docs,archive=s)
+
+@app.post('/api/stories/{s}/companion')
+def companion(s:str,v:Question,r:Request):
+    # External generation is never invoked by a public memorial read.
+    with db() as c:
+        access(c,s,user(r),write=True); docs=corpus(c,s)
+    from conversation import resolve
+    query, clarification=resolve(v.question,v.previous_question)
+    if clarification:
+        return {'answer':clarification,'sources':[],'evidence':[],'mode':'clarification','answerability':'needs_clarification','warning':None,'notice':'No archive facts were inferred.','resolved_question':None}
+    return dict(memory_answer(query,docs,use_local_model=True,archive=s),resolved_question=query)
+
+@app.get('/api/stories/{s}/guide')
+def guide(s:str,r:Request):
+    with db() as c: access(c,s,user(r),write=True); docs=corpus(c,s)
+    text=' '.join(d['body'] for d in docs).lower(); fields={'birth':r'\bborn\b|birth','career':r'teacher|worked|career|profession','family':r'married|children|family','interests':r'loved|hobby|favorite','qualities':r'kind|generous|patient|personality'}
+    questions={'birth':'Where and when were they born?','career':'What did they do for work or study?','family':'Who were the important people in their life?','interests':'What did they enjoy doing?','qualities':'What qualities made them special?'}
+    missing=[k for k,p in fields.items() if not re.search(p,text)]; q=[questions[k] for k in missing] or ['What is a memory you hope future generations will know?']; generated=None
+    return {'missing':missing,'question':generated or q[0],'mode':'llm' if generated else 'heuristic'}
+@app.get('/api/stories/{s}/biography')
+def bio(s:str,r:Request):
+    # Public reads never transmit archive content to an external provider.
+    from biography import build_biography
+    with db() as c:
+        access(c,s,optional(r)); docs=corpus(c,s)
+        return build_biography(docs,reviewed_facts(c,s,docs))
+class FactReview(BaseModel):
+    source_id:str
+    field:str
+    value:str
+    accepted:bool
+@app.get('/api/stories/{s}/intelligence')
+def intelligence(s:str,r:Request):
+    with db() as c:
+        access(c,s,user(r),write=True)
+        return reviewed_facts(c,s,corpus(c,s))
+@app.post('/api/stories/{s}/intelligence/review')
+def review_fact(s:str,v:FactReview,r:Request):
+    with db() as c:
+        access(c,s,user(r),owner=True)
+        if not any((f['source_id'],f['field'],f['value'])==(v.source_id,v.field,v.value) for f in extract(corpus(c,s))['facts']):raise HTTPException(404,'Candidate not found')
+        c.execute('INSERT INTO fact_reviews VALUES(?,?,?,?,?) ON CONFLICT(story,source,field,value) DO UPDATE SET accepted=excluded.accepted',(s,v.source_id,v.field,v.value,int(v.accepted)))
+    return {'ok':True}
+
+@app.get('/api/stories/{s}/graph')
+def graph(s:str,r:Request):
+    from memory_graph import build_graph
+    with db() as c:
+        row=access(c,s,user(r),write=True)
+        docs=corpus(c,s)
+    return build_graph(s,row['name'],intelligence(s,r)['facts'],docs)
+
+@app.get('/api/stories/{s}/media/{m}/scenes')
+def video_scenes(s:str,m:str,r:Request):
+    from video_index import index_scenes
+    with db() as c:
+        access(c,s,user(r),owner=True)
+        f=c.execute('SELECT * FROM media WHERE story=? AND id=? AND approved=1',(s,m)).fetchone()
+        if not f: raise HTTPException(404,'Approved media not found')
+        if not f['mime'].startswith('video/'): raise HTTPException(422,'Video required')
+    try:
+        return index_scenes(DATA/m)
+    except ImportError:
+        raise HTTPException(503,'Install optional vision dependencies')
+    except Exception:
+        raise HTTPException(422,'Video indexing failed')
+
+@app.post('/api/stories/{s}/media/{m}/extract')
+def extract_media(s:str,m:str,r:Request):
+    from media_intelligence import process
+    u=user(r)
+    with db() as c:
+        access(c,s,u,owner=True)
+        f=c.execute('SELECT * FROM media WHERE story=? AND id=? AND approved=1',(s,m)).fetchone()
+        if not f: raise HTTPException(404,'Approved media not found')
+    try:
+        segments=process(DATA/m,f['mime'])
+    except (ImportError,KeyError):
+        raise HTTPException(503,'Install optional media dependencies and configure a local model')
+    except Exception:
+        raise HTTPException(422,'Media extraction failed')
+    # Return candidates only: explicit human approval is required before indexing.
+    with db() as c:
+        access(c,s,u,owner=True)
+        if not c.execute('SELECT 1 FROM media WHERE story=? AND id=? AND approved=1',(s,m)).fetchone(): raise HTTPException(404,'Approved media not found')
+        for seg in segments:
+            c.execute('INSERT INTO media_candidates VALUES(?,?,?,?,?,NULL) ON CONFLICT DO NOTHING',(uid(),s,m,seg['locator'],seg['text']))
+            if not c.execute('SELECT 1 FROM media_candidates WHERE media=? AND locator=? AND body=?',(m,seg['locator'],seg['text'])).fetchone():
+                raise HTTPException(409,'Media candidate deduplication conflict')
+        candidates=[dict(x) for x in c.execute('SELECT id,locator,body AS text,memory FROM media_candidates WHERE story=? AND media=?',(s,m))]
+    return {'media_id':m,'segments':candidates,'status':'review_required'}
+
+@app.get('/api/stories/{s}/media/{m}/candidates')
+def media_candidates(s:str,m:str,r:Request):
+    with db() as c:
+        access(c,s,user(r),owner=True)
+        return [dict(x) for x in c.execute('SELECT id,locator,body AS text,memory FROM media_candidates WHERE story=? AND media=?',(s,m))]
+
+@app.post('/api/stories/{s}/media/{m}/candidates/{candidate}/accept')
+def accept_candidate(s:str,m:str,candidate:str,r:Request):
+    u=user(r)
+    with db() as c:
+        c.execute('BEGIN IMMEDIATE')
+        access(c,s,u,owner=True)
+        row=c.execute('SELECT * FROM media_candidates WHERE story=? AND media=? AND id=?',(s,m,candidate)).fetchone()
+        if not row: raise HTTPException(404,'Candidate not found')
+        if row['memory']: return {'id':row['memory']}
+        mid=uid()
+        c.execute('INSERT INTO memories VALUES(?,?,?,?,?,1)',(mid,s,u,'memory',row['body']))
+        c.execute('UPDATE media_candidates SET memory=? WHERE id=?',(mid,candidate))
+        return {'id':mid}
+
+class InterviewTurn(BaseModel):
+    revision:int=Field(ge=0)
+    field:str|None=None
+    answer:str=Field(default='',max_length=20000)
+    skip:bool=False
+
+def reviewed_facts(c,s,docs):
+    result=extract(docs)
+    reviews={(x['source'],x['field'],x['value']):x['accepted'] for x in c.execute('SELECT * FROM fact_reviews WHERE story=?',(s,))}
+    for f in result['facts']:
+        v=reviews.get((f['source_id'],f['field'],f['value']))
+        if v is not None: f['status']='confirmed' if v else 'rejected'
+    result['conflicts'] = [dict(x,candidates=[f for f in x['candidates'] if f['status']!='rejected']) for x in result['conflicts']]
+    result['conflicts'] = [x for x in result['conflicts'] if len({f['value'].casefold() for f in x['candidates']})>1]
+    return result
+
+def interview_state(c,s,u):
+    from interview import plan, enrich
+    row=c.execute('SELECT * FROM interviews WHERE story=? AND participant=?',(s,u)).fetchone()
+    skipped=json.loads(row['skipped']) if row else []
+    revision=row['revision'] if row else 0
+    docs=[dict(x) for x in c.execute("SELECT m.id,m.body,m.kind,it.field AS interview_field FROM memories m LEFT JOIN interview_turns it ON it.memory=m.id WHERE m.story=? AND m.kind!='letter' AND (m.approved=1 OR m.author=?)",(s,u))]
+    result=reviewed_facts(c,s,docs)
+    history=[dict(x) for x in c.execute('SELECT it.revision,it.field,m.body AS answer FROM interview_turns it LEFT JOIN memories m ON m.id=it.memory WHERE it.story=? AND it.participant=? ORDER BY it.revision DESC LIMIT 50',(s,u))]
+    history.reverse()
+    state=dict(plan(docs,skipped,result),revision=revision,skipped=skipped,mode='deterministic interview planner')
+    return enrich(state,history,result['facts'])
+
+@app.get('/api/stories/{s}/interview')
+def interview_get(s:str,r:Request):
+    u=user(r)
+    with db() as c:
+        access(c,s,u,write=True)
+        state=interview_state(c,s,u)
+    from interview import model_plan
+    return model_plan(state)
+
+@app.post('/api/stories/{s}/interview')
+def interview_turn(s:str,v:InterviewTurn,r:Request):
+    u=user(r)
+    if v.skip == bool(v.answer.strip()): raise HTTPException(422,'Provide an answer or skip, not both')
+    with db() as c:
+        c.execute('BEGIN IMMEDIATE')
+        row=access(c,s,u,write=True)
+        state=interview_state(c,s,u)
+        if state['revision']!=v.revision or (v.field is not None and v.field!=state['field']): raise HTTPException(409,'Interview changed; refresh before answering')
+        if state['complete']: raise HTTPException(409,'Interview complete')
+        skipped=state['skipped']; m=None
+        if v.skip: skipped.append(state['field'])
+        else:
+            m=uid()
+            c.execute('INSERT INTO memories VALUES(?,?,?,?,?,?)',(m,s,u,'interview',v.answer.strip(),int(row['owner']==u)))
+        c.execute('INSERT INTO interviews VALUES(?,?,?,?) ON CONFLICT(story,participant) DO UPDATE SET skipped=excluded.skipped, revision=excluded.revision',(s,u,json.dumps(skipped),v.revision+1))
+        c.execute('INSERT INTO interview_turns VALUES(?,?,?,?,?)',(s,u,v.revision,state['field'],m))
+        updated=interview_state(c,s,u)
+    from interview import model_plan
+    return model_plan(updated)
+
+@app.get('/health')
+def health():return {'status':'ok'}
+@app.get('/ready')
+def readiness():
+    # Do not disclose connection strings or backend error details to clients.
+    try:
+        with db() as c:
+            c.execute('SELECT 1 FROM stories LIMIT 1').fetchone()
+            if os.getenv('HEARTSTRINGS_PERSIST_VECTORS') == '1':
+                c.execute('SELECT 1 FROM passage_vectors LIMIT 1').fetchone()
+    except Exception:
+        return Response(content='{"status":"unavailable"}',media_type='application/json',status_code=503)
+    return {'status':'ready'}
+app.mount('/static',StaticFiles(directory=ROOT/'static'),name='static')
+app.mount('/assets',StaticFiles(directory=ROOT/'marketing/assets'),name='marketing-assets')
+@app.get('/workspace')
+def workspace(): return FileResponse(ROOT/'static/index.html')
+@app.get('/')
+def home(r:Request):
+    # Preserve previously generated QR codes and invitation links.
+    if 'story' in r.query_params or 'invite' in r.query_params:
+        return workspace()
+    return FileResponse(ROOT/'marketing/index.html')

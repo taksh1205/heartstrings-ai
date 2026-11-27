@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "transport": "HTTP over running server",
+  "scope": "fictional disposable data",
+  "checks": [
+    "readiness",
+    "homepage",
+    "workspace",
+    "registration",
+    "isolation",
+    "memory retrieval",
+    "private letter exclusion",
+    "QR",
+    "export",
+    "publication"
+  ]
+}

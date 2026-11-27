@@ -1,0 +1,699 @@
+{
+  "scope": "new synthetic author-created holdout, no tuning after execution; not third-party validation",
+  "fixture_sha256": "e38f24e5dd8d7ce63b872547e56f1677c309295247f3fecb8247eda89808fb5f",
+  "positive": 12,
+  "negative": 8,
+  "results": [
+    {
+      "mode": "bm25",
+      "positive_top1": 0.8333333333333334,
+      "negative_abstention": 0.25,
+      "rows": [
+        {
+          "query": "heirloom tomatoes",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ]
+        },
+        {
+          "query": "which city did she move to",
+          "expected": "1",
+          "retrieved": []
+        },
+        {
+          "query": "antique radio repairs",
+          "expected": "2",
+          "retrieved": [
+            "2"
+          ]
+        },
+        {
+          "query": "buckwheat noodles",
+          "expected": "3",
+          "retrieved": [
+            "3"
+          ]
+        },
+        {
+          "query": "which instrument did she play",
+          "expected": "4",
+          "retrieved": []
+        },
+        {
+          "query": "migratory birds notebook",
+          "expected": "5",
+          "retrieved": [
+            "5"
+          ]
+        },
+        {
+          "query": "food pantry volunteering",
+          "expected": "6",
+          "retrieved": [
+            "6"
+          ]
+        },
+        {
+          "query": "architecture Kyoto",
+          "expected": "7",
+          "retrieved": [
+            "7"
+          ]
+        },
+        {
+          "query": "Hakodate ferry trip",
+          "expected": "8",
+          "retrieved": [
+            "8"
+          ]
+        },
+        {
+          "query": "community service certificate",
+          "expected": "9",
+          "retrieved": [
+            "9"
+          ]
+        },
+        {
+          "query": "Sapporro greenhouse",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ]
+        },
+        {
+          "query": "what did her grandson cook with her",
+          "expected": "3",
+          "retrieved": [
+            "3"
+          ]
+        },
+        {
+          "query": "what was her salary at the workshop",
+          "expected": null,
+          "retrieved": [
+            "2"
+          ]
+        },
+        {
+          "query": "which brand of radio did she repair",
+          "expected": null,
+          "retrieved": []
+        },
+        {
+          "query": "what year did Hana die",
+          "expected": null,
+          "retrieved": [
+            "0",
+            "5",
+            "1"
+          ]
+        },
+        {
+          "query": "what was the ferry called",
+          "expected": null,
+          "retrieved": [
+            "8"
+          ]
+        },
+        {
+          "query": "what university did Emi graduate from",
+          "expected": null,
+          "retrieved": [
+            "7"
+          ]
+        },
+        {
+          "query": "which tomato varieties did she grow",
+          "expected": null,
+          "retrieved": []
+        },
+        {
+          "query": "what was the name of the music club",
+          "expected": null,
+          "retrieved": [
+            "4"
+          ]
+        },
+        {
+          "query": "what was her grandson named",
+          "expected": null,
+          "retrieved": [
+            "3"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "char",
+      "positive_top1": 0.8333333333333334,
+      "negative_abstention": 0.375,
+      "rows": [
+        {
+          "query": "heirloom tomatoes",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ]
+        },
+        {
+          "query": "which city did she move to",
+          "expected": "1",
+          "retrieved": []
+        },
+        {
+          "query": "antique radio repairs",
+          "expected": "2",
+          "retrieved": [
+            "2"
+          ]
+        },
+        {
+          "query": "buckwheat noodles",
+          "expected": "3",
+          "retrieved": [
+            "3"
+          ]
+        },
+        {
+          "query": "which instrument did she play",
+          "expected": "4",
+          "retrieved": []
+        },
+        {
+          "query": "migratory birds notebook",
+          "expected": "5",
+          "retrieved": [
+            "5"
+          ]
+        },
+        {
+          "query": "food pantry volunteering",
+          "expected": "6",
+          "retrieved": [
+            "6"
+          ]
+        },
+        {
+          "query": "architecture Kyoto",
+          "expected": "7",
+          "retrieved": [
+            "7"
+          ]
+        },
+        {
+          "query": "Hakodate ferry trip",
+          "expected": "8",
+          "retrieved": [
+            "8"
+          ]
+        },
+        {
+          "query": "community service certificate",
+          "expected": "9",
+          "retrieved": [
+            "9"
+          ]
+        },
+        {
+          "query": "Sapporro greenhouse",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ]
+        },
+        {
+          "query": "what did her grandson cook with her",
+          "expected": "3",
+          "retrieved": [
+            "3",
+            "1"
+          ]
+        },
+        {
+          "query": "what was her salary at the workshop",
+          "expected": null,
+          "retrieved": [
+            "2"
+          ]
+        },
+        {
+          "query": "which brand of radio did she repair",
+          "expected": null,
+          "retrieved": [
+            "2"
+          ]
+        },
+        {
+          "query": "what year did Hana die",
+          "expected": null,
+          "retrieved": []
+        },
+        {
+          "query": "what was the ferry called",
+          "expected": null,
+          "retrieved": [
+            "8"
+          ]
+        },
+        {
+          "query": "what university did Emi graduate from",
+          "expected": null,
+          "retrieved": []
+        },
+        {
+          "query": "which tomato varieties did she grow",
+          "expected": null,
+          "retrieved": []
+        },
+        {
+          "query": "what was the name of the music club",
+          "expected": null,
+          "retrieved": [
+            "4"
+          ]
+        },
+        {
+          "query": "what was her grandson named",
+          "expected": null,
+          "retrieved": [
+            "3"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "positive_top1": 0.8333333333333334,
+      "negative_abstention": 0.25,
+      "rows": [
+        {
+          "query": "heirloom tomatoes",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ]
+        },
+        {
+          "query": "which city did she move to",
+          "expected": "1",
+          "retrieved": []
+        },
+        {
+          "query": "antique radio repairs",
+          "expected": "2",
+          "retrieved": [
+            "2"
+          ]
+        },
+        {
+          "query": "buckwheat noodles",
+          "expected": "3",
+          "retrieved": [
+            "3"
+          ]
+        },
+        {
+          "query": "which instrument did she play",
+          "expected": "4",
+          "retrieved": []
+        },
+        {
+          "query": "migratory birds notebook",
+          "expected": "5",
+          "retrieved": [
+            "5"
+          ]
+        },
+        {
+          "query": "food pantry volunteering",
+          "expected": "6",
+          "retrieved": [
+            "6"
+          ]
+        },
+        {
+          "query": "architecture Kyoto",
+          "expected": "7",
+          "retrieved": [
+            "7"
+          ]
+        },
+        {
+          "query": "Hakodate ferry trip",
+          "expected": "8",
+          "retrieved": [
+            "8"
+          ]
+        },
+        {
+          "query": "community service certificate",
+          "expected": "9",
+          "retrieved": [
+            "9"
+          ]
+        },
+        {
+          "query": "Sapporro greenhouse",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ]
+        },
+        {
+          "query": "what did her grandson cook with her",
+          "expected": "3",
+          "retrieved": [
+            "3"
+          ]
+        },
+        {
+          "query": "what was her salary at the workshop",
+          "expected": null,
+          "retrieved": [
+            "2"
+          ]
+        },
+        {
+          "query": "which brand of radio did she repair",
+          "expected": null,
+          "retrieved": []
+        },
+        {
+          "query": "what year did Hana die",
+          "expected": null,
+          "retrieved": [
+            "0",
+            "5",
+            "1"
+          ]
+        },
+        {
+          "query": "what was the ferry called",
+          "expected": null,
+          "retrieved": [
+            "8"
+          ]
+        },
+        {
+          "query": "what university did Emi graduate from",
+          "expected": null,
+          "retrieved": [
+            "7"
+          ]
+        },
+        {
+          "query": "which tomato varieties did she grow",
+          "expected": null,
+          "retrieved": []
+        },
+        {
+          "query": "what was the name of the music club",
+          "expected": null,
+          "retrieved": [
+            "4"
+          ]
+        },
+        {
+          "query": "what was her grandson named",
+          "expected": null,
+          "retrieved": [
+            "3"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "rrf",
+      "positive_top1": 0.8333333333333334,
+      "negative_abstention": 0.125,
+      "rows": [
+        {
+          "query": "heirloom tomatoes",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ]
+        },
+        {
+          "query": "which city did she move to",
+          "expected": "1",
+          "retrieved": []
+        },
+        {
+          "query": "antique radio repairs",
+          "expected": "2",
+          "retrieved": [
+            "2"
+          ]
+        },
+        {
+          "query": "buckwheat noodles",
+          "expected": "3",
+          "retrieved": [
+            "3"
+          ]
+        },
+        {
+          "query": "which instrument did she play",
+          "expected": "4",
+          "retrieved": []
+        },
+        {
+          "query": "migratory birds notebook",
+          "expected": "5",
+          "retrieved": [
+            "5"
+          ]
+        },
+        {
+          "query": "food pantry volunteering",
+          "expected": "6",
+          "retrieved": [
+            "6"
+          ]
+        },
+        {
+          "query": "architecture Kyoto",
+          "expected": "7",
+          "retrieved": [
+            "7"
+          ]
+        },
+        {
+          "query": "Hakodate ferry trip",
+          "expected": "8",
+          "retrieved": [
+            "8"
+          ]
+        },
+        {
+          "query": "community service certificate",
+          "expected": "9",
+          "retrieved": [
+            "9"
+          ]
+        },
+        {
+          "query": "Sapporro greenhouse",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ]
+        },
+        {
+          "query": "what did her grandson cook with her",
+          "expected": "3",
+          "retrieved": [
+            "3",
+            "1"
+          ]
+        },
+        {
+          "query": "what was her salary at the workshop",
+          "expected": null,
+          "retrieved": [
+            "2"
+          ]
+        },
+        {
+          "query": "which brand of radio did she repair",
+          "expected": null,
+          "retrieved": [
+            "2"
+          ]
+        },
+        {
+          "query": "what year did Hana die",
+          "expected": null,
+          "retrieved": [
+            "0",
+            "5",
+            "1"
+          ]
+        },
+        {
+          "query": "what was the ferry called",
+          "expected": null,
+          "retrieved": [
+            "8"
+          ]
+        },
+        {
+          "query": "what university did Emi graduate from",
+          "expected": null,
+          "retrieved": [
+            "7"
+          ]
+        },
+        {
+          "query": "which tomato varieties did she grow",
+          "expected": null,
+          "retrieved": []
+        },
+        {
+          "query": "what was the name of the music club",
+          "expected": null,
+          "retrieved": [
+            "4"
+          ]
+        },
+        {
+          "query": "what was her grandson named",
+          "expected": null,
+          "retrieved": [
+            "3"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "assistant",
+      "positive_top1": 0.8333333333333334,
+      "negative_abstention": 1.0,
+      "rows": [
+        {
+          "query": "heirloom tomatoes",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ]
+        },
+        {
+          "query": "which city did she move to",
+          "expected": "1",
+          "retrieved": []
+        },
+        {
+          "query": "antique radio repairs",
+          "expected": "2",
+          "retrieved": [
+            "2"
+          ]
+        },
+        {
+          "query": "buckwheat noodles",
+          "expected": "3",
+          "retrieved": [
+            "3"
+          ]
+        },
+        {
+          "query": "which instrument did she play",
+          "expected": "4",
+          "retrieved": []
+        },
+        {
+          "query": "migratory birds notebook",
+          "expected": "5",
+          "retrieved": [
+            "5"
+          ]
+        },
+        {
+          "query": "food pantry volunteering",
+          "expected": "6",
+          "retrieved": [
+            "6"
+          ]
+        },
+        {
+          "query": "architecture Kyoto",
+          "expected": "7",
+          "retrieved": [
+            "7"
+          ]
+        },
+        {
+          "query": "Hakodate ferry trip",
+          "expected": "8",
+          "retrieved": [
+            "8"
+          ]
+        },
+        {
+          "query": "community service certificate",
+          "expected": "9",
+          "retrieved": [
+            "9"
+          ]
+        },
+        {
+          "query": "Sapporro greenhouse",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ]
+        },
+        {
+          "query": "what did her grandson cook with her",
+          "expected": "3",
+          "retrieved": [
+            "3"
+          ]
+        },
+        {
+          "query": "what was her salary at the workshop",
+          "expected": null,
+          "retrieved": []
+        },
+        {
+          "query": "which brand of radio did she repair",
+          "expected": null,
+          "retrieved": []
+        },
+        {
+          "query": "what year did Hana die",
+          "expected": null,
+          "retrieved": []
+        },
+        {
+          "query": "what was the ferry called",
+          "expected": null,
+          "retrieved": []
+        },
+        {
+          "query": "what university did Emi graduate from",
+          "expected": null,
+          "retrieved": []
+        },
+        {
+          "query": "which tomato varieties did she grow",
+          "expected": null,
+          "retrieved": []
+        },
+        {
+          "query": "what was the name of the music club",
+          "expected": null,
+          "retrieved": []
+        },
+        {
+          "query": "what was her grandson named",
+          "expected": null,
+          "retrieved": []
+        }
+      ]
+    }
+  ]
+}

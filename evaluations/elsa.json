@@ -1,0 +1,119 @@
+{
+  "scope": "Developer-authored fictional holdout. Frozen before first execution. Not independent external evidence.",
+  "documents": [
+    {
+      "id": "0",
+      "body": "Elsa was born in Bergen in 1941."
+    },
+    {
+      "id": "1",
+      "body": "She worked as a lighthouse keeper on the coast."
+    },
+    {
+      "id": "2",
+      "body": "Elsa married Johan in 1966."
+    },
+    {
+      "id": "3",
+      "body": "She played the violin at family gatherings."
+    },
+    {
+      "id": "4",
+      "body": "Her brother graduated from engineering school in 1964."
+    },
+    {
+      "id": "5",
+      "body": "She grew raspberries and currants in her garden."
+    },
+    {
+      "id": "6",
+      "body": "She volunteered at a coastal wildlife rescue center."
+    },
+    {
+      "id": "7",
+      "body": "She had four children."
+    },
+    {
+      "id": "8",
+      "body": "Her granddaughter moved to Denmark in 2014."
+    },
+    {
+      "id": "9",
+      "body": "Elsa visited Iceland in 1987."
+    },
+    {
+      "id": "10",
+      "body": "She never owned a television."
+    },
+    {
+      "id": "11",
+      "body": "A relative guessed that her salary was 200 kroner."
+    }
+  ],
+  "cases": [
+    {
+      "question": "Where was Elsa born?",
+      "expected": "0"
+    },
+    {
+      "question": "When was Elsa born?",
+      "expected": "0"
+    },
+    {
+      "question": "coastal lighthouse keeper",
+      "expected": "1"
+    },
+    {
+      "question": "When did Elsa marry?",
+      "expected": "2"
+    },
+    {
+      "question": "What musical instrument did she play?",
+      "expected": "3"
+    },
+    {
+      "question": "What berries did she grow?",
+      "expected": "5"
+    },
+    {
+      "question": "wildlife rescue volunteering",
+      "expected": "6"
+    },
+    {
+      "question": "How many children did she have?",
+      "expected": "7"
+    },
+    {
+      "question": "When did Elsa graduate?",
+      "expected": null
+    },
+    {
+      "question": "What was her salary?",
+      "expected": null
+    },
+    {
+      "question": "When did Elsa move overseas?",
+      "expected": null
+    },
+    {
+      "question": "What brand was her television?",
+      "expected": null
+    },
+    {
+      "question": "What was her favorite song?",
+      "expected": null
+    },
+    {
+      "question": "What year did she die?",
+      "expected": null
+    },
+    {
+      "question": "What was the name of her school?",
+      "expected": null
+    },
+    {
+      "question": "What was the name of her grandson?",
+      "expected": null
+    }
+  ]
+}

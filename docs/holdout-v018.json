@@ -1,0 +1,121 @@
+{
+  "scope": "Fresh developer-authored synthetic holdout; frozen before first execution.\nNot an independent external evaluation. Do not tune on these rows.\n",
+  "fixture_sha256": "99e714cb45c86cdb90b33b05e201a240958c27cd040d72af406c0f2c8cd3791e",
+  "positive_count": 8,
+  "negative_count": 8,
+  "correct_top1": 7,
+  "correct_abstention": 8,
+  "exact_offsets_all": true,
+  "rows": [
+    {
+      "question": "Where was Leela born?",
+      "expected": "0",
+      "retrieved": [
+        "0"
+      ],
+      "exact_offsets": true
+    },
+    {
+      "question": "When was Leela born?",
+      "expected": "0",
+      "retrieved": [
+        "0"
+      ],
+      "exact_offsets": true
+    },
+    {
+      "question": "sewing machine repair",
+      "expected": "1",
+      "retrieved": [
+        "1"
+      ],
+      "exact_offsets": true
+    },
+    {
+      "question": "What musical instrument did she play?",
+      "expected": "2",
+      "retrieved": [],
+      "exact_offsets": true
+    },
+    {
+      "question": "what flowers did she grow",
+      "expected": "4",
+      "retrieved": [
+        "4"
+      ],
+      "exact_offsets": true
+    },
+    {
+      "question": "When did Leela marry?",
+      "expected": "5",
+      "retrieved": [
+        "5"
+      ],
+      "exact_offsets": true
+    },
+    {
+      "question": "How many children did she have?",
+      "expected": "9",
+      "retrieved": [
+        "9"
+      ],
+      "exact_offsets": true
+    },
+    {
+      "question": "food bank volunteering",
+      "expected": "10",
+      "retrieved": [
+        "10"
+      ],
+      "exact_offsets": true
+    },
+    {
+      "question": "when did Leela graduate",
+      "expected": null,
+      "retrieved": [],
+      "exact_offsets": true
+    },
+    {
+      "question": "What was her salary?",
+      "expected": null,
+      "retrieved": [],
+      "exact_offsets": true
+    },
+    {
+      "question": "What year did Leela die?",
+      "expected": null,
+      "retrieved": [],
+      "exact_offsets": true
+    },
+    {
+      "question": "Which brand was her sewing machine?",
+      "expected": null,
+      "retrieved": [],
+      "exact_offsets": true
+    },
+    {
+      "question": "What was her favorite song?",
+      "expected": null,
+      "retrieved": [],
+      "exact_offsets": true
+    },
+    {
+      "question": "What year did she move overseas?",
+      "expected": null,
+      "retrieved": [],
+      "exact_offsets": true
+    },
+    {
+      "question": "What was the name of her school?",
+      "expected": null,
+      "retrieved": [],
+      "exact_offsets": true
+    },
+    {
+      "question": "What was her grandson named?",
+      "expected": null,
+      "retrieved": [],
+      "exact_offsets": true
+    }
+  ]
+}

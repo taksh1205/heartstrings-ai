@@ -1,0 +1,1583 @@
+{
+  "dataset": "fixed synthetic development benchmark (not held-out)",
+  "positive_cases": 22,
+  "negative_cases": 8,
+  "results": [
+    {
+      "mode": "bm25",
+      "status": "completed",
+      "cases": 30,
+      "positive_top1_accuracy": 0.7727,
+      "mean_recall_at_5": 0.75,
+      "mrr": 0.7727,
+      "negative_abstention_rate": 1.0,
+      "elapsed_seconds": 0.611,
+      "details": [
+        {
+          "query": "birth year",
+          "expected": [
+            "d1",
+            "d11"
+          ],
+          "retrieved": [
+            "d11"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 608.074
+        },
+        {
+          "query": "Mysuru",
+          "expected": [
+            "d1"
+          ],
+          "retrieved": [
+            "d1"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.136
+        },
+        {
+          "query": "handwoven textiles",
+          "expected": [
+            "d1"
+          ],
+          "retrieved": [
+            "d1"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.112
+        },
+        {
+          "query": "physics school",
+          "expected": [
+            "d2"
+          ],
+          "retrieved": [
+            "d2"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.104
+        },
+        {
+          "query": "science club",
+          "expected": [
+            "d2"
+          ],
+          "retrieved": [
+            "d2"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.087
+        },
+        {
+          "query": "tamarind rice",
+          "expected": [
+            "d3"
+          ],
+          "retrieved": [
+            "d3"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.085
+        },
+        {
+          "query": "Sunday cooking",
+          "expected": [
+            "d3"
+          ],
+          "retrieved": [
+            "d3"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.115
+        },
+        {
+          "query": "violin restoration",
+          "expected": [
+            "d4"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 0.082
+        },
+        {
+          "query": "chamber music",
+          "expected": [
+            "d4"
+          ],
+          "retrieved": [
+            "d4"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.103
+        },
+        {
+          "query": "Vancouver relocation",
+          "expected": [
+            "d5"
+          ],
+          "retrieved": [
+            "d5"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.082
+        },
+        {
+          "query": "model trains",
+          "expected": [
+            "d6"
+          ],
+          "retrieved": [
+            "d6"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.1
+        },
+        {
+          "query": "postage stamps",
+          "expected": [
+            "d6"
+          ],
+          "retrieved": [
+            "d6"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.089
+        },
+        {
+          "query": "jacaranda retirement",
+          "expected": [
+            "d7"
+          ],
+          "retrieved": [
+            "d7"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.082
+        },
+        {
+          "query": "animal shelter",
+          "expected": [
+            "d8"
+          ],
+          "retrieved": [
+            "d8"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.08
+        },
+        {
+          "query": "winter kittens",
+          "expected": [
+            "d8"
+          ],
+          "retrieved": [
+            "d8"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.078
+        },
+        {
+          "query": "monsoon flood",
+          "expected": [
+            "d9"
+          ],
+          "retrieved": [
+            "d9"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.08
+        },
+        {
+          "query": "favorite hobby",
+          "expected": [
+            "d10"
+          ],
+          "retrieved": [
+            "d10"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.078
+        },
+        {
+          "query": "pottery",
+          "expected": [
+            "d10"
+          ],
+          "retrieved": [
+            "d10"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.073
+        },
+        {
+          "query": "Vancuver",
+          "expected": [
+            "d5"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 0.087
+        },
+        {
+          "query": "volunteering with cats",
+          "expected": [
+            "d8"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 0.071
+        },
+        {
+          "query": "What was her occupation?",
+          "expected": [
+            "d2"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 0.089
+        },
+        {
+          "query": "What instrument did she play?",
+          "expected": [
+            "d4"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 0.087
+        },
+        {
+          "query": "astronaut mission",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 0.07
+        },
+        {
+          "query": "quantum computing",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 0.083
+        },
+        {
+          "query": "ski resort",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 0.068
+        },
+        {
+          "query": "cryptocurrency investments",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 0.068
+        },
+        {
+          "query": "nuclear submarine",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 0.068
+        },
+        {
+          "query": "clinical surgery",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 0.069
+        },
+        {
+          "query": "Which university did she attend?",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 0.084
+        },
+        {
+          "query": "What other recipes did she write?",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 0.169
+        }
+      ]
+    },
+    {
+      "mode": "char",
+      "status": "completed",
+      "cases": 30,
+      "positive_top1_accuracy": 0.9091,
+      "mean_recall_at_5": 0.8864,
+      "mrr": 0.9091,
+      "negative_abstention_rate": 1.0,
+      "elapsed_seconds": 0.063,
+      "details": [
+        {
+          "query": "birth year",
+          "expected": [
+            "d1",
+            "d11"
+          ],
+          "retrieved": [
+            "d11"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 3.794
+        },
+        {
+          "query": "Mysuru",
+          "expected": [
+            "d1"
+          ],
+          "retrieved": [
+            "d1"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.46
+        },
+        {
+          "query": "handwoven textiles",
+          "expected": [
+            "d1"
+          ],
+          "retrieved": [
+            "d1"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.358
+        },
+        {
+          "query": "physics school",
+          "expected": [
+            "d2"
+          ],
+          "retrieved": [
+            "d2"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.336
+        },
+        {
+          "query": "science club",
+          "expected": [
+            "d2"
+          ],
+          "retrieved": [
+            "d2"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.18
+        },
+        {
+          "query": "tamarind rice",
+          "expected": [
+            "d3"
+          ],
+          "retrieved": [
+            "d3"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.121
+        },
+        {
+          "query": "Sunday cooking",
+          "expected": [
+            "d3"
+          ],
+          "retrieved": [
+            "d3"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.973
+        },
+        {
+          "query": "violin restoration",
+          "expected": [
+            "d4"
+          ],
+          "retrieved": [
+            "d4"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.008
+        },
+        {
+          "query": "chamber music",
+          "expected": [
+            "d4"
+          ],
+          "retrieved": [
+            "d4"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.973
+        },
+        {
+          "query": "Vancouver relocation",
+          "expected": [
+            "d5"
+          ],
+          "retrieved": [
+            "d5"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.01
+        },
+        {
+          "query": "model trains",
+          "expected": [
+            "d6"
+          ],
+          "retrieved": [
+            "d6"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.972
+        },
+        {
+          "query": "postage stamps",
+          "expected": [
+            "d6"
+          ],
+          "retrieved": [
+            "d6"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.997
+        },
+        {
+          "query": "jacaranda retirement",
+          "expected": [
+            "d7"
+          ],
+          "retrieved": [
+            "d7"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.004
+        },
+        {
+          "query": "animal shelter",
+          "expected": [
+            "d8"
+          ],
+          "retrieved": [
+            "d8"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.035
+        },
+        {
+          "query": "winter kittens",
+          "expected": [
+            "d8"
+          ],
+          "retrieved": [
+            "d8"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.188
+        },
+        {
+          "query": "monsoon flood",
+          "expected": [
+            "d9"
+          ],
+          "retrieved": [
+            "d9"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.938
+        },
+        {
+          "query": "favorite hobby",
+          "expected": [
+            "d10"
+          ],
+          "retrieved": [
+            "d10"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.909
+        },
+        {
+          "query": "pottery",
+          "expected": [
+            "d10"
+          ],
+          "retrieved": [
+            "d10"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.925
+        },
+        {
+          "query": "Vancuver",
+          "expected": [
+            "d5"
+          ],
+          "retrieved": [
+            "d5"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.889
+        },
+        {
+          "query": "volunteering with cats",
+          "expected": [
+            "d8"
+          ],
+          "retrieved": [
+            "d8"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.984
+        },
+        {
+          "query": "What was her occupation?",
+          "expected": [
+            "d2"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 1.941
+        },
+        {
+          "query": "What instrument did she play?",
+          "expected": [
+            "d4"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 1.998
+        },
+        {
+          "query": "astronaut mission",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 1.922
+        },
+        {
+          "query": "quantum computing",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 1.969
+        },
+        {
+          "query": "ski resort",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 1.906
+        },
+        {
+          "query": "cryptocurrency investments",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.01
+        },
+        {
+          "query": "nuclear submarine",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 1.94
+        },
+        {
+          "query": "clinical surgery",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.107
+        },
+        {
+          "query": "Which university did she attend?",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 1.994
+        },
+        {
+          "query": "What other recipes did she write?",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 1.987
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "status": "completed",
+      "cases": 30,
+      "positive_top1_accuracy": 0.7727,
+      "mean_recall_at_5": 0.75,
+      "mrr": 0.7727,
+      "negative_abstention_rate": 1.0,
+      "elapsed_seconds": 0.064,
+      "details": [
+        {
+          "query": "birth year",
+          "expected": [
+            "d1",
+            "d11"
+          ],
+          "retrieved": [
+            "d11"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.963
+        },
+        {
+          "query": "Mysuru",
+          "expected": [
+            "d1"
+          ],
+          "retrieved": [
+            "d1"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.999
+        },
+        {
+          "query": "handwoven textiles",
+          "expected": [
+            "d1"
+          ],
+          "retrieved": [
+            "d1"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.958
+        },
+        {
+          "query": "physics school",
+          "expected": [
+            "d2"
+          ],
+          "retrieved": [
+            "d2"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.985
+        },
+        {
+          "query": "science club",
+          "expected": [
+            "d2"
+          ],
+          "retrieved": [
+            "d2"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.951
+        },
+        {
+          "query": "tamarind rice",
+          "expected": [
+            "d3"
+          ],
+          "retrieved": [
+            "d3"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.989
+        },
+        {
+          "query": "Sunday cooking",
+          "expected": [
+            "d3"
+          ],
+          "retrieved": [
+            "d3"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.973
+        },
+        {
+          "query": "violin restoration",
+          "expected": [
+            "d4"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 1.991
+        },
+        {
+          "query": "chamber music",
+          "expected": [
+            "d4"
+          ],
+          "retrieved": [
+            "d4"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.956
+        },
+        {
+          "query": "Vancouver relocation",
+          "expected": [
+            "d5"
+          ],
+          "retrieved": [
+            "d5"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.99
+        },
+        {
+          "query": "model trains",
+          "expected": [
+            "d6"
+          ],
+          "retrieved": [
+            "d6"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.979
+        },
+        {
+          "query": "postage stamps",
+          "expected": [
+            "d6"
+          ],
+          "retrieved": [
+            "d6"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.992
+        },
+        {
+          "query": "jacaranda retirement",
+          "expected": [
+            "d7"
+          ],
+          "retrieved": [
+            "d7"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.986
+        },
+        {
+          "query": "animal shelter",
+          "expected": [
+            "d8"
+          ],
+          "retrieved": [
+            "d8"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.007
+        },
+        {
+          "query": "winter kittens",
+          "expected": [
+            "d8"
+          ],
+          "retrieved": [
+            "d8"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.964
+        },
+        {
+          "query": "monsoon flood",
+          "expected": [
+            "d9"
+          ],
+          "retrieved": [
+            "d9"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.038
+        },
+        {
+          "query": "favorite hobby",
+          "expected": [
+            "d10"
+          ],
+          "retrieved": [
+            "d10"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.05
+        },
+        {
+          "query": "pottery",
+          "expected": [
+            "d10"
+          ],
+          "retrieved": [
+            "d10"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.994
+        },
+        {
+          "query": "Vancuver",
+          "expected": [
+            "d5"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 2.006
+        },
+        {
+          "query": "volunteering with cats",
+          "expected": [
+            "d8"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 2.287
+        },
+        {
+          "query": "What was her occupation?",
+          "expected": [
+            "d2"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 2.504
+        },
+        {
+          "query": "What instrument did she play?",
+          "expected": [
+            "d4"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 2.277
+        },
+        {
+          "query": "astronaut mission",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.34
+        },
+        {
+          "query": "quantum computing",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.302
+        },
+        {
+          "query": "ski resort",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.306
+        },
+        {
+          "query": "cryptocurrency investments",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.32
+        },
+        {
+          "query": "nuclear submarine",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.352
+        },
+        {
+          "query": "clinical surgery",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.301
+        },
+        {
+          "query": "Which university did she attend?",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.325
+        },
+        {
+          "query": "What other recipes did she write?",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.363
+        }
+      ]
+    },
+    {
+      "mode": "rrf",
+      "status": "completed",
+      "cases": 30,
+      "positive_top1_accuracy": 0.9091,
+      "mean_recall_at_5": 0.8864,
+      "mrr": 0.9091,
+      "negative_abstention_rate": 1.0,
+      "elapsed_seconds": 0.068,
+      "details": [
+        {
+          "query": "birth year",
+          "expected": [
+            "d1",
+            "d11"
+          ],
+          "retrieved": [
+            "d11"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.335
+        },
+        {
+          "query": "Mysuru",
+          "expected": [
+            "d1"
+          ],
+          "retrieved": [
+            "d1"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.25
+        },
+        {
+          "query": "handwoven textiles",
+          "expected": [
+            "d1"
+          ],
+          "retrieved": [
+            "d1"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.313
+        },
+        {
+          "query": "physics school",
+          "expected": [
+            "d2"
+          ],
+          "retrieved": [
+            "d2"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.317
+        },
+        {
+          "query": "science club",
+          "expected": [
+            "d2"
+          ],
+          "retrieved": [
+            "d2"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.245
+        },
+        {
+          "query": "tamarind rice",
+          "expected": [
+            "d3"
+          ],
+          "retrieved": [
+            "d3"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.634
+        },
+        {
+          "query": "Sunday cooking",
+          "expected": [
+            "d3"
+          ],
+          "retrieved": [
+            "d3"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.323
+        },
+        {
+          "query": "violin restoration",
+          "expected": [
+            "d4"
+          ],
+          "retrieved": [
+            "d4"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.307
+        },
+        {
+          "query": "chamber music",
+          "expected": [
+            "d4"
+          ],
+          "retrieved": [
+            "d4"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.303
+        },
+        {
+          "query": "Vancouver relocation",
+          "expected": [
+            "d5"
+          ],
+          "retrieved": [
+            "d5"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.31
+        },
+        {
+          "query": "model trains",
+          "expected": [
+            "d6"
+          ],
+          "retrieved": [
+            "d6"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.284
+        },
+        {
+          "query": "postage stamps",
+          "expected": [
+            "d6"
+          ],
+          "retrieved": [
+            "d6"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.45
+        },
+        {
+          "query": "jacaranda retirement",
+          "expected": [
+            "d7"
+          ],
+          "retrieved": [
+            "d7"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.289
+        },
+        {
+          "query": "animal shelter",
+          "expected": [
+            "d8"
+          ],
+          "retrieved": [
+            "d8"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.325
+        },
+        {
+          "query": "winter kittens",
+          "expected": [
+            "d8"
+          ],
+          "retrieved": [
+            "d8"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.31
+        },
+        {
+          "query": "monsoon flood",
+          "expected": [
+            "d9"
+          ],
+          "retrieved": [
+            "d9"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.226
+        },
+        {
+          "query": "favorite hobby",
+          "expected": [
+            "d10"
+          ],
+          "retrieved": [
+            "d10"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.33
+        },
+        {
+          "query": "pottery",
+          "expected": [
+            "d10"
+          ],
+          "retrieved": [
+            "d10"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.271
+        },
+        {
+          "query": "Vancuver",
+          "expected": [
+            "d5"
+          ],
+          "retrieved": [
+            "d5"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.303
+        },
+        {
+          "query": "volunteering with cats",
+          "expected": [
+            "d8"
+          ],
+          "retrieved": [
+            "d8"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.274
+        },
+        {
+          "query": "What was her occupation?",
+          "expected": [
+            "d2"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 2.346
+        },
+        {
+          "query": "What instrument did she play?",
+          "expected": [
+            "d4"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 2.309
+        },
+        {
+          "query": "astronaut mission",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.294
+        },
+        {
+          "query": "quantum computing",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.326
+        },
+        {
+          "query": "ski resort",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 1.932
+        },
+        {
+          "query": "cryptocurrency investments",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.074
+        },
+        {
+          "query": "nuclear submarine",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 1.926
+        },
+        {
+          "query": "clinical surgery",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.039
+        },
+        {
+          "query": "Which university did she attend?",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 1.997
+        },
+        {
+          "query": "What other recipes did she write?",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.04
+        }
+      ]
+    }
+  ]
+}

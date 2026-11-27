@@ -1,0 +1,33 @@
+{
+  "scope": "real local model functional probes, not quality metrics",
+  "results": [
+    {
+      "component": "embeddings",
+      "status": "failed",
+      "reason": "'HEARTSTRINGS_EMBEDDING_MODEL'",
+      "error_type": "KeyError",
+      "elapsed_seconds": 0.0
+    },
+    {
+      "component": "reranking",
+      "status": "failed",
+      "reason": "'HEARTSTRINGS_EMBEDDING_MODEL'",
+      "error_type": "KeyError",
+      "elapsed_seconds": 0.0
+    },
+    {
+      "component": "llm",
+      "status": "failed",
+      "reason": "Configure HEARTSTRINGS_LOCAL_LLM_MODEL and run local Ollama",
+      "error_type": "ValueError",
+      "elapsed_seconds": 0.0
+    },
+    {
+      "component": "speech",
+      "status": "failed",
+      "reason": "'HEARTSTRINGS_WHISPER_MODEL'",
+      "error_type": "KeyError",
+      "elapsed_seconds": 0.0
+    }
+  ]
+}

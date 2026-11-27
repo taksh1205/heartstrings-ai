@@ -1,0 +1,827 @@
+{
+  "dataset": "second synthetic archive; frozen before fusion implementation; not independently authored",
+  "positive": 18,
+  "negative": 6,
+  "results": [
+    {
+      "mode": "bm25",
+      "top1": 0.7222222222222222,
+      "recall_at_5": 0.7222222222222222,
+      "negative_abstention": 1.0,
+      "rows": [
+        {
+          "query": "bicycle repair workshop",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ],
+          "rank": 1,
+          "latency_ms": 680.38
+        },
+        {
+          "query": "Porto youth club",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ],
+          "rank": 1,
+          "latency_ms": 0.154
+        },
+        {
+          "query": "Madeira voyage",
+          "expected": "1",
+          "retrieved": [
+            "1"
+          ],
+          "rank": 1,
+          "latency_ms": 0.102
+        },
+        {
+          "query": "sister Ines",
+          "expected": "1",
+          "retrieved": [
+            "1"
+          ],
+          "rank": 1,
+          "latency_ms": 0.078
+        },
+        {
+          "query": "almond dessert",
+          "expected": "2",
+          "retrieved": [
+            "2"
+          ],
+          "rank": 1,
+          "latency_ms": 0.088
+        },
+        {
+          "query": "December baking",
+          "expected": "2",
+          "retrieved": [
+            "2"
+          ],
+          "rank": 1,
+          "latency_ms": 0.071
+        },
+        {
+          "query": "astronomy telescope",
+          "expected": "3",
+          "retrieved": [
+            "3"
+          ],
+          "rank": 1,
+          "latency_ms": 0.07
+        },
+        {
+          "query": "solar eclipse observations",
+          "expected": "3",
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 0.063
+        },
+        {
+          "query": "ankle injury diary",
+          "expected": "4",
+          "retrieved": [
+            "4"
+          ],
+          "rank": 1,
+          "latency_ms": 0.073
+        },
+        {
+          "query": "clarinet festival",
+          "expected": "5",
+          "retrieved": [
+            "5"
+          ],
+          "rank": 1,
+          "latency_ms": 0.069
+        },
+        {
+          "query": "marine biology Lisbon",
+          "expected": "6",
+          "retrieved": [
+            "6"
+          ],
+          "rank": 1,
+          "latency_ms": 0.071
+        },
+        {
+          "query": "literacy volunteering",
+          "expected": "7",
+          "retrieved": [
+            "7"
+          ],
+          "rank": 1,
+          "latency_ms": 0.08
+        },
+        {
+          "query": "greyhound Olive",
+          "expected": "8",
+          "retrieved": [
+            "8"
+          ],
+          "rank": 1,
+          "latency_ms": 0.089
+        },
+        {
+          "query": "linen embroidery",
+          "expected": "9",
+          "retrieved": [
+            "9"
+          ],
+          "rank": 1,
+          "latency_ms": 0.085
+        },
+        {
+          "query": "bicyle repairs",
+          "expected": "0",
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 0.063
+        },
+        {
+          "query": "clarnet",
+          "expected": "5",
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 0.084
+        },
+        {
+          "query": "what musical instrument did she play",
+          "expected": "5",
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 0.063
+        },
+        {
+          "query": "what dog did she adopt",
+          "expected": "8",
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 0.061
+        },
+        {
+          "query": "spacecraft engineering",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 0.065
+        },
+        {
+          "query": "stock market portfolio",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 0.059
+        },
+        {
+          "query": "Olympic medals",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 0.058
+        },
+        {
+          "query": "heart surgery",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 0.057
+        },
+        {
+          "query": "university graduation date",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 0.06
+        },
+        {
+          "query": "political party membership",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 0.059
+        }
+      ]
+    },
+    {
+      "mode": "char",
+      "top1": 0.8888888888888888,
+      "recall_at_5": 0.8888888888888888,
+      "negative_abstention": 1.0,
+      "rows": [
+        {
+          "query": "bicycle repair workshop",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ],
+          "rank": 1,
+          "latency_ms": 3.728
+        },
+        {
+          "query": "Porto youth club",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ],
+          "rank": 1,
+          "latency_ms": 2.273
+        },
+        {
+          "query": "Madeira voyage",
+          "expected": "1",
+          "retrieved": [
+            "1"
+          ],
+          "rank": 1,
+          "latency_ms": 2.495
+        },
+        {
+          "query": "sister Ines",
+          "expected": "1",
+          "retrieved": [
+            "1"
+          ],
+          "rank": 1,
+          "latency_ms": 2.244
+        },
+        {
+          "query": "almond dessert",
+          "expected": "2",
+          "retrieved": [
+            "2"
+          ],
+          "rank": 1,
+          "latency_ms": 2.228
+        },
+        {
+          "query": "December baking",
+          "expected": "2",
+          "retrieved": [
+            "2"
+          ],
+          "rank": 1,
+          "latency_ms": 2.323
+        },
+        {
+          "query": "astronomy telescope",
+          "expected": "3",
+          "retrieved": [
+            "3"
+          ],
+          "rank": 1,
+          "latency_ms": 2.616
+        },
+        {
+          "query": "solar eclipse observations",
+          "expected": "3",
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.339
+        },
+        {
+          "query": "ankle injury diary",
+          "expected": "4",
+          "retrieved": [
+            "4"
+          ],
+          "rank": 1,
+          "latency_ms": 2.193
+        },
+        {
+          "query": "clarinet festival",
+          "expected": "5",
+          "retrieved": [
+            "5"
+          ],
+          "rank": 1,
+          "latency_ms": 2.179
+        },
+        {
+          "query": "marine biology Lisbon",
+          "expected": "6",
+          "retrieved": [
+            "6"
+          ],
+          "rank": 1,
+          "latency_ms": 2.122
+        },
+        {
+          "query": "literacy volunteering",
+          "expected": "7",
+          "retrieved": [
+            "7"
+          ],
+          "rank": 1,
+          "latency_ms": 2.143
+        },
+        {
+          "query": "greyhound Olive",
+          "expected": "8",
+          "retrieved": [
+            "8"
+          ],
+          "rank": 1,
+          "latency_ms": 2.122
+        },
+        {
+          "query": "linen embroidery",
+          "expected": "9",
+          "retrieved": [
+            "9"
+          ],
+          "rank": 1,
+          "latency_ms": 2.179
+        },
+        {
+          "query": "bicyle repairs",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ],
+          "rank": 1,
+          "latency_ms": 2.157
+        },
+        {
+          "query": "clarnet",
+          "expected": "5",
+          "retrieved": [
+            "5"
+          ],
+          "rank": 1,
+          "latency_ms": 2.209
+        },
+        {
+          "query": "what musical instrument did she play",
+          "expected": "5",
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.205
+        },
+        {
+          "query": "what dog did she adopt",
+          "expected": "8",
+          "retrieved": [
+            "8"
+          ],
+          "rank": 1,
+          "latency_ms": 2.234
+        },
+        {
+          "query": "spacecraft engineering",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.245
+        },
+        {
+          "query": "stock market portfolio",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.176
+        },
+        {
+          "query": "Olympic medals",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.209
+        },
+        {
+          "query": "heart surgery",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.125
+        },
+        {
+          "query": "university graduation date",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.162
+        },
+        {
+          "query": "political party membership",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.166
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "top1": 0.7222222222222222,
+      "recall_at_5": 0.7222222222222222,
+      "negative_abstention": 1.0,
+      "rows": [
+        {
+          "query": "bicycle repair workshop",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ],
+          "rank": 1,
+          "latency_ms": 1.937
+        },
+        {
+          "query": "Porto youth club",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ],
+          "rank": 1,
+          "latency_ms": 1.867
+        },
+        {
+          "query": "Madeira voyage",
+          "expected": "1",
+          "retrieved": [
+            "1"
+          ],
+          "rank": 1,
+          "latency_ms": 1.835
+        },
+        {
+          "query": "sister Ines",
+          "expected": "1",
+          "retrieved": [
+            "1"
+          ],
+          "rank": 1,
+          "latency_ms": 1.798
+        },
+        {
+          "query": "almond dessert",
+          "expected": "2",
+          "retrieved": [
+            "2"
+          ],
+          "rank": 1,
+          "latency_ms": 1.846
+        },
+        {
+          "query": "December baking",
+          "expected": "2",
+          "retrieved": [
+            "2"
+          ],
+          "rank": 1,
+          "latency_ms": 1.81
+        },
+        {
+          "query": "astronomy telescope",
+          "expected": "3",
+          "retrieved": [
+            "3"
+          ],
+          "rank": 1,
+          "latency_ms": 1.875
+        },
+        {
+          "query": "solar eclipse observations",
+          "expected": "3",
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 1.842
+        },
+        {
+          "query": "ankle injury diary",
+          "expected": "4",
+          "retrieved": [
+            "4"
+          ],
+          "rank": 1,
+          "latency_ms": 1.887
+        },
+        {
+          "query": "clarinet festival",
+          "expected": "5",
+          "retrieved": [
+            "5"
+          ],
+          "rank": 1,
+          "latency_ms": 1.904
+        },
+        {
+          "query": "marine biology Lisbon",
+          "expected": "6",
+          "retrieved": [
+            "6"
+          ],
+          "rank": 1,
+          "latency_ms": 1.911
+        },
+        {
+          "query": "literacy volunteering",
+          "expected": "7",
+          "retrieved": [
+            "7"
+          ],
+          "rank": 1,
+          "latency_ms": 1.857
+        },
+        {
+          "query": "greyhound Olive",
+          "expected": "8",
+          "retrieved": [
+            "8"
+          ],
+          "rank": 1,
+          "latency_ms": 1.846
+        },
+        {
+          "query": "linen embroidery",
+          "expected": "9",
+          "retrieved": [
+            "9"
+          ],
+          "rank": 1,
+          "latency_ms": 1.842
+        },
+        {
+          "query": "bicyle repairs",
+          "expected": "0",
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 1.793
+        },
+        {
+          "query": "clarnet",
+          "expected": "5",
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 1.817
+        },
+        {
+          "query": "what musical instrument did she play",
+          "expected": "5",
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 1.884
+        },
+        {
+          "query": "what dog did she adopt",
+          "expected": "8",
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.111
+        },
+        {
+          "query": "spacecraft engineering",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 1.87
+        },
+        {
+          "query": "stock market portfolio",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 1.887
+        },
+        {
+          "query": "Olympic medals",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.023
+        },
+        {
+          "query": "heart surgery",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.123
+        },
+        {
+          "query": "university graduation date",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.741
+        },
+        {
+          "query": "political party membership",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.205
+        }
+      ]
+    },
+    {
+      "mode": "rrf",
+      "top1": 0.8888888888888888,
+      "recall_at_5": 0.8888888888888888,
+      "negative_abstention": 1.0,
+      "rows": [
+        {
+          "query": "bicycle repair workshop",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ],
+          "rank": 1,
+          "latency_ms": 2.114
+        },
+        {
+          "query": "Porto youth club",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ],
+          "rank": 1,
+          "latency_ms": 2.138
+        },
+        {
+          "query": "Madeira voyage",
+          "expected": "1",
+          "retrieved": [
+            "1"
+          ],
+          "rank": 1,
+          "latency_ms": 2.241
+        },
+        {
+          "query": "sister Ines",
+          "expected": "1",
+          "retrieved": [
+            "1"
+          ],
+          "rank": 1,
+          "latency_ms": 2.234
+        },
+        {
+          "query": "almond dessert",
+          "expected": "2",
+          "retrieved": [
+            "2"
+          ],
+          "rank": 1,
+          "latency_ms": 2.23
+        },
+        {
+          "query": "December baking",
+          "expected": "2",
+          "retrieved": [
+            "2"
+          ],
+          "rank": 1,
+          "latency_ms": 2.18
+        },
+        {
+          "query": "astronomy telescope",
+          "expected": "3",
+          "retrieved": [
+            "3"
+          ],
+          "rank": 1,
+          "latency_ms": 2.318
+        },
+        {
+          "query": "solar eclipse observations",
+          "expected": "3",
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.513
+        },
+        {
+          "query": "ankle injury diary",
+          "expected": "4",
+          "retrieved": [
+            "4"
+          ],
+          "rank": 1,
+          "latency_ms": 2.307
+        },
+        {
+          "query": "clarinet festival",
+          "expected": "5",
+          "retrieved": [
+            "5"
+          ],
+          "rank": 1,
+          "latency_ms": 2.355
+        },
+        {
+          "query": "marine biology Lisbon",
+          "expected": "6",
+          "retrieved": [
+            "6"
+          ],
+          "rank": 1,
+          "latency_ms": 2.164
+        },
+        {
+          "query": "literacy volunteering",
+          "expected": "7",
+          "retrieved": [
+            "7"
+          ],
+          "rank": 1,
+          "latency_ms": 2.241
+        },
+        {
+          "query": "greyhound Olive",
+          "expected": "8",
+          "retrieved": [
+            "8"
+          ],
+          "rank": 1,
+          "latency_ms": 2.371
+        },
+        {
+          "query": "linen embroidery",
+          "expected": "9",
+          "retrieved": [
+            "9"
+          ],
+          "rank": 1,
+          "latency_ms": 2.336
+        },
+        {
+          "query": "bicyle repairs",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ],
+          "rank": 1,
+          "latency_ms": 2.166
+        },
+        {
+          "query": "clarnet",
+          "expected": "5",
+          "retrieved": [
+            "5"
+          ],
+          "rank": 1,
+          "latency_ms": 2.125
+        },
+        {
+          "query": "what musical instrument did she play",
+          "expected": "5",
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.173
+        },
+        {
+          "query": "what dog did she adopt",
+          "expected": "8",
+          "retrieved": [
+            "8"
+          ],
+          "rank": 1,
+          "latency_ms": 2.165
+        },
+        {
+          "query": "spacecraft engineering",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.217
+        },
+        {
+          "query": "stock market portfolio",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.144
+        },
+        {
+          "query": "Olympic medals",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.158
+        },
+        {
+          "query": "heart surgery",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.124
+        },
+        {
+          "query": "university graduation date",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.19
+        },
+        {
+          "query": "political party membership",
+          "expected": null,
+          "retrieved": [],
+          "rank": null,
+          "latency_ms": 2.116
+        }
+      ]
+    }
+  ]
+}

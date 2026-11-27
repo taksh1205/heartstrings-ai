@@ -1,0 +1,1563 @@
+{
+  "dataset": "separate author-created synthetic archive challenge; not external validation",
+  "positive_cases": 20,
+  "negative_cases": 10,
+  "results": [
+    {
+      "mode": "bm25",
+      "positive_top1_accuracy": 0.65,
+      "mean_recall_at_5": 0.625,
+      "mrr": 0.65,
+      "negative_abstention_rate": 0.5,
+      "details": [
+        {
+          "query": "Alexandria harbor",
+          "expected": [
+            "r1"
+          ],
+          "retrieved": [
+            "r1"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 640.839
+        },
+        {
+          "query": "maritime radio operator",
+          "expected": [
+            "r2"
+          ],
+          "retrieved": [
+            "r2"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.134
+        },
+        {
+          "query": "Marseille relocation",
+          "expected": [
+            "r3"
+          ],
+          "retrieved": [
+            "r3"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.089
+        },
+        {
+          "query": "pocket watches",
+          "expected": [
+            "r4"
+          ],
+          "retrieved": [
+            "r4"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.086
+        },
+        {
+          "query": "costume designer",
+          "expected": [
+            "r5"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 0.074
+        },
+        {
+          "query": "lentil soup cumin",
+          "expected": [
+            "r6"
+          ],
+          "retrieved": [
+            "r6"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.088
+        },
+        {
+          "query": "adult literacy award",
+          "expected": [
+            "r7"
+          ],
+          "retrieved": [
+            "r7"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.089
+        },
+        {
+          "query": "weekend fishing",
+          "expected": [
+            "r8"
+          ],
+          "retrieved": [
+            "r8"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.08
+        },
+        {
+          "query": "Arabic poetry",
+          "expected": [
+            "r9"
+          ],
+          "retrieved": [
+            "r9"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.079
+        },
+        {
+          "query": "favorite hobby",
+          "expected": [
+            "r10"
+          ],
+          "retrieved": [
+            "r10"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.079
+        },
+        {
+          "query": "birthplace",
+          "expected": [
+            "r1",
+            "r11"
+          ],
+          "retrieved": [
+            "r11"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.104
+        },
+        {
+          "query": "botanical garden",
+          "expected": [
+            "r12"
+          ],
+          "retrieved": [
+            "r12"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.087
+        },
+        {
+          "query": "Marselle",
+          "expected": [
+            "r3"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 0.074
+        },
+        {
+          "query": "horbor",
+          "expected": [
+            "r1"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 0.068
+        },
+        {
+          "query": "radio work at night",
+          "expected": [
+            "r2"
+          ],
+          "retrieved": [
+            "r2"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.083
+        },
+        {
+          "query": "what was she employed as?",
+          "expected": [
+            "r2"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 0.071
+        },
+        {
+          "query": "which city did they move to?",
+          "expected": [
+            "r3"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 0.068
+        },
+        {
+          "query": "what did she do with timepieces?",
+          "expected": [
+            "r4"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 0.069
+        },
+        {
+          "query": "what dish did she cook?",
+          "expected": [
+            "r6"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 0.069
+        },
+        {
+          "query": "what did she teach her granddaughter?",
+          "expected": [
+            "r9"
+          ],
+          "retrieved": [
+            "r9"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 0.075
+        },
+        {
+          "query": "space telescope",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 0.067
+        },
+        {
+          "query": "basketball league",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 0.067
+        },
+        {
+          "query": "surgical residency",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 0.067
+        },
+        {
+          "query": "what year did she die?",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 0.068
+        },
+        {
+          "query": "which school did she attend?",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 0.09
+        },
+        {
+          "query": "where was the theater located?",
+          "expected": [],
+          "retrieved": [
+            "r5"
+          ],
+          "top1_correct": false,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "latency_ms": 0.075
+        },
+        {
+          "query": "what was her salary as a radio operator?",
+          "expected": [],
+          "retrieved": [
+            "r2"
+          ],
+          "top1_correct": false,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "latency_ms": 0.081
+        },
+        {
+          "query": "which brand were her pocket watches?",
+          "expected": [],
+          "retrieved": [
+            "r4"
+          ],
+          "top1_correct": false,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "latency_ms": 0.079
+        },
+        {
+          "query": "what was the sailboat called?",
+          "expected": [],
+          "retrieved": [
+            "r8"
+          ],
+          "top1_correct": false,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "latency_ms": 0.074
+        },
+        {
+          "query": "which neighborhood in Marseille?",
+          "expected": [],
+          "retrieved": [
+            "r3"
+          ],
+          "top1_correct": false,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "latency_ms": 0.074
+        }
+      ]
+    },
+    {
+      "mode": "char",
+      "positive_top1_accuracy": 0.75,
+      "mean_recall_at_5": 0.725,
+      "mrr": 0.75,
+      "negative_abstention_rate": 0.5,
+      "details": [
+        {
+          "query": "Alexandria harbor",
+          "expected": [
+            "r1"
+          ],
+          "retrieved": [
+            "r1"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.852
+        },
+        {
+          "query": "maritime radio operator",
+          "expected": [
+            "r2"
+          ],
+          "retrieved": [
+            "r2"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.117
+        },
+        {
+          "query": "Marseille relocation",
+          "expected": [
+            "r3"
+          ],
+          "retrieved": [
+            "r3",
+            "r11"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.008
+        },
+        {
+          "query": "pocket watches",
+          "expected": [
+            "r4"
+          ],
+          "retrieved": [
+            "r4"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.086
+        },
+        {
+          "query": "costume designer",
+          "expected": [
+            "r5"
+          ],
+          "retrieved": [
+            "r5"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.999
+        },
+        {
+          "query": "lentil soup cumin",
+          "expected": [
+            "r6"
+          ],
+          "retrieved": [
+            "r6"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.031
+        },
+        {
+          "query": "adult literacy award",
+          "expected": [
+            "r7"
+          ],
+          "retrieved": [
+            "r7"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.983
+        },
+        {
+          "query": "weekend fishing",
+          "expected": [
+            "r8"
+          ],
+          "retrieved": [
+            "r8"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.016
+        },
+        {
+          "query": "Arabic poetry",
+          "expected": [
+            "r9"
+          ],
+          "retrieved": [
+            "r9"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.037
+        },
+        {
+          "query": "favorite hobby",
+          "expected": [
+            "r10"
+          ],
+          "retrieved": [
+            "r10"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.012
+        },
+        {
+          "query": "birthplace",
+          "expected": [
+            "r1",
+            "r11"
+          ],
+          "retrieved": [
+            "r11"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.96
+        },
+        {
+          "query": "botanical garden",
+          "expected": [
+            "r12"
+          ],
+          "retrieved": [
+            "r12"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.164
+        },
+        {
+          "query": "Marselle",
+          "expected": [
+            "r3"
+          ],
+          "retrieved": [
+            "r3"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.918
+        },
+        {
+          "query": "horbor",
+          "expected": [
+            "r1"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 2.008
+        },
+        {
+          "query": "radio work at night",
+          "expected": [
+            "r2"
+          ],
+          "retrieved": [
+            "r2"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.954
+        },
+        {
+          "query": "what was she employed as?",
+          "expected": [
+            "r2"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 1.958
+        },
+        {
+          "query": "which city did they move to?",
+          "expected": [
+            "r3"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 1.92
+        },
+        {
+          "query": "what did she do with timepieces?",
+          "expected": [
+            "r4"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 2.011
+        },
+        {
+          "query": "what dish did she cook?",
+          "expected": [
+            "r6"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 1.935
+        },
+        {
+          "query": "what did she teach her granddaughter?",
+          "expected": [
+            "r9"
+          ],
+          "retrieved": [
+            "r9"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.001
+        },
+        {
+          "query": "space telescope",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 1.935
+        },
+        {
+          "query": "basketball league",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.069
+        },
+        {
+          "query": "surgical residency",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 1.994
+        },
+        {
+          "query": "what year did she die?",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.022
+        },
+        {
+          "query": "which school did she attend?",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.007
+        },
+        {
+          "query": "where was the theater located?",
+          "expected": [],
+          "retrieved": [
+            "r5",
+            "r3"
+          ],
+          "top1_correct": false,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "latency_ms": 2.053
+        },
+        {
+          "query": "what was her salary as a radio operator?",
+          "expected": [],
+          "retrieved": [
+            "r2"
+          ],
+          "top1_correct": false,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "latency_ms": 2.016
+        },
+        {
+          "query": "which brand were her pocket watches?",
+          "expected": [],
+          "retrieved": [
+            "r4"
+          ],
+          "top1_correct": false,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "latency_ms": 2.061
+        },
+        {
+          "query": "what was the sailboat called?",
+          "expected": [],
+          "retrieved": [
+            "r8"
+          ],
+          "top1_correct": false,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "latency_ms": 1.984
+        },
+        {
+          "query": "which neighborhood in Marseille?",
+          "expected": [],
+          "retrieved": [
+            "r3"
+          ],
+          "top1_correct": false,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "latency_ms": 2.04
+        }
+      ]
+    },
+    {
+      "mode": "hybrid",
+      "positive_top1_accuracy": 0.65,
+      "mean_recall_at_5": 0.625,
+      "mrr": 0.65,
+      "negative_abstention_rate": 0.5,
+      "details": [
+        {
+          "query": "Alexandria harbor",
+          "expected": [
+            "r1"
+          ],
+          "retrieved": [
+            "r1"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.972
+        },
+        {
+          "query": "maritime radio operator",
+          "expected": [
+            "r2"
+          ],
+          "retrieved": [
+            "r2"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.053
+        },
+        {
+          "query": "Marseille relocation",
+          "expected": [
+            "r3"
+          ],
+          "retrieved": [
+            "r3"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.986
+        },
+        {
+          "query": "pocket watches",
+          "expected": [
+            "r4"
+          ],
+          "retrieved": [
+            "r4"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.994
+        },
+        {
+          "query": "costume designer",
+          "expected": [
+            "r5"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 1.972
+        },
+        {
+          "query": "lentil soup cumin",
+          "expected": [
+            "r6"
+          ],
+          "retrieved": [
+            "r6"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.012
+        },
+        {
+          "query": "adult literacy award",
+          "expected": [
+            "r7"
+          ],
+          "retrieved": [
+            "r7"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.99
+        },
+        {
+          "query": "weekend fishing",
+          "expected": [
+            "r8"
+          ],
+          "retrieved": [
+            "r8"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.021
+        },
+        {
+          "query": "Arabic poetry",
+          "expected": [
+            "r9"
+          ],
+          "retrieved": [
+            "r9"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.993
+        },
+        {
+          "query": "favorite hobby",
+          "expected": [
+            "r10"
+          ],
+          "retrieved": [
+            "r10"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.081
+        },
+        {
+          "query": "birthplace",
+          "expected": [
+            "r1",
+            "r11"
+          ],
+          "retrieved": [
+            "r11"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.987
+        },
+        {
+          "query": "botanical garden",
+          "expected": [
+            "r12"
+          ],
+          "retrieved": [
+            "r12"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.061
+        },
+        {
+          "query": "Marselle",
+          "expected": [
+            "r3"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 2.149
+        },
+        {
+          "query": "horbor",
+          "expected": [
+            "r1"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 2.123
+        },
+        {
+          "query": "radio work at night",
+          "expected": [
+            "r2"
+          ],
+          "retrieved": [
+            "r2"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.009
+        },
+        {
+          "query": "what was she employed as?",
+          "expected": [
+            "r2"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 2.137
+        },
+        {
+          "query": "which city did they move to?",
+          "expected": [
+            "r3"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 2.008
+        },
+        {
+          "query": "what did she do with timepieces?",
+          "expected": [
+            "r4"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 2.085
+        },
+        {
+          "query": "what dish did she cook?",
+          "expected": [
+            "r6"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 1.996
+        },
+        {
+          "query": "what did she teach her granddaughter?",
+          "expected": [
+            "r9"
+          ],
+          "retrieved": [
+            "r9"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.093
+        },
+        {
+          "query": "space telescope",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 1.978
+        },
+        {
+          "query": "basketball league",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.026
+        },
+        {
+          "query": "surgical residency",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 1.987
+        },
+        {
+          "query": "what year did she die?",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 1.991
+        },
+        {
+          "query": "which school did she attend?",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 1.996
+        },
+        {
+          "query": "where was the theater located?",
+          "expected": [],
+          "retrieved": [
+            "r5"
+          ],
+          "top1_correct": false,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "latency_ms": 2.022
+        },
+        {
+          "query": "what was her salary as a radio operator?",
+          "expected": [],
+          "retrieved": [
+            "r2"
+          ],
+          "top1_correct": false,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "latency_ms": 2.054
+        },
+        {
+          "query": "which brand were her pocket watches?",
+          "expected": [],
+          "retrieved": [
+            "r4"
+          ],
+          "top1_correct": false,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "latency_ms": 2.116
+        },
+        {
+          "query": "what was the sailboat called?",
+          "expected": [],
+          "retrieved": [
+            "r8"
+          ],
+          "top1_correct": false,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "latency_ms": 2.067
+        },
+        {
+          "query": "which neighborhood in Marseille?",
+          "expected": [],
+          "retrieved": [
+            "r3"
+          ],
+          "top1_correct": false,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "latency_ms": 2.061
+        }
+      ]
+    },
+    {
+      "mode": "rrf",
+      "positive_top1_accuracy": 0.75,
+      "mean_recall_at_5": 0.725,
+      "mrr": 0.75,
+      "negative_abstention_rate": 0.5,
+      "details": [
+        {
+          "query": "Alexandria harbor",
+          "expected": [
+            "r1"
+          ],
+          "retrieved": [
+            "r1"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.06
+        },
+        {
+          "query": "maritime radio operator",
+          "expected": [
+            "r2"
+          ],
+          "retrieved": [
+            "r2"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.034
+        },
+        {
+          "query": "Marseille relocation",
+          "expected": [
+            "r3"
+          ],
+          "retrieved": [
+            "r3",
+            "r11"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.075
+        },
+        {
+          "query": "pocket watches",
+          "expected": [
+            "r4"
+          ],
+          "retrieved": [
+            "r4"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.054
+        },
+        {
+          "query": "costume designer",
+          "expected": [
+            "r5"
+          ],
+          "retrieved": [
+            "r5"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.055
+        },
+        {
+          "query": "lentil soup cumin",
+          "expected": [
+            "r6"
+          ],
+          "retrieved": [
+            "r6"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.03
+        },
+        {
+          "query": "adult literacy award",
+          "expected": [
+            "r7"
+          ],
+          "retrieved": [
+            "r7"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.062
+        },
+        {
+          "query": "weekend fishing",
+          "expected": [
+            "r8"
+          ],
+          "retrieved": [
+            "r8"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 1.97
+        },
+        {
+          "query": "Arabic poetry",
+          "expected": [
+            "r9"
+          ],
+          "retrieved": [
+            "r9"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.025
+        },
+        {
+          "query": "favorite hobby",
+          "expected": [
+            "r10"
+          ],
+          "retrieved": [
+            "r10"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.144
+        },
+        {
+          "query": "birthplace",
+          "expected": [
+            "r1",
+            "r11"
+          ],
+          "retrieved": [
+            "r11"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 0.5,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.098
+        },
+        {
+          "query": "botanical garden",
+          "expected": [
+            "r12"
+          ],
+          "retrieved": [
+            "r12"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.012
+        },
+        {
+          "query": "Marselle",
+          "expected": [
+            "r3"
+          ],
+          "retrieved": [
+            "r3"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.007
+        },
+        {
+          "query": "horbor",
+          "expected": [
+            "r1"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 2.2
+        },
+        {
+          "query": "radio work at night",
+          "expected": [
+            "r2"
+          ],
+          "retrieved": [
+            "r2"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.601
+        },
+        {
+          "query": "what was she employed as?",
+          "expected": [
+            "r2"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 2.458
+        },
+        {
+          "query": "which city did they move to?",
+          "expected": [
+            "r3"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 2.422
+        },
+        {
+          "query": "what did she do with timepieces?",
+          "expected": [
+            "r4"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 2.476
+        },
+        {
+          "query": "what dish did she cook?",
+          "expected": [
+            "r6"
+          ],
+          "retrieved": [],
+          "top1_correct": false,
+          "recall_at_5": 0.0,
+          "reciprocal_rank": 0,
+          "abstained": true,
+          "latency_ms": 2.509
+        },
+        {
+          "query": "what did she teach her granddaughter?",
+          "expected": [
+            "r9"
+          ],
+          "retrieved": [
+            "r9"
+          ],
+          "top1_correct": true,
+          "recall_at_5": 1.0,
+          "reciprocal_rank": 1.0,
+          "abstained": false,
+          "latency_ms": 2.371
+        },
+        {
+          "query": "space telescope",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.701
+        },
+        {
+          "query": "basketball league",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.331
+        },
+        {
+          "query": "surgical residency",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.317
+        },
+        {
+          "query": "what year did she die?",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.35
+        },
+        {
+          "query": "which school did she attend?",
+          "expected": [],
+          "retrieved": [],
+          "top1_correct": true,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": true,
+          "latency_ms": 2.328
+        },
+        {
+          "query": "where was the theater located?",
+          "expected": [],
+          "retrieved": [
+            "r5",
+            "r3"
+          ],
+          "top1_correct": false,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "latency_ms": 2.332
+        },
+        {
+          "query": "what was her salary as a radio operator?",
+          "expected": [],
+          "retrieved": [
+            "r2"
+          ],
+          "top1_correct": false,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "latency_ms": 2.394
+        },
+        {
+          "query": "which brand were her pocket watches?",
+          "expected": [],
+          "retrieved": [
+            "r4"
+          ],
+          "top1_correct": false,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "latency_ms": 2.401
+        },
+        {
+          "query": "what was the sailboat called?",
+          "expected": [],
+          "retrieved": [
+            "r8"
+          ],
+          "top1_correct": false,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "latency_ms": 2.335
+        },
+        {
+          "query": "which neighborhood in Marseille?",
+          "expected": [],
+          "retrieved": [
+            "r3"
+          ],
+          "top1_correct": false,
+          "recall_at_5": null,
+          "reciprocal_rank": null,
+          "abstained": false,
+          "latency_ms": 2.451
+        }
+      ]
+    }
+  ]
+}

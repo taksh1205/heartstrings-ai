@@ -1,0 +1,140 @@
+{
+  "scope": "previously inspected developer-authored synthetic regression; not independent validation",
+  "fixture_sha256": "c690f8c608e9a524055279130c7b50be8dba51e218aade571bcd54d830ef6ae6",
+  "positive_count": 8,
+  "negative_count": 8,
+  "correct_top1": 8,
+  "correct_abstention": 8,
+  "exact_offsets_all": true,
+  "rows": [
+    {
+      "question": "Where was Mira born?",
+      "expected": "birth",
+      "retrieved": [
+        "birth"
+      ],
+      "exact_offsets": true,
+      "answerability": "attribute_evidence"
+    },
+    {
+      "question": "When was Mira born?",
+      "expected": "birth",
+      "retrieved": [
+        "birth"
+      ],
+      "exact_offsets": true,
+      "answerability": "attribute_evidence"
+    },
+    {
+      "question": "How many children did she have?",
+      "expected": "family",
+      "retrieved": [
+        "family"
+      ],
+      "exact_offsets": true,
+      "answerability": "attribute_evidence"
+    },
+    {
+      "question": "Which brand was her car?",
+      "expected": "vehicle",
+      "retrieved": [
+        "vehicle"
+      ],
+      "exact_offsets": true,
+      "answerability": "attribute_evidence"
+    },
+    {
+      "question": "What was the boat called?",
+      "expected": "boat",
+      "retrieved": [
+        "boat"
+      ],
+      "exact_offsets": true,
+      "answerability": "attribute_evidence"
+    },
+    {
+      "question": "When did she marry?",
+      "expected": "marriage",
+      "retrieved": [
+        "marriage"
+      ],
+      "exact_offsets": true,
+      "answerability": "attribute_evidence"
+    },
+    {
+      "question": "clock repairs",
+      "expected": "work",
+      "retrieved": [
+        "work"
+      ],
+      "exact_offsets": true,
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "question": "what flowers did she grow",
+      "expected": "hobby",
+      "retrieved": [
+        "hobby",
+        "migration"
+      ],
+      "exact_offsets": true,
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "question": "What was her salary?",
+      "expected": null,
+      "retrieved": [],
+      "exact_offsets": true,
+      "answerability": "insufficient_attribute_evidence"
+    },
+    {
+      "question": "What year did she move overseas?",
+      "expected": null,
+      "retrieved": [],
+      "exact_offsets": true,
+      "answerability": "insufficient_attribute_evidence"
+    },
+    {
+      "question": "What university did Mira graduate from?",
+      "expected": null,
+      "retrieved": [],
+      "exact_offsets": true,
+      "answerability": "insufficient_attribute_evidence"
+    },
+    {
+      "question": "What year did Mira die?",
+      "expected": null,
+      "retrieved": [],
+      "exact_offsets": true,
+      "answerability": "insufficient_attribute_evidence"
+    },
+    {
+      "question": "What was her grandson named?",
+      "expected": null,
+      "retrieved": [],
+      "exact_offsets": true,
+      "answerability": "insufficient_attribute_evidence"
+    },
+    {
+      "question": "Which brand was her freezer?",
+      "expected": null,
+      "retrieved": [],
+      "exact_offsets": true,
+      "answerability": "insufficient_attribute_evidence"
+    },
+    {
+      "question": "What was her favorite song?",
+      "expected": null,
+      "retrieved": [],
+      "exact_offsets": true,
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "question": "What was her brother\u2019s birthday?",
+      "expected": null,
+      "retrieved": [],
+      "exact_offsets": true,
+      "answerability": "insufficient_attribute_evidence"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "scope": "Developer-authored relation unit challenge, not end-to-end retrieval or independent validation",
+  "fixture_sha256": "eea59af5bbcc8ad8eb1cc1286ee8df269f624c571b5b7bd47e4501223c528faa",
+  "rows": [
+    {
+      "question": "Where was he born?",
+      "quote": "He was born in Nairobi.",
+      "expected": true,
+      "legacy": true,
+      "current": true
+    },
+    {
+      "question": "Where was he born?",
+      "quote": "He worked in Nairobi.",
+      "expected": false,
+      "legacy": true,
+      "current": false
+    },
+    {
+      "question": "Which brand was his radio?",
+      "quote": "His radio brand was Zenith.",
+      "expected": true,
+      "legacy": true,
+      "current": true
+    },
+    {
+      "question": "Which brand was his radio?",
+      "quote": "His shoes were made by Adidas.",
+      "expected": false,
+      "legacy": true,
+      "current": false
+    },
+    {
+      "question": "What year did he move abroad?",
+      "quote": "He moved abroad in 1973.",
+      "expected": true,
+      "legacy": true,
+      "current": true
+    },
+    {
+      "question": "What year did he move abroad?",
+      "quote": "He moved to another neighborhood in 1973.",
+      "expected": false,
+      "legacy": true,
+      "current": false
+    },
+    {
+      "question": "How many children did he have?",
+      "quote": "He had four children.",
+      "expected": true,
+      "legacy": true,
+      "current": true
+    },
+    {
+      "question": "How many children did he have?",
+      "quote": "He taught children at school.",
+      "expected": false,
+      "legacy": true,
+      "current": false
+    },
+    {
+      "question": "What university did he graduate from?",
+      "quote": "He graduated from Makerere University.",
+      "expected": true,
+      "legacy": true,
+      "current": true
+    },
+    {
+      "question": "What university did he graduate from?",
+      "quote": "He attended Makerere University.",
+      "expected": false,
+      "legacy": true,
+      "current": false
+    },
+    {
+      "question": "What was his dog called?",
+      "quote": "His dog was called Jasper.",
+      "expected": true,
+      "legacy": true,
+      "current": true
+    },
+    {
+      "question": "What was his dog called?",
+      "quote": "He walked his dog every morning.",
+      "expected": false,
+      "legacy": true,
+      "current": false
+    },
+    {
+      "question": "When did he marry?",
+      "quote": "They married in 1978.",
+      "expected": true,
+      "legacy": true,
+      "current": true
+    },
+    {
+      "question": "When did he marry?",
+      "quote": "They met in 1978.",
+      "expected": false,
+      "legacy": true,
+      "current": false
+    }
+  ],
+  "legacy_correct": 7,
+  "current_correct": 14
+}

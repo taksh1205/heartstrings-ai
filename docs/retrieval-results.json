@@ -1,0 +1,49 @@
+{
+  "dataset": "synthetic smoke cases",
+  "passed": 6,
+  "total": 6,
+  "cases": [
+    {
+      "query": "chemistry teacher",
+      "expected": "1",
+      "actual": "1",
+      "passed": true,
+      "latency_ms": 594.69
+    },
+    {
+      "query": "orchids",
+      "expected": "2",
+      "actual": "2",
+      "passed": true,
+      "latency_ms": 1.12
+    },
+    {
+      "query": "Seattle relocation",
+      "expected": "3",
+      "actual": "3",
+      "passed": true,
+      "latency_ms": 1.23
+    },
+    {
+      "query": "mango recipe",
+      "expected": "4",
+      "actual": "4",
+      "passed": true,
+      "latency_ms": 1.05
+    },
+    {
+      "query": "astronaut mission",
+      "expected": null,
+      "actual": null,
+      "passed": true,
+      "latency_ms": 1.05
+    },
+    {
+      "query": "quantum computing",
+      "expected": null,
+      "actual": null,
+      "passed": true,
+      "latency_ms": 1.11
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "scope": "existing development challenge, not independent validation; rules developed after inspecting prior results",
+  "metrics": {
+    "raw_sources": {
+      "positive_top1": 0.65,
+      "negative_abstention": 0.5
+    },
+    "assistant_sources": {
+      "positive_top1": 0.65,
+      "negative_abstention": 0.7
+    }
+  },
+  "rows": [
+    {
+      "query": "Alexandria harbor",
+      "expected": [
+        "r1"
+      ],
+      "raw_sources": [
+        "r1",
+        "r1"
+      ],
+      "assistant_sources": [
+        "r1",
+        "r1"
+      ],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "maritime radio operator",
+      "expected": [
+        "r2"
+      ],
+      "raw_sources": [
+        "r2"
+      ],
+      "assistant_sources": [
+        "r2"
+      ],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "Marseille relocation",
+      "expected": [
+        "r3"
+      ],
+      "raw_sources": [
+        "r3"
+      ],
+      "assistant_sources": [
+        "r3"
+      ],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "pocket watches",
+      "expected": [
+        "r4"
+      ],
+      "raw_sources": [
+        "r4"
+      ],
+      "assistant_sources": [
+        "r4"
+      ],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "costume designer",
+      "expected": [
+        "r5"
+      ],
+      "raw_sources": [],
+      "assistant_sources": [],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "lentil soup cumin",
+      "expected": [
+        "r6"
+      ],
+      "raw_sources": [
+        "r6"
+      ],
+      "assistant_sources": [
+        "r6"
+      ],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "adult literacy award",
+      "expected": [
+        "r7"
+      ],
+      "raw_sources": [
+        "r7"
+      ],
+      "assistant_sources": [
+        "r7"
+      ],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "weekend fishing",
+      "expected": [
+        "r8"
+      ],
+      "raw_sources": [
+        "r8"
+      ],
+      "assistant_sources": [
+        "r8"
+      ],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "Arabic poetry",
+      "expected": [
+        "r9"
+      ],
+      "raw_sources": [
+        "r9"
+      ],
+      "assistant_sources": [
+        "r9"
+      ],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "favorite hobby",
+      "expected": [
+        "r10"
+      ],
+      "raw_sources": [
+        "r10"
+      ],
+      "assistant_sources": [
+        "r10"
+      ],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "birthplace",
+      "expected": [
+        "r1",
+        "r11"
+      ],
+      "raw_sources": [
+        "r11"
+      ],
+      "assistant_sources": [
+        "r11"
+      ],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "botanical garden",
+      "expected": [
+        "r12"
+      ],
+      "raw_sources": [
+        "r12"
+      ],
+      "assistant_sources": [
+        "r12"
+      ],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "Marselle",
+      "expected": [
+        "r3"
+      ],
+      "raw_sources": [],
+      "assistant_sources": [],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "horbor",
+      "expected": [
+        "r1"
+      ],
+      "raw_sources": [],
+      "assistant_sources": [],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "radio work at night",
+      "expected": [
+        "r2"
+      ],
+      "raw_sources": [
+        "r2"
+      ],
+      "assistant_sources": [
+        "r2"
+      ],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "what was she employed as?",
+      "expected": [
+        "r2"
+      ],
+      "raw_sources": [],
+      "assistant_sources": [],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "which city did they move to?",
+      "expected": [
+        "r3"
+      ],
+      "raw_sources": [],
+      "assistant_sources": [],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "what did she do with timepieces?",
+      "expected": [
+        "r4"
+      ],
+      "raw_sources": [],
+      "assistant_sources": [],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "what dish did she cook?",
+      "expected": [
+        "r6"
+      ],
+      "raw_sources": [],
+      "assistant_sources": [],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "what did she teach her granddaughter?",
+      "expected": [
+        "r9"
+      ],
+      "raw_sources": [
+        "r9"
+      ],
+      "assistant_sources": [
+        "r9"
+      ],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "space telescope",
+      "expected": [],
+      "raw_sources": [],
+      "assistant_sources": [],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "basketball league",
+      "expected": [],
+      "raw_sources": [],
+      "assistant_sources": [],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "surgical residency",
+      "expected": [],
+      "raw_sources": [],
+      "assistant_sources": [],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "what year did she die?",
+      "expected": [],
+      "raw_sources": [],
+      "assistant_sources": [],
+      "answerability": "insufficient_attribute_evidence"
+    },
+    {
+      "query": "which school did she attend?",
+      "expected": [],
+      "raw_sources": [],
+      "assistant_sources": [],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "where was the theater located?",
+      "expected": [],
+      "raw_sources": [
+        "r5"
+      ],
+      "assistant_sources": [
+        "r5"
+      ],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "what was her salary as a radio operator?",
+      "expected": [],
+      "raw_sources": [
+        "r2"
+      ],
+      "assistant_sources": [],
+      "answerability": "insufficient_attribute_evidence"
+    },
+    {
+      "query": "which brand were her pocket watches?",
+      "expected": [],
+      "raw_sources": [
+        "r4"
+      ],
+      "assistant_sources": [],
+      "answerability": "insufficient_attribute_evidence"
+    },
+    {
+      "query": "what was the sailboat called?",
+      "expected": [],
+      "raw_sources": [
+        "r8"
+      ],
+      "assistant_sources": [
+        "r8"
+      ],
+      "answerability": "candidate_retrieval"
+    },
+    {
+      "query": "which neighborhood in Marseille?",
+      "expected": [],
+      "raw_sources": [
+        "r3"
+      ],
+      "assistant_sources": [
+        "r3"
+      ],
+      "answerability": "candidate_retrieval"
+    }
+  ]
+}

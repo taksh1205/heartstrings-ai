@@ -1,0 +1,988 @@
+{
+  "scope": "Developer-authored frozen synthetic evaluation; not independent external validation.",
+  "archives": 4,
+  "total_cases": 64,
+  "positive_count": 32,
+  "negative_count": 32,
+  "correct_top1": 28,
+  "correct_abstention": 22,
+  "exact_offsets_all": true,
+  "latency_median_seconds": 0.001926,
+  "latency_max_seconds": 0.767683,
+  "results": {
+    "amina.json": {
+      "fixture_sha256": "f29e6d6b297b07b6b22c9913430f37b6339c97555de15f2baa93e040c274bd51",
+      "positive_count": 8,
+      "negative_count": 8,
+      "correct_top1": 7,
+      "correct_abstention": 7,
+      "exact_offsets_all": true,
+      "rows": [
+        {
+          "question": "Where was Amina born?",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.767683,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "When was she born?",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.003123,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "neighborhood bakery",
+          "expected": "1",
+          "retrieved": [
+            "1"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.002218,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "When did Amina marry?",
+          "expected": "2",
+          "retrieved": [
+            "2"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.002859,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "what did she grow",
+          "expected": "3",
+          "retrieved": [
+            "3"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.002153,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "ceramic bowl collection",
+          "expected": "5",
+          "retrieved": [
+            "5"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.00205,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "literacy class volunteering",
+          "expected": "6",
+          "retrieved": [
+            "6"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001996,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "How many children did she have?",
+          "expected": "7",
+          "retrieved": [],
+          "correct": false,
+          "exact_offsets": true,
+          "latency_seconds": 0.002068,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "When did Amina graduate?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.002358,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "What was her salary?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.002036,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "Where did Amina move overseas?",
+          "expected": null,
+          "retrieved": [
+            "2",
+            "9",
+            "0",
+            "5"
+          ],
+          "correct": false,
+          "exact_offsets": true,
+          "latency_seconds": 0.002041,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "What year did she die?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.00205,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "What was the name of her school?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001963,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "What was the brand of her car?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001939,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "What was her favorite song?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.002019,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "What was the name of her grandson?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001929,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        }
+      ]
+    },
+    "elsa.json": {
+      "fixture_sha256": "8b82a7233c0d4a2d255eda773da78897609406170d412a5654517807924a9f6d",
+      "positive_count": 8,
+      "negative_count": 8,
+      "correct_top1": 7,
+      "correct_abstention": 5,
+      "exact_offsets_all": true,
+      "rows": [
+        {
+          "question": "Where was Elsa born?",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.002275,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "When was Elsa born?",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.002102,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "coastal lighthouse keeper",
+          "expected": "1",
+          "retrieved": [
+            "1",
+            "6"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.002315,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "When did Elsa marry?",
+          "expected": "2",
+          "retrieved": [
+            "2"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.002221,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "What musical instrument did she play?",
+          "expected": "3",
+          "retrieved": [],
+          "correct": false,
+          "exact_offsets": true,
+          "latency_seconds": 0.001936,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "What berries did she grow?",
+          "expected": "5",
+          "retrieved": [
+            "5"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.00182,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "wildlife rescue volunteering",
+          "expected": "6",
+          "retrieved": [
+            "6"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.00199,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "How many children did she have?",
+          "expected": "7",
+          "retrieved": [
+            "7"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001906,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "When did Elsa graduate?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.002256,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "What was her salary?",
+          "expected": null,
+          "retrieved": [
+            "11"
+          ],
+          "correct": false,
+          "exact_offsets": true,
+          "latency_seconds": 0.002253,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "When did Elsa move overseas?",
+          "expected": null,
+          "retrieved": [
+            "2",
+            "9",
+            "0"
+          ],
+          "correct": false,
+          "exact_offsets": true,
+          "latency_seconds": 0.001797,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "What brand was her television?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001846,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "What was her favorite song?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001939,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "What year did she die?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.002128,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "What was the name of her school?",
+          "expected": null,
+          "retrieved": [
+            "4"
+          ],
+          "correct": false,
+          "exact_offsets": true,
+          "latency_seconds": 0.002004,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "What was the name of her grandson?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.00192,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        }
+      ]
+    },
+    "hana.json": {
+      "fixture_sha256": "83781bd8101c98575bfe59ba9fb97642b711824d6eb5abba81bb016c3cddd478",
+      "positive_count": 8,
+      "negative_count": 8,
+      "correct_top1": 7,
+      "correct_abstention": 4,
+      "exact_offsets_all": true,
+      "rows": [
+        {
+          "question": "Where was Hana born?",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.00196,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "When was Hana born?",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.00174,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "railway ticket clerk",
+          "expected": "1",
+          "retrieved": [
+            "1"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001857,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "When did Hana marry?",
+          "expected": "2",
+          "retrieved": [
+            "2"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.002202,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "winter evening calligraphy",
+          "expected": "3",
+          "retrieved": [
+            "3"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.002274,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "What flowers did she grow?",
+          "expected": "5",
+          "retrieved": [
+            "10"
+          ],
+          "correct": false,
+          "exact_offsets": true,
+          "latency_seconds": 0.001869,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "recycling center volunteering",
+          "expected": "6",
+          "retrieved": [
+            "6"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001729,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "When did Hana graduate?",
+          "expected": "7",
+          "retrieved": [
+            "7"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001909,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "When did Hana move overseas?",
+          "expected": null,
+          "retrieved": [
+            "10",
+            "9",
+            "2",
+            "0",
+            "7"
+          ],
+          "correct": false,
+          "exact_offsets": true,
+          "latency_seconds": 0.001683,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "What was her salary?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001635,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "What was the name of her dog?",
+          "expected": null,
+          "retrieved": [
+            "11"
+          ],
+          "correct": false,
+          "exact_offsets": true,
+          "latency_seconds": 0.001629,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "What motorcycle brand did she own?",
+          "expected": null,
+          "retrieved": [
+            "10"
+          ],
+          "correct": false,
+          "exact_offsets": true,
+          "latency_seconds": 0.001656,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "What was her favorite song?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001608,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "What year did she die?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001683,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "How many children did Hana have?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001667,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "What was the name of her school?",
+          "expected": null,
+          "retrieved": [
+            "7"
+          ],
+          "correct": false,
+          "exact_offsets": true,
+          "latency_seconds": 0.001687,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        }
+      ]
+    },
+    "tomas.json": {
+      "fixture_sha256": "4f60d957a8a7423b3da063064bfe716202456020036308a94edb2904640f7919",
+      "positive_count": 8,
+      "negative_count": 8,
+      "correct_top1": 7,
+      "correct_abstention": 6,
+      "exact_offsets_all": true,
+      "rows": [
+        {
+          "question": "Where was Tomas born?",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001816,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "When was Tomas born?",
+          "expected": "0",
+          "retrieved": [
+            "0"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001731,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "repairing fishing nets",
+          "expected": "1",
+          "retrieved": [
+            "1"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001683,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "When did Tomas marry?",
+          "expected": "2",
+          "retrieved": [
+            "2"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001831,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "What musical instrument did he play?",
+          "expected": "3",
+          "retrieved": [],
+          "correct": false,
+          "exact_offsets": true,
+          "latency_seconds": 0.001871,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "What fruit did he grow?",
+          "expected": "5",
+          "retrieved": [
+            "5"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001732,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "community kitchen volunteering",
+          "expected": "6",
+          "retrieved": [
+            "6"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001723,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "How many children did he have?",
+          "expected": "7",
+          "retrieved": [
+            "7"
+          ],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001776,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "When did Tomas graduate?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001948,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "What was his salary?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001755,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "What was the name of his boat?",
+          "expected": null,
+          "retrieved": [
+            "8"
+          ],
+          "correct": false,
+          "exact_offsets": true,
+          "latency_seconds": 0.001736,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "What year did he move abroad?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.002002,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "What was his favorite color?",
+          "expected": null,
+          "retrieved": [
+            "11"
+          ],
+          "correct": false,
+          "exact_offsets": true,
+          "latency_seconds": 0.001777,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": [
+            "hybrid"
+          ]
+        },
+        {
+          "question": "What brand was his accordion?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001846,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "What year did he die?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001716,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        },
+        {
+          "question": "What was his school named?",
+          "expected": null,
+          "retrieved": [],
+          "correct": true,
+          "exact_offsets": true,
+          "latency_seconds": 0.001923,
+          "mode": "extractive passage retrieval",
+          "neural_validation": "not_applied",
+          "warning": null,
+          "retrieval_backends": []
+        }
+      ]
+    }
+  }
+}

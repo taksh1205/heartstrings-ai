@@ -1,0 +1,119 @@
+{
+  "scope": "Developer-authored fictional holdout. Frozen before first execution. Not independent external evidence.",
+  "documents": [
+    {
+      "id": "0",
+      "body": "Hana was born in Sapporo in 1947."
+    },
+    {
+      "id": "1",
+      "body": "She worked as a railway ticket clerk."
+    },
+    {
+      "id": "2",
+      "body": "Hana married Kenji in 1970."
+    },
+    {
+      "id": "3",
+      "body": "She practiced calligraphy on winter evenings."
+    },
+    {
+      "id": "4",
+      "body": "Her sister was born in Osaka in 1952."
+    },
+    {
+      "id": "5",
+      "body": "She planted tulips and chrysanthemums beside the porch."
+    },
+    {
+      "id": "6",
+      "body": "She volunteered at a neighborhood recycling center."
+    },
+    {
+      "id": "7",
+      "body": "Hana graduated from high school in 1965."
+    },
+    {
+      "id": "8",
+      "body": "Her son moved to Australia in 2001."
+    },
+    {
+      "id": "9",
+      "body": "Hana visited Kyoto in 1998."
+    },
+    {
+      "id": "10",
+      "body": "She did not own a motorcycle."
+    },
+    {
+      "id": "11",
+      "body": "Her cousin named his dog Momo."
+    }
+  ],
+  "cases": [
+    {
+      "question": "Where was Hana born?",
+      "expected": "0"
+    },
+    {
+      "question": "When was Hana born?",
+      "expected": "0"
+    },
+    {
+      "question": "railway ticket clerk",
+      "expected": "1"
+    },
+    {
+      "question": "When did Hana marry?",
+      "expected": "2"
+    },
+    {
+      "question": "winter evening calligraphy",
+      "expected": "3"
+    },
+    {
+      "question": "What flowers did she grow?",
+      "expected": "5"
+    },
+    {
+      "question": "recycling center volunteering",
+      "expected": "6"
+    },
+    {
+      "question": "When did Hana graduate?",
+      "expected": "7"
+    },
+    {
+      "question": "When did Hana move overseas?",
+      "expected": null
+    },
+    {
+      "question": "What was her salary?",
+      "expected": null
+    },
+    {
+      "question": "What was the name of her dog?",
+      "expected": null
+    },
+    {
+      "question": "What motorcycle brand did she own?",
+      "expected": null
+    },
+    {
+      "question": "What was her favorite song?",
+      "expected": null
+    },
+    {
+      "question": "What year did she die?",
+      "expected": null
+    },
+    {
+      "question": "How many children did Hana have?",
+      "expected": null
+    },
+    {
+      "question": "What was the name of her school?",
+      "expected": null
+    }
+  ]
+}

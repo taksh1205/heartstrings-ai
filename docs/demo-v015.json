@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "data": "fictional, temporary SQLite archive deleted after run",
+  "interview_complete": true,
+  "facts": [
+    {
+      "field": "birth_year",
+      "value": "1942"
+    },
+    {
+      "field": "birthplace",
+      "value": "Mysuru"
+    },
+    {
+      "field": "career",
+      "value": "Physics teacher"
+    },
+    {
+      "field": "interest",
+      "value": "Violin restoration"
+    }
+  ],
+  "verified_biography_chapters": 4,
+  "graph_nodes": 5,
+  "graph_edges": 4,
+  "pending_contribution_excluded_before_approval": true,
+  "private_letter_excluded": true,
+  "answer": "She played chamber music with her neighbors.",
+  "answer_mode": "extractive passage retrieval",
+  "qr_and_export_verified": true,
+  "public_view_verified": true
+}

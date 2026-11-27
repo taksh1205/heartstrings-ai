@@ -1,0 +1,119 @@
+{
+  "scope": "Developer-authored fictional holdout. Frozen before first execution. Not independent external evidence.",
+  "documents": [
+    {
+      "id": "0",
+      "body": "Amina was born in Tangier in 1944."
+    },
+    {
+      "id": "1",
+      "body": "She maintained the neighborhood bakery for twenty years."
+    },
+    {
+      "id": "2",
+      "body": "Amina married Idris in 1967."
+    },
+    {
+      "id": "3",
+      "body": "She grew mint and figs in a courtyard."
+    },
+    {
+      "id": "4",
+      "body": "Her brother graduated from university in 1974."
+    },
+    {
+      "id": "5",
+      "body": "Amina collected ceramic bowls from local markets."
+    },
+    {
+      "id": "6",
+      "body": "She volunteered at a free literacy class every Thursday."
+    },
+    {
+      "id": "7",
+      "body": "She had two daughters and one son."
+    },
+    {
+      "id": "8",
+      "body": "Her daughter moved to Marseille in 1996."
+    },
+    {
+      "id": "9",
+      "body": "Amina visited Lisbon in 1989."
+    },
+    {
+      "id": "10",
+      "body": "She never worked as a nurse."
+    },
+    {
+      "id": "11",
+      "body": "Perhaps her salary was 300 dirhams."
+    }
+  ],
+  "cases": [
+    {
+      "question": "Where was Amina born?",
+      "expected": "0"
+    },
+    {
+      "question": "When was she born?",
+      "expected": "0"
+    },
+    {
+      "question": "neighborhood bakery",
+      "expected": "1"
+    },
+    {
+      "question": "When did Amina marry?",
+      "expected": "2"
+    },
+    {
+      "question": "what did she grow",
+      "expected": "3"
+    },
+    {
+      "question": "ceramic bowl collection",
+      "expected": "5"
+    },
+    {
+      "question": "literacy class volunteering",
+      "expected": "6"
+    },
+    {
+      "question": "How many children did she have?",
+      "expected": "7"
+    },
+    {
+      "question": "When did Amina graduate?",
+      "expected": null
+    },
+    {
+      "question": "What was her salary?",
+      "expected": null
+    },
+    {
+      "question": "Where did Amina move overseas?",
+      "expected": null
+    },
+    {
+      "question": "What year did she die?",
+      "expected": null
+    },
+    {
+      "question": "What was the name of her school?",
+      "expected": null
+    },
+    {
+      "question": "What was the brand of her car?",
+      "expected": null
+    },
+    {
+      "question": "What was her favorite song?",
+      "expected": null
+    },
+    {
+      "question": "What was the name of her grandson?",
+      "expected": null
+    }
+  ]
+}

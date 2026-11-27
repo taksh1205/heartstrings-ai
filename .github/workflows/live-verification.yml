@@ -1,0 +1,61 @@
+name: Optional live AI acceptance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HEARTSTRINGS_EMBEDDING_MODEL: /tmp/hs-models/embedding
+      HEARTSTRINGS_RERANK_MODEL: /tmp/hs-models/reranker
+      HEARTSTRINGS_WHISPER_MODEL: /tmp/hs-models/speech
+      HEARTSTRINGS_QA_MODEL: /tmp/hs-models/qa
+      HEARTSTRINGS_NLI_MODEL: /tmp/hs-models/nli
+      HEARTSTRINGS_LOCAL_LLM_MODEL: qwen2.5:0.5b
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
+      - run: pip install -r requirements-neural.txt -r requirements-media.txt
+      - name: Provision public model weights (synthetic data only)
+        run: |
+          python - <<'PY'
+          import json, os
+          from huggingface_hub import HfApi, snapshot_download
+          revisions = {}
+          for repo, key in [('sentence-transformers/all-MiniLM-L6-v2','HEARTSTRINGS_EMBEDDING_MODEL'), ('cross-encoder/ms-marco-MiniLM-L6-v2','HEARTSTRINGS_RERANK_MODEL'), ('Systran/faster-whisper-tiny.en','HEARTSTRINGS_WHISPER_MODEL'), ('deepset/minilm-uncased-squad2','HEARTSTRINGS_QA_MODEL'), ('cross-encoder/nli-deberta-v3-small','HEARTSTRINGS_NLI_MODEL')]:
+              revision = HfApi().model_info(repo).sha
+              snapshot_download(repo_id=repo, revision=revision, local_dir=os.environ[key])
+              revisions[repo] = revision
+          with open("model-revisions.json", "w") as out:
+              json.dump(revisions, out, indent=2)
+          PY
+      - name: Start local model service
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          if ! curl -fs http://127.0.0.1:11434/api/tags; then
+            ollama serve > /tmp/ollama.log 2>&1 &
+          fi
+          curl --fail --retry 20 --retry-connrefused --retry-delay 2 http://127.0.0.1:11434/api/tags
+          ollama pull "$HEARTSTRINGS_LOCAL_LLM_MODEL"
+      - run: |
+          set -o pipefail
+          python scripts/verify_live_ai.py | tee live-ai-probes.json
+        shell: bash
+      - name: Frozen neural evaluation (no fallback accepted)
+        run: |
+          set -o pipefail
+          HEARTSTRINGS_RETRIEVAL_MODE=neural-rerank python scripts/evaluate_portfolio.py --require-neural | tee neural-portfolio-evaluation.json
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-ai-evidence
+          path: |
+            live-ai-probes.json
+            model-revisions.json
+            neural-portfolio-evaluation.json

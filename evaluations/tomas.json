@@ -1,0 +1,119 @@
+{
+  "scope": "Developer-authored fictional holdout. Frozen before first execution. Not independent external evidence.",
+  "documents": [
+    {
+      "id": "0",
+      "body": "Tomas was born in Valparaiso in 1938."
+    },
+    {
+      "id": "1",
+      "body": "He repaired fishing nets in a small harbor workshop."
+    },
+    {
+      "id": "2",
+      "body": "Tomas married Elena in 1962."
+    },
+    {
+      "id": "3",
+      "body": "He played the accordion at neighborhood dances."
+    },
+    {
+      "id": "4",
+      "body": "His wife graduated from nursing school in 1959."
+    },
+    {
+      "id": "5",
+      "body": "He grew peaches and plums behind his house."
+    },
+    {
+      "id": "6",
+      "body": "He volunteered at a community kitchen every Saturday."
+    },
+    {
+      "id": "7",
+      "body": "He had no children."
+    },
+    {
+      "id": "8",
+      "body": "His nephew bought a boat named Seabird."
+    },
+    {
+      "id": "9",
+      "body": "Tomas traveled to Peru in 1985."
+    },
+    {
+      "id": "10",
+      "body": "He was not born in Santiago."
+    },
+    {
+      "id": "11",
+      "body": "The family is unsure whether his favorite color was green."
+    }
+  ],
+  "cases": [
+    {
+      "question": "Where was Tomas born?",
+      "expected": "0"
+    },
+    {
+      "question": "When was Tomas born?",
+      "expected": "0"
+    },
+    {
+      "question": "repairing fishing nets",
+      "expected": "1"
+    },
+    {
+      "question": "When did Tomas marry?",
+      "expected": "2"
+    },
+    {
+      "question": "What musical instrument did he play?",
+      "expected": "3"
+    },
+    {
+      "question": "What fruit did he grow?",
+      "expected": "5"
+    },
+    {
+      "question": "community kitchen volunteering",
+      "expected": "6"
+    },
+    {
+      "question": "How many children did he have?",
+      "expected": "7"
+    },
+    {
+      "question": "When did Tomas graduate?",
+      "expected": null
+    },
+    {
+      "question": "What was his salary?",
+      "expected": null
+    },
+    {
+      "question": "What was the name of his boat?",
+      "expected": null
+    },
+    {
+      "question": "What year did he move abroad?",
+      "expected": null
+    },
+    {
+      "question": "What was his favorite color?",
+      "expected": null
+    },
+    {
+      "question": "What brand was his accordion?",
+      "expected": null
+    },
+    {
+      "question": "What year did he die?",
+      "expected": null
+    },
+    {
+      "question": "What was his school named?",
+      "expected": null
+    }
+  ]
+}
