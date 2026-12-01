@@ -1,7 +1,8 @@
 # Held-out evaluation v4 (frozen)
 
-Four fictional family archives (72 questions) narrated in the first person by a grandchild or child ("my grandmother…", "Dad…", "I…"), with oral-history questions about sayings, personality, traditions and values,
-written **after** the held-out v2 run but **before** any change motivated by its individual failures. The files are hashed in `SHA256SUMS`, and the evaluator
+Four fictional family archives (72 questions) narrated in the first person by a grandchild or child ("my grandmother…", "Dad…", "I…"), with oral-history questions about sayings, personality, traditions and values. They were
+written and pushed **before** any v0.20 change. Each archive records the StoryThread relationship
+(for example "Grandmother"), as the application does. The files are hashed in `SHA256SUMS`, and the evaluator
 refuses to run if a hash differs. Labels are never edited after observing outputs; a change
 requires a new versioned directory.
 
