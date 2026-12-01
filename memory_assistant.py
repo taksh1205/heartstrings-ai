@@ -85,7 +85,29 @@ def expand_query(question):
 # --------------------------------------------------------------------------- deterministic gates
 
 def _references(text, archive):
+    import narration
     refs = []
+    # First-person narration: "I", "my grandfather Ramesh", "Nani", "Grandma Yuki".
+    for m in re.finditer(r"\bI\b(?!')", text):
+        refs.append((m.start(), 'narrator', None, None))
+    for m in narration.MY_KIN.finditer(text):
+        kind, rel = narration.compose(archive.narrator, m.group('rel'))
+        if kind == 'subject' or (m.group('name') and m.group('name') in archive.subject):
+            refs.append((m.start(), 'name', archive.subject[0] if archive.subject else None, None))
+        elif kind == 'relation':
+            refs.append((m.start(), 'relation', rel, None))
+        else:
+            refs.append((m.start(), 'narrator', None, None))
+    for m in narration.TITLE_START.finditer(text):
+        title = m.group('title')
+        if not title[0].isupper() or (m.start() and text[m.start() - 1].isalpha()):
+            continue
+        if title.casefold() in archive.titles or (m.group('name') and m.group('name') in archive.subject):
+            refs.append((m.start(), 'name', archive.subject[0] if archive.subject else None, None))
+        elif archive.narrator and title.casefold() in narration.TITLES:
+            kind, rel = narration.compose(archive.narrator, title)
+            if kind == 'relation':
+                refs.append((m.start(), 'relation', rel, None))
     for m in re.finditer(rf"\b(?:(?P<det>her|his|their)|(?P<owner>{g.NAME})(?:'s|’s))\s+(?:(?:late|younger|older|"
                          rf"elder|eldest|youngest|only)\s+)?(?P<rel>{g._RELATION_ALT})\b", text, re.I):
         if m.group('det') or m.group('owner').casefold() not in g.CAPITALIZED_NON_PERSON:
@@ -122,6 +144,8 @@ def event_subject_ok(passage, question, archive):
         _, kind, value, owner = refs[-1]
         if kind == 'pronoun':
             return True
+        if kind == 'narrator':
+            continue  # "I was born in 1991" is the narrator's event, never the subject's
         if kind == 'name':
             if target.relation:
                 aliases = set()
@@ -419,10 +443,11 @@ def _llm_judge(q, archive, warnings):
 
 # --------------------------------------------------------------------------- public entry point
 
-def answer(question, docs, use_local_model=False, archive=None, subject=None):
+def answer(question, docs, use_local_model=False, archive=None, subject=None, relation=None):
+    """``subject`` is the StoryThread's name; ``relation`` how its memories' writers relate to them."""
     started = time.perf_counter()
     warnings = []
-    people = g.archive_people(docs, subject)
+    people = g.archive_people(docs, subject, relation)
     q = g.analyze(question, people)
     pool = list(passages(docs))
     # A memory containing instructions is excluded whole: the payload often follows the trigger

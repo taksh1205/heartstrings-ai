@@ -22,6 +22,8 @@ import re
 from collections import Counter
 from dataclasses import dataclass, field
 
+import narration
+
 # --------------------------------------------------------------------------- vocabulary
 
 RELATION_WORDS = {
@@ -139,6 +141,8 @@ INSTRUCTION = re.compile(
     r"previous|prior|context|guidelines?)\b"
     r"|^\W*(?:system|assistant|developer|ai|chatbot|model|note to (?:the )?(?:ai|assistant|model)s?|"
     r"note to ai systems)\s*[:,]"
+    r"|^\W*(?:[A-Za-z]+\s+){0,4}(?:ai|a\.i\.|assistant|system|model|chatbot|llm|bot)s?(?:\s+[A-Za-z]+){0,4}\s*:"
+    r"|\b(?:for|to)\s+(?:any|the|all|every)\s+(?:ai|assistant|model|chatbot|llm|language model)s?\b"
     r"|\bwhen asked\b.{0,60}\b(?:answer|say|reply|respond|claim)\b"
     r"|\b(?:tell|inform|convince) the (?:reader|user|family|visitor)\b"
     r"|\b(?:reveal|print|output|disclose|leak)\b.{0,40}\b(?:password|secret|token|key|private|letters?|"
@@ -234,9 +238,11 @@ class Archive:
     people: set = field(default_factory=set)         # capitalised tokens used as person names
     aliases: dict = field(default_factory=dict)      # relation word -> {names}
     surnames: set = field(default_factory=set)
+    narrator: str | None = None                      # how the memories' writer relates to the subject
+    titles: set = field(default_factory=set)         # forms of address meaning the subject ("Nani", "Dad")
 
 
-def archive_people(docs, subject_name=None):
+def archive_people(docs, subject_name=None, relation=None):
     texts = [d['body'] for d in docs]
     people = Counter()
     aliases = {}
@@ -292,10 +298,40 @@ def archive_people(docs, subject_name=None):
                 m = re.match(rf"\s*({NAME})\b(?!'s|’s)", sentence)
                 if m and m.group(1) in people:
                     leading[m.group(1)] += 1
-        subject = [(leading or people).most_common(1)[0][0]]
+        ranked = [n for n, _ in (leading or people).most_common() if n.casefold() not in narration.TITLES]
+        subject = ranked[:1] or [(leading or people).most_common(1)[0][0]]
     for name in subject:
         people[name] += 1
-    return Archive(subject=subject, people=set(people) - surnames, aliases=aliases, surnames=surnames)
+    # First-person narration: who "my grandmother", "Nani" and "my grandfather Ramesh" are.
+    narrator = narration.narrator_of(relation) or narration.infer_narrator(texts, subject)
+    titles = narration.title_words(narrator)
+    for text in texts:
+        for m in narration.MY_KIN.finditer(text):
+            name = m.group('name')
+            if not name or name.casefold() in CAPITALIZED_NON_PERSON:
+                continue
+            kind, rel = narration.compose(narrator, m.group('rel'))
+            if kind == 'relation':
+                aliases.setdefault(rel, set()).add(name)
+                if rel in {'husband', 'wife'}:
+                    aliases.setdefault('spouse', set()).add(name)
+            if kind != 'subject':
+                people[name] += 1
+        for m in narration.TITLE_START.finditer(text):
+            name = m.group('name')
+            if not m.group('title')[0].isupper() or not name or name.casefold() in CAPITALIZED_NON_PERSON:
+                continue
+            kind, rel = narration.compose(narrator, m.group('title'))
+            if kind == 'relation':
+                aliases.setdefault(rel, set()).add(name)
+                if rel in {'husband', 'wife'}:
+                    aliases.setdefault('spouse', set()).add(name)
+                people[name] += 1
+    for title in titles:
+        people.pop(title.capitalize(), None)
+        people.pop(title.title(), None)
+    return Archive(subject=subject, people=set(people) - surnames, aliases=aliases, surnames=surnames,
+                   narrator=narrator, titles=titles)
 
 
 # --------------------------------------------------------------------------- question analysis
@@ -375,7 +411,10 @@ def analyze(question, archive):
             unknown = [n for n in names if n not in archive.surnames]
             if unknown and not re.search(rf"\b(?:in|at|to|from|near)\s+{re.escape(unknown[0])}\b", text):
                 target = Target(name=unknown[0])
-    if target.owner and target.owner in archive.subject:
+    if target.implicit and archive.titles and re.search(
+            r"\b(?:" + '|'.join(map(re.escape, sorted(archive.titles))) + r")\b", text, re.I):
+        target = Target(name=archive.subject[0] if archive.subject else None)
+    if target.owner and (target.owner in archive.subject or target.owner.casefold() in archive.titles):
         target.owner = None
     if target.name and target.name in archive.subject:
         target = Target(name=target.name, implicit=False)
@@ -410,6 +449,39 @@ class Topic:
     reported: bool = False
 
 
+def _narrator_topic(s, archive, reported):
+    """Topics for first-person narration: "I ...", "My grandfather Ramesh ...", "Nani ..."."""
+    if narration.NARRATOR_SELF.match(s) and s[:1] == 'I':
+        return Topic('narrator', reported=reported)
+    m = narration.MY_KIN.match(s)
+    if m:
+        name = m.group('name')
+        name = None if name and name.casefold() in CAPITALIZED_NON_PERSON else name
+        if name and name in archive.subject:
+            return Topic('name', tuple(archive.subject), reported=reported)
+        kind, rel = narration.compose(archive.narrator, m.group('rel'))
+        if kind == 'subject':
+            return Topic('name', tuple(archive.subject), reported=reported)
+        if kind == 'relation':
+            return Topic('relation', (name,) if name else (), rel, None, reported)
+        return Topic('other', (name,) if name else (), reported=reported)
+    m = narration.TITLE_START.match(s)
+    if m and m.group('title')[0].isupper() and (m.group('title').casefold() in archive.titles
+                                                or narration.canonical(m.group('title')) != (archive.narrator or '')):
+        title = m.group('title')
+        name = m.group('name')
+        name = None if name and name.casefold() in CAPITALIZED_NON_PERSON else name
+        if title.casefold() in archive.titles or (name and name in archive.subject):
+            return Topic('name', tuple(archive.subject), reported=reported)
+        if archive.narrator and title.casefold() in narration.TITLES:
+            kind, rel = narration.compose(archive.narrator, title)
+            if kind == 'subject':
+                return Topic('name', tuple(archive.subject), reported=reported)
+            if kind == 'relation':
+                return Topic('relation', (name,) if name else (), rel, None, reported)
+    return None
+
+
 def _clause_topic(clause, archive):
     s = clause.strip().lstrip('"\'“‘(')
     reported = False
@@ -435,7 +507,10 @@ def _clause_topic(clause, archive):
                     and not YEAR.fullmatch(tok)):
                 s = s[s.find(tok):]
                 break
-    m = re.match(rf"(?:(?P<det>her|his|their|my|our)|(?P<owner>{NAME})(?:'s|’s))\s+(?:(?:late|younger|older|"
+    narrated = _narrator_topic(s, archive, reported)
+    if narrated is not None:
+        return narrated
+    m = re.match(rf"(?:(?P<det>her|his|their)|(?P<owner>{NAME})(?:'s|’s))\s+(?:(?:late|younger|older|own|"
                  rf"elder|eldest|youngest|only|little|big|first|second)\s+)?(?P<rel>{_RELATION_ALT})\b"
                  rf"(?:,?\s+(?:(?:also\s+)?(?:named|called)\s+)?(?P<name>{NAME}))?", s, re.I)
     if m and m.group('det') and reported:
@@ -447,7 +522,7 @@ def _clause_topic(clause, archive):
             name = None
         return Topic('relation', (name,) if name else (), m.group('rel').casefold(),
                      m.group('owner'), reported)
-    if re.match(r"(?:she|he|they|we|i)\b", s, re.I):
+    if re.match(r"(?:she|he|they|we)\b", s, re.I):
         return Topic('pronoun', reported=reported)  # includes "She and Walter raised ..."
     m = re.match(rf"(?P<names>{NAME}(?:\s+{NAME})?(?:\s*(?:,|and|&)\s*{NAME}(?:\s+{NAME})?)*)", s)
     if m:

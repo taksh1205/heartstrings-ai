@@ -31,6 +31,7 @@ sys.path.insert(0, str(ROOT))
 SUITES = {
     'heldout-v2': (ROOT / 'evaluations' / 'heldout-v2', True),
     'heldout-v3': (ROOT / 'evaluations' / 'heldout-v3', True),
+    'heldout-v4': (ROOT / 'evaluations' / 'heldout-v4', True),
     'dev': (ROOT / 'evaluations' / 'dev', False),
     'v018': (ROOT / 'evaluations', True),
 }
@@ -61,7 +62,7 @@ def expected_kind(expected):
     return 'uncertain' if 'uncertain' in expected else 'conflict'
 
 
-def ask(question, history, docs, subject=None):
+def ask(question, history, docs, subject=None, relation=None):
     """Mirror of POST /api/stories/{id}/companion (the StoryThread name is the archive subject)."""
     import inspect
     from conversation import resolve
@@ -70,7 +71,8 @@ def ask(question, history, docs, subject=None):
     query, clarification = resolve(question, previous)
     if clarification:
         return {'evidence': [], 'answerability': 'needs_clarification', 'resolved_question': None}
-    extra = {'subject': subject} if 'subject' in inspect.signature(answer).parameters else {}
+    params = inspect.signature(answer).parameters
+    extra = {k: v for k, v in (('subject', subject), ('relation', relation)) if k in params}
     return dict(answer(query, docs, use_local_model=True, **extra), resolved_question=query)
 
 
@@ -136,7 +138,7 @@ def run(suite, label=None):
         archives[name] = hashlib.sha256(raw).hexdigest()
         for case in fixture['cases']:
             started = time.perf_counter()
-            result = ask(case['question'], case.get('history') or [], docs, fixture.get('subject'))
+            result = ask(case['question'], case.get('history') or [], docs, fixture.get('subject'), fixture.get('relation'))
             elapsed = time.perf_counter() - started
             row = {'archive': name, 'question': case['question'], 'history': case.get('history') or [],
                    'category': case.get('category', expected_kind(case['expected'])),

@@ -223,7 +223,7 @@ from memory_assistant import answer as memory_answer
 def ask(s:str,v:Question,r:Request):
     with db() as c:
         row=access(c,s,optional(r)); docs=corpus(c,s)
-    return memory_answer(v.question,docs,archive=s,subject=row['name'])
+    return memory_answer(v.question,docs,archive=s,subject=row['name'],relation=row['relation'])
 
 @app.post('/api/stories/{s}/companion')
 def companion(s:str,v:Question,r:Request):
@@ -234,7 +234,7 @@ def companion(s:str,v:Question,r:Request):
     query, clarification=resolve(v.question,v.previous_question)
     if clarification:
         return {'answer':clarification,'sources':[],'evidence':[],'mode':'clarification','answerability':'needs_clarification','warning':None,'notice':'No archive facts were inferred.','resolved_question':None}
-    return dict(memory_answer(query,docs,use_local_model=True,archive=s,subject=row['name']),resolved_question=query)
+    return dict(memory_answer(query,docs,use_local_model=True,archive=s,subject=row['name'],relation=row['relation']),resolved_question=query)
 
 @app.get('/api/stories/{s}/guide')
 def guide(s:str,r:Request):
