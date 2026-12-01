@@ -11,7 +11,7 @@ import qrcode
 ROOT=Path(__file__).parent
 DATA=Path(os.getenv('HEARTSTRINGS_DATA',str(ROOT/'data')))
 DATA.mkdir(parents=True,exist_ok=True)
-app=FastAPI(title='HeartStrings',version='0.18.0')
+app=FastAPI(title='HeartStrings',version='0.19.0')
 @app.middleware('http')
 async def privacy_headers(request, call_next):
     response = await call_next(request)
@@ -34,6 +34,8 @@ with db() as c:
 with db() as c:
     c.execute("CREATE TABLE IF NOT EXISTS interviews(story TEXT REFERENCES stories(id), participant TEXT REFERENCES users(id), skipped TEXT NOT NULL DEFAULT '[]', revision INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(story,participant))")
     c.execute("CREATE TABLE IF NOT EXISTS interview_turns(story TEXT, participant TEXT, revision INTEGER, field TEXT, memory TEXT, PRIMARY KEY(story,participant,revision))")
+    # StoryGuide's structured reading of each answer (verbatim spans + follow-up), computed once.
+    c.execute("CREATE TABLE IF NOT EXISTS interview_insights(story TEXT, participant TEXT, revision INTEGER, memory TEXT, payload TEXT, PRIMARY KEY(story,participant,revision))")
 with db() as c:
     if isinstance(c, PostgresConnection):
         c.execute("CREATE TABLE IF NOT EXISTS media_candidates(id TEXT PRIMARY KEY, story TEXT, media TEXT, locator TEXT, body TEXT, memory TEXT)")
@@ -207,19 +209,19 @@ from memory_assistant import answer as memory_answer
 @app.post('/api/stories/{s}/ask')
 def ask(s:str,v:Question,r:Request):
     with db() as c:
-        access(c,s,optional(r)); docs=corpus(c,s)
-    return memory_answer(v.question,docs,archive=s)
+        row=access(c,s,optional(r)); docs=corpus(c,s)
+    return memory_answer(v.question,docs,archive=s,subject=row['name'])
 
 @app.post('/api/stories/{s}/companion')
 def companion(s:str,v:Question,r:Request):
     # External generation is never invoked by a public memorial read.
     with db() as c:
-        access(c,s,user(r),write=True); docs=corpus(c,s)
+        row=access(c,s,user(r),write=True); docs=corpus(c,s)
     from conversation import resolve
     query, clarification=resolve(v.question,v.previous_question)
     if clarification:
         return {'answer':clarification,'sources':[],'evidence':[],'mode':'clarification','answerability':'needs_clarification','warning':None,'notice':'No archive facts were inferred.','resolved_question':None}
-    return dict(memory_answer(query,docs,use_local_model=True,archive=s),resolved_question=query)
+    return dict(memory_answer(query,docs,use_local_model=True,archive=s,subject=row['name']),resolved_question=query)
 
 @app.get('/api/stories/{s}/guide')
 def guide(s:str,r:Request):
@@ -327,8 +329,19 @@ class InterviewTurn(BaseModel):
     answer:str=Field(default='',max_length=20000)
     skip:bool=False
 
+def model_facts(c,s,docs):
+    """Validated StoryGuide extractions for memories in this view (verbatim values only)."""
+    visible={d['id']:d for d in docs}; out=[]
+    for row in c.execute('SELECT memory,payload FROM interview_insights WHERE story=?',(s,)):
+        doc=visible.get(row['memory'])
+        if not doc: continue
+        for f in json.loads(row['payload']).get('facts',[]):
+            if f.get('certainty')=='stated' and f.get('extractor')=='local LLM' and f['value'] in doc['body']:
+                out.append({'field':f['field'],'value':f['value'],'source_id':doc['id'],'quote':doc['body'],'extractor':'local LLM'})
+    return out
+
 def reviewed_facts(c,s,docs):
-    result=extract(docs)
+    result=extract(docs,model_facts(c,s,docs))
     reviews={(x['source'],x['field'],x['value']):x['accepted'] for x in c.execute('SELECT * FROM fact_reviews WHERE story=?',(s,))}
     for f in result['facts']:
         v=reviews.get((f['source_id'],f['field'],f['value']))
@@ -347,7 +360,15 @@ def interview_state(c,s,u):
     history=[dict(x) for x in c.execute('SELECT it.revision,it.field,m.body AS answer FROM interview_turns it LEFT JOIN memories m ON m.id=it.memory WHERE it.story=? AND it.participant=? ORDER BY it.revision DESC LIMIT 50',(s,u))]
     history.reverse()
     state=dict(plan(docs,skipped,result),revision=revision,skipped=skipped,mode='deterministic interview planner')
-    return enrich(state,history,result['facts'])
+    state=enrich(state,history,result['facts'])
+    latest=c.execute('SELECT revision,payload FROM interview_insights WHERE story=? AND participant=? ORDER BY revision DESC LIMIT 1',(s,u)).fetchone()
+    state['understood']=None; state['follow_up']=None
+    if latest and latest['revision']==revision-1:
+        insight=json.loads(latest['payload'])
+        state['understood']={'facts':insight.get('facts',[]),'mode':insight.get('mode')}
+        state['follow_up']=insight.get('follow_up')
+        if insight.get('warning'): state['understanding_warning']=insight['warning']
+    return state
 
 @app.get('/api/stories/{s}/interview')
 def interview_get(s:str,r:Request):
@@ -362,6 +383,17 @@ def interview_get(s:str,r:Request):
 def interview_turn(s:str,v:InterviewTurn,r:Request):
     u=user(r)
     if v.skip == bool(v.answer.strip()): raise HTTPException(422,'Provide an answer or skip, not both')
+    # Read the current question, then understand the answer outside any write transaction:
+    # a slow local model must never hold the database lock.
+    with db() as c:
+        row=access(c,s,u,write=True)
+        state=interview_state(c,s,u)
+        if state['revision']!=v.revision or (v.field is not None and v.field!=state['field']): raise HTTPException(409,'Interview changed; refresh before answering')
+        if state['complete']: raise HTTPException(409,'Interview complete')
+    insight=None
+    if not v.skip:
+        from interview import understand
+        insight=understand(v.answer.strip(),state['field'],state['history'],[row['name']])
     with db() as c:
         c.execute('BEGIN IMMEDIATE')
         row=access(c,s,u,write=True)
@@ -373,6 +405,7 @@ def interview_turn(s:str,v:InterviewTurn,r:Request):
         else:
             m=uid()
             c.execute('INSERT INTO memories VALUES(?,?,?,?,?,?)',(m,s,u,'interview',v.answer.strip(),int(row['owner']==u)))
+            c.execute('INSERT INTO interview_insights VALUES(?,?,?,?,?)',(s,u,v.revision,m,json.dumps(insight)))
         c.execute('INSERT INTO interviews VALUES(?,?,?,?) ON CONFLICT(story,participant) DO UPDATE SET skipped=excluded.skipped, revision=excluded.revision',(s,u,json.dumps(skipped),v.revision+1))
         c.execute('INSERT INTO interview_turns VALUES(?,?,?,?,?)',(s,u,v.revision,state['field'],m))
         updated=interview_state(c,s,u)

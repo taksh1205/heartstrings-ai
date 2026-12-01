@@ -12,7 +12,7 @@ from test_release_v07 import story
 def test_related_passage_does_not_answer_attribute(question, body):
     r = answer(question, [{'id':'one','body':body}])
     assert not r['evidence']
-    assert r['answerability'] == 'insufficient_attribute_evidence'
+    assert r['answerability'] == 'insufficient_evidence'
 
 @pytest.mark.parametrize('question,body', [
     ('What was her salary?', 'Her salary was $1200 per month.'),
@@ -22,7 +22,7 @@ def test_related_passage_does_not_answer_attribute(question, body):
 def test_attribute_evidence_preserves_quote(question, body):
     r = answer(question, [{'id':'one','body':body}])
     assert r['evidence'][0]['quote'] == body
-    assert r['answerability'] == 'attribute_evidence'
+    assert r['answerability'] == 'answered'
 
 
 def test_untyped_search_is_labeled_candidate():

@@ -17,7 +17,7 @@ def evaluate(path):
     for case in cases:
         start=time.perf_counter(); result=answer(case['question'],docs); elapsed=time.perf_counter()-start
         ev=result['evidence']; ids=list(dict.fromkeys(e['source_id'] for e in ev)); expected=case['expected']
-        rows.append(dict(case,retrieved=ids,correct=(not ids if expected is None else bool(ids and ids[0]==expected)),exact_offsets=all(by_id[e['source_id']][e['start']:e['end']]==e['quote'] for e in ev),latency_seconds=round(elapsed,6),mode=result['mode'],neural_validation=result['neural_validation'],warning=result['warning'],retrieval_backends=sorted({e['retrieval_backend'] for e in ev})))
+        rows.append(dict(case,retrieved=ids,correct=(not ids if expected is None else bool(ids and ids[0]==expected)),exact_offsets=all(by_id[e['source_id']][e['start']:e['end']]==e['quote'] for e in ev),latency_seconds=round(elapsed,6),mode=result['mode'],tier=result['tier'],answerability=result['answerability'],warning=result['warning'],retrieval_backends=sorted({e['retrieval_backend'] for e in ev})))
     pos=[r for r in rows if r['expected'] is not None]; neg=[r for r in rows if r['expected'] is None]
     return {'fixture_sha256':hashlib.sha256(raw).hexdigest(),'positive_count':len(pos),'negative_count':len(neg),'correct_top1':sum(r['correct'] for r in pos),'correct_abstention':sum(r['correct'] for r in neg),'exact_offsets_all':all(r['exact_offsets'] for r in rows),'rows':rows}
 

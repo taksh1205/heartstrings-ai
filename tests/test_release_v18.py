@@ -1,6 +1,6 @@
 import pytest
 from interview import model_plan, QUESTIONS
-from neural_evidence import validate
+from neural_evidence import declarative
 from conversation import resolve
 
 @pytest.fixture
@@ -26,23 +26,40 @@ def test_model_not_called_for_conflict(monkeypatch,state):
     monkeypatch.setattr('local_models.chat_json',lambda *args:pytest.fail('conflict sent to model'))
     state['evidence']=['source']; assert model_plan(state)==state
 
-@pytest.mark.parametrize('label,span,expected',[('entailment','Pune',True),('neutral','Pune',False),('contradiction','Pune',False),('entailment','Mumbai',False)])
-def test_qa_nli_contract(monkeypatch,label,span,expected):
-    monkeypatch.setenv('HEARTSTRINGS_QA_MODEL','fixture');monkeypatch.setenv('HEARTSTRINGS_NLI_MODEL','fixture')
-    quote='Mira was born in Pune.';e={'quote':quote}
-    def qa(**kwargs):return {'answer':span,'start':17,'end':21,'score':.99}
-    def nli(pair,**kwargs):
-        assert pair['text']==quote and pair['text_pair']=='Mira was born in Pune.'
-        return [{'label':label,'score':.95}]
-    monkeypatch.setattr('neural_evidence.pipelines',lambda *args:(qa,nli))
-    result,mode,warning=validate('Where was Mira born?',[e])
-    assert bool(result)==expected and mode=='qa_nli' and warning is None
+def _neural_fixture(monkeypatch, margin):
+    import neural_evidence
+    monkeypatch.setenv('HEARTSTRINGS_RERANK_MODEL','fixture');monkeypatch.setenv('HEARTSTRINGS_QA_MODEL','fixture')
+    monkeypatch.setattr(neural_evidence,'rerank',lambda q,texts:[float(len(t)) for t in texts])
+    monkeypatch.setattr(neural_evidence,'answer_span',lambda q,ctx:{'text':ctx.split()[-1],'start':0,'end':1,'margin':margin})
 
-def test_required_neural_unavailable_abstains(monkeypatch):
-    monkeypatch.setenv('HEARTSTRINGS_QA_MODEL','fixture');monkeypatch.delenv('HEARTSTRINGS_NLI_MODEL',raising=False)
+
+@pytest.mark.parametrize('margin,expected',[(8.0,True),(-3.0,False)])
+def test_qa_no_answer_margin_decides(monkeypatch,margin,expected):
+    _neural_fixture(monkeypatch,margin)
     from memory_assistant import answer
     result=answer('Where was Mira born?',[{'id':'a','body':'Mira was born in Pune.'}])
-    assert not result['evidence'] and result['neural_validation']=='unavailable' and result['warning']
+    assert result['tier']=='neural' and bool(result['evidence'])==expected
+    assert result['answerability']==('answered' if expected else 'insufficient_evidence')
+
+
+def test_grounding_vetoes_confident_wrong_subject(monkeypatch):
+    _neural_fixture(monkeypatch,12.0)
+    from memory_assistant import answer
+    result=answer('Where was Mira born?',[{'id':'a','body':'Mira visited Pune where her sister was born.'}])
+    assert not result['evidence']
+
+
+def test_required_neural_unavailable_abstains(monkeypatch):
+    monkeypatch.setenv('HEARTSTRINGS_RERANK_MODEL','/missing/reranker');monkeypatch.setenv('HEARTSTRINGS_QA_MODEL','/missing/qa')
+    from memory_assistant import answer
+    result=answer('Where was Mira born?',[{'id':'a','body':'Mira was born in Pune.'}])
+    assert not result['evidence'] and result['tier']=='unavailable' and result['warning']
+
+
+@pytest.mark.parametrize('question,statement',[('Did Teddy go to university?','Teddy went to university.'),
+    ('Was Leela a politician?','Leela was a politician.'),('Did Milan have a television?','Milan had a television.')])
+def test_yes_no_question_to_statement(question,statement):
+    assert declarative(question)==statement
 
 @pytest.mark.parametrize('previous,current,expected', [('When did Mira marry?','And where?','Where did Mira marry?'),('Where did Mira graduate?','And when?','When did Mira graduate?')])
 def test_more_followups(previous,current,expected):

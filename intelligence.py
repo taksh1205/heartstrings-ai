@@ -10,7 +10,8 @@ PATTERNS = {
  'career': r'\b(?:worked as|was a|was an) ([A-Za-z][A-Za-z \-]{1,60}?)(?=\s+(?:for|in|and|at)\b|[.!?\n]|$)',
  'interest': r'\b(?:loved|enjoyed) ([^.!?\n]{2,100})',
 }
-def extract(docs):
+def extract(docs, extra_facts=()):
+    """Rule-based candidates plus validated model extractions (``extra_facts``), then conflicts."""
     facts=[]
     for d in docs:
         for field,pattern in PATTERNS.items():
@@ -34,8 +35,13 @@ def extract(docs):
                 valid = False
             if valid:
                 facts.append({'field':field,'value':value,'source_id':d['id'],'quote':body,'status':'candidate'})
+    for fact in extra_facts:
+        if not any(f['source_id']==fact['source_id'] and f['field']==fact['field'] and
+                   f['value'].casefold()==fact['value'].casefold() for f in facts):
+            facts.append(dict(fact, status='candidate'))
     conflicts=[]
     for field in ('birth_year','birthplace'):
         items=[f for f in facts if f['field']==field]
         if len({f['value'].casefold() for f in items})>1: conflicts.append({'field':field,'candidates':items})
-    return {'facts':facts,'conflicts':conflicts,'mode':'rule-based extraction'}
+    mode = 'rule-based extraction' + (' + local LLM span extraction' if extra_facts else '')
+    return {'facts':facts,'conflicts':conflicts,'mode':mode}

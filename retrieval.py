@@ -15,7 +15,9 @@ class NeuralUnavailable(RuntimeError):
 
 
 def tokens(text):
-    return re.findall(r"\w+", text.casefold())
+    """Lower-cased word stems, so that "repairs", "repaired" and "repairing" match."""
+    from grounding import stem
+    return [stem(w) for w in re.findall(r"\w+", text.casefold())]
 
 
 @lru_cache(maxsize=2)
