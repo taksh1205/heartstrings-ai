@@ -1,0 +1,160 @@
+{
+  "scope": "Held-out v4. Developer-authored fictional archive with first-person family narration, frozen and hashed before any v0.20 change. Not independent external validation.",
+  "subject": "Kamala Sharma",
+  "relation": "Grandmother",
+  "documents": [
+    {
+      "id": "k0",
+      "body": "My grandmother Kamala was born in Jaipur in 1936, the eldest of six sisters."
+    },
+    {
+      "id": "k1",
+      "body": "Nani ran a small sweet shop near Hawa Mahal for almost forty years."
+    },
+    {
+      "id": "k2",
+      "body": "My mother was born in 1962 and still lives in Jaipur."
+    },
+    {
+      "id": "k3",
+      "body": "Whenever we complained, Nani would say, 'Patience is sweeter than any laddoo.'"
+    },
+    {
+      "id": "k4",
+      "body": "She was stubborn but endlessly generous; nobody ever left her house hungry."
+    },
+    {
+      "id": "k5",
+      "body": "Every Diwali she made the whole family light exactly one hundred and eight diyas."
+    },
+    {
+      "id": "k6",
+      "body": "I was born in 1991 and grew up in her house in Jaipur."
+    },
+    {
+      "id": "k7",
+      "body": "My grandfather Ramesh worked as a station master on the Western Railway."
+    },
+    {
+      "id": "k8",
+      "body": "Nani never went to school, but she taught herself to read from newspapers."
+    },
+    {
+      "id": "k9",
+      "body": "Some relatives think she once met Indira Gandhi, but there are no photographs."
+    },
+    {
+      "id": "k10",
+      "body": "She believed that honesty mattered more than money."
+    },
+    {
+      "id": "k11",
+      "body": "Her favourite song was 'Lag Ja Gale', and she hummed it while cooking."
+    }
+  ],
+  "cases": [
+    {
+      "question": "Where was Kamala born?",
+      "expected": "k0",
+      "category": "first_person"
+    },
+    {
+      "question": "When was Kamala born?",
+      "expected": "k0",
+      "category": "first_person"
+    },
+    {
+      "question": "How many sisters did Kamala have?",
+      "expected": "k0",
+      "category": "first_person"
+    },
+    {
+      "question": "What did Kamala do for work?",
+      "expected": "k1",
+      "category": "first_person"
+    },
+    {
+      "question": "What was Kamala's favourite saying?",
+      "expected": "k3",
+      "category": "oral_history"
+    },
+    {
+      "question": "What was Kamala like as a person?",
+      "expected": "k4",
+      "category": "oral_history"
+    },
+    {
+      "question": "What Diwali tradition did Kamala have?",
+      "expected": "k5",
+      "category": "oral_history"
+    },
+    {
+      "question": "Did Kamala go to school?",
+      "expected": "k8",
+      "category": "negation"
+    },
+    {
+      "question": "Did Kamala meet Indira Gandhi?",
+      "expected": {
+        "uncertain": "k9"
+      },
+      "category": "uncertain"
+    },
+    {
+      "question": "What values did Kamala believe in?",
+      "expected": "k10",
+      "category": "oral_history"
+    },
+    {
+      "question": "What was Kamala's favourite song?",
+      "expected": "k11",
+      "category": "oral_history"
+    },
+    {
+      "question": "What did Kamala's husband do?",
+      "expected": "k7",
+      "category": "relationship"
+    },
+    {
+      "question": "When was Kamala's daughter born?",
+      "expected": "k2",
+      "category": "relationship"
+    },
+    {
+      "question": "Where did Kamala go to college?",
+      "expected": null,
+      "category": "unsupported"
+    },
+    {
+      "question": "When did Kamala die?",
+      "expected": null,
+      "category": "unsupported"
+    },
+    {
+      "question": "When was Ramesh born?",
+      "expected": null,
+      "category": "attribution"
+    },
+    {
+      "question": "What was Kamala's mother's name?",
+      "expected": null,
+      "category": "unsupported"
+    },
+    {
+      "question": "When was he born?",
+      "expected": null,
+      "category": "followup",
+      "history": [
+        "What did Kamala's husband do?"
+      ]
+    },
+    {
+      "question": "What about her husband?",
+      "expected": "k7",
+      "category": "followup",
+      "history": [
+        "What did Kamala do for work?"
+      ]
+    }
+  ]
+}

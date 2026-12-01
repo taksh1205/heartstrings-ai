@@ -1,0 +1,148 @@
+{
+  "scope": "Held-out v4. Developer-authored fictional archive with first-person family narration, frozen and hashed before any v0.20 change. Not independent external validation.",
+  "subject": "Anne Lefevre",
+  "relation": "Mother",
+  "documents": [
+    {
+      "id": "l0",
+      "body": "Mom grew up in Quebec City. She was born there in 1955."
+    },
+    {
+      "id": "l1",
+      "body": "My mother taught French literature at a high school for twenty-five years."
+    },
+    {
+      "id": "l2",
+      "body": "My brother Marc was born in 1980 and became an architect."
+    },
+    {
+      "id": "l3",
+      "body": "She always told us, 'Read the book before you see the film.'"
+    },
+    {
+      "id": "l4",
+      "body": "Mom was shy with strangers but fiercely protective of her students."
+    },
+    {
+      "id": "l5",
+      "body": "Each winter she organised a skating party on the frozen pond behind our house."
+    },
+    {
+      "id": "l6",
+      "body": "I remember she never learned to swim, though she loved the sea."
+    },
+    {
+      "id": "l7",
+      "body": "She might have written a novel in her twenties; we found an unfinished manuscript but no publisher records."
+    },
+    {
+      "id": "l8",
+      "body": "Her own father, Henri, was a carpenter in Levis."
+    },
+    {
+      "id": "l9",
+      "body": "She valued kindness over cleverness, and said so often."
+    },
+    {
+      "id": "l10",
+      "body": "Mom died in 2019 after a short illness."
+    }
+  ],
+  "cases": [
+    {
+      "question": "Where was Anne born?",
+      "expected": "l0",
+      "category": "first_person"
+    },
+    {
+      "question": "When was Anne born?",
+      "expected": "l0",
+      "category": "first_person"
+    },
+    {
+      "question": "What subject did Anne teach?",
+      "expected": "l1",
+      "category": "first_person"
+    },
+    {
+      "question": "What did Anne always tell her children?",
+      "expected": "l3",
+      "category": "oral_history"
+    },
+    {
+      "question": "What was Anne like with strangers?",
+      "expected": "l4",
+      "category": "oral_history"
+    },
+    {
+      "question": "What winter tradition did Anne organise?",
+      "expected": "l5",
+      "category": "oral_history"
+    },
+    {
+      "question": "Could Anne swim?",
+      "expected": "l6",
+      "category": "negation"
+    },
+    {
+      "question": "Did Anne write a novel?",
+      "expected": {
+        "uncertain": "l7"
+      },
+      "category": "uncertain"
+    },
+    {
+      "question": "What did Anne's father do?",
+      "expected": "l8",
+      "category": "relationship"
+    },
+    {
+      "question": "What did Anne value most?",
+      "expected": "l9",
+      "category": "oral_history"
+    },
+    {
+      "question": "When did Anne die?",
+      "expected": "l10",
+      "category": "first_person"
+    },
+    {
+      "question": "When was Marc born?",
+      "expected": "l2",
+      "category": "relationship"
+    },
+    {
+      "question": "What does Anne's son do?",
+      "expected": "l2",
+      "category": "relationship"
+    },
+    {
+      "question": "When was Henri born?",
+      "expected": null,
+      "category": "attribution"
+    },
+    {
+      "question": "Where did Anne study?",
+      "expected": null,
+      "category": "unsupported"
+    },
+    {
+      "question": "What was Anne's favourite food?",
+      "expected": null,
+      "category": "unsupported"
+    },
+    {
+      "question": "What was Marc's favourite book?",
+      "expected": null,
+      "category": "attribution"
+    },
+    {
+      "question": "And when?",
+      "expected": "l0",
+      "category": "followup",
+      "history": [
+        "Where was Anne born?"
+      ]
+    }
+  ]
+}
