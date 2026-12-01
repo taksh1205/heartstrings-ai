@@ -19,7 +19,7 @@ without a run. Evidence files are in [`evidence/`](evidence/), [`results/`](resu
 | 11 | Rate limits on login, registration, ask and companion | **PASS**: HTTP 429 after the limit | `test_rate_limit_v020` |
 | 12 | Original React site builds from source; served bundle and logo unchanged | **PASS** | CI job *Original React site builds*; `test_release_v16`, `test_release_v07` |
 | 13 | Secrets and personal data in the repository | **PASS**: no credentials, `.env` files, database files or real personal data; all people are fictional | Manual review; `git ls-files` |
-| 14 | Hosted GitHub Actions: 6 jobs including real models with CLIP | See the latest run on the [Actions page](https://github.com/taksh1205/heartstrings-ai/actions/workflows/test.yml) | [`.github/workflows/test.yml`](../.github/workflows/test.yml) |
+| 14 | Hosted GitHub Actions: tests + frozen evaluations, real pretrained models with CLIP, React build, Chromium, PostgreSQL + pgvector, Docker Compose with restart | **PASS**: 6/6 jobs; on GitHub's runner all 7 CPU model checks passed (photo search included), and the neural tier reproduced 69/82 on v3 and 67/72 on v4, identical to the local runs | [CI run 46750023273](https://github.com/taksh1205/heartstrings-ai/actions/runs/46750023273), [`.github/workflows/test.yml`](../.github/workflows/test.yml) |
 | 15 | Local LLM in CI | **Not run in CI**: a 2.5 GB model on hosted runners is impractical; verified locally (row 6) | — |
 | 16 | Background processing of large media | **Not implemented**: extraction runs inside the request | Limitation in the README |
 
