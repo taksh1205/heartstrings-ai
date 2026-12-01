@@ -1,4 +1,16 @@
-# Frozen synthetic evaluation
+# Evaluation archives
+
+| Directory | Questions | Role |
+|---|---:|---|
+| `*.json` (this folder) | 64 | v0.18 release set (frozen; `SHA256SUMS`) |
+| `dev/` | 37 | v0.19 development and calibration |
+| `heldout-v2/` | 100 | Frozen before v0.19 work; run once, then development data |
+| `heldout-v3/` | 82 | Final frozen held-out set |
+
+Run any set with `python scripts/evaluate_suite.py --suite {v018,dev,heldout-v2,heldout-v3}`.
+Method and results: [docs/EVALUATION.md](../docs/EVALUATION.md). The original v0.18 notes follow.
+
+## v0.18 frozen synthetic evaluation
 
 Four fictional archives, each with eight answerable and eight unanswerable questions. The fixtures were written and hashed before the first run; no retrieval settings or labels were changed after inspecting results. The 64 cases are developer-authored, not independently reviewed.
 

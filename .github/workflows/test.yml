@@ -1,9 +1,10 @@
-name: Portfolio verification
+name: CI
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  api-and-media:
+  tests-and-evaluation:
+    name: Tests + frozen evaluation (lexical)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -11,29 +12,75 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr fonts-dejavu-core
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr fonts-dejavu-core ffmpeg
       - run: pip install -r requirements-test-media.txt -r requirements-vision.txt
       - run: python -m pytest -q --junitxml=tests.xml
       - run: python scripts/check_test_report.py tests.xml
       - run: python scripts/demo.py > demo-results.json
-      - run: python scripts/evaluate.py > retrieval-smoke.json
-      - run: python scripts/evaluate_retrieval.py > retrieval-comparison.json
-      - run: python scripts/evaluate_challenge.py > retrieval-challenge.json
-      - run: python scripts/evaluate_generalization.py > retrieval-generalization.json
-      - run: python scripts/evaluate_answerability.py > retrieval-answerability.json
-      - run: python scripts/evaluate_release_holdout.py > retrieval-release-holdout.json
-      - run: python scripts/evaluate_relation_gate.py > retrieval-relation-gate.json
-      - run: python scripts/evaluate_factual_challenge.py > retrieval-factual-challenge.json
-      - run: python scripts/evaluate_v018_holdout.py > retrieval-v018-holdout.json
-      - run: python scripts/evaluate_portfolio.py > retrieval-portfolio.json
+      # Regression guards on frozen fictional sets (values = this release's measured results).
+      - run: python scripts/evaluate_suite.py --suite v018 --output eval-v018.json --expect-at-least 61
+      - run: python scripts/evaluate_suite.py --suite heldout-v2 --output eval-heldout-v2.json --expect-at-least 91
+      - run: python scripts/evaluate_suite.py --suite heldout-v3 --output eval-heldout-v3.json --expect-at-least 67
       - uses: actions/upload-artifact@v4
         with:
-          name: retrieval-evidence
+          name: evaluation-lexical
           path: |
-            retrieval-*.json
+            eval-*.json
             demo-results.json
             tests.xml
+
+  neural-models:
+    name: Real pretrained models (CPU)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      HEARTSTRINGS_EMBEDDING_MODEL: sentence-transformers/all-MiniLM-L6-v2
+      HEARTSTRINGS_RERANK_MODEL: cross-encoder/ms-marco-MiniLM-L-6-v2
+      HEARTSTRINGS_QA_MODEL: deepset/roberta-base-squad2
+      HEARTSTRINGS_NLI_MODEL: cross-encoder/nli-deberta-v3-small
+      HEARTSTRINGS_WHISPER_MODEL: Systran/faster-whisper-base.en
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-neural.txt -r requirements-media.txt
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-models-v019
+      - name: Download pinned public models (fictional data only)
+        run: |
+          python - <<'PY'
+          from huggingface_hub import snapshot_download
+          for repo, rev in [('sentence-transformers/all-MiniLM-L6-v2', '1110a243fdf4706b3f48f1d95db1a4f5529b4d41'),
+                            ('cross-encoder/ms-marco-MiniLM-L-6-v2', '233902d25c440f23af6f7d6e94d2946bac0bee0a'),
+                            ('deepset/roberta-base-squad2', 'adc3b06f79f797d1c575d5479d6f5efe54a9e3b4'),
+                            ('cross-encoder/nli-deberta-v3-small', 'fa2804872c3b4bd748f38c0185cc85775361e735'),
+                            ('Systran/faster-whisper-base.en', '3d3d5dee26484f91867d81cb899cfcf72b96be6c')]:
+              snapshot_download(repo, revision=rev, ignore_patterns=['*onnx*', '*openvino*', '*.h5', '*.msgpack', '*.ot', 'pytorch_model.bin', 'tf_model*', 'flax*', 'rust_model*'])
+          PY
+      - name: Real inference checks (no mocks, no fallback)
+        env:
+          HF_HUB_OFFLINE: '1'
+        run: python scripts/verify_models.py --only sentence_embeddings cross_encoder_reranking extractive_qa nli_entailment whisper_audio_and_video companion_neural_pipeline --output model-verification.json
+      - name: Frozen held-out v3 with the neural tier
+        env:
+          HF_HUB_OFFLINE: '1'
+        run: python scripts/evaluate_suite.py --suite heldout-v3 --require-neural --output eval-heldout-v3-neural.json --expect-at-least 65
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: neural-evidence
+          path: |
+            model-verification.json
+            eval-heldout-v3-neural.json
+
   frontend-source:
+    name: Original React site builds
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -46,25 +93,16 @@ jobs:
         working-directory: original-ui
       - run: npm run build
         working-directory: original-ui
-      - run: node --check marketing/assets/*.js
-  container:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: docker build -t heartstrings:test .
-      - run: |
-          docker run -d --name heartstrings-test -p 127.0.0.1:8000:8000 heartstrings:test
-          trap 'docker logs heartstrings-test; docker rm -f heartstrings-test' EXIT
-          curl --fail --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/health
-          curl --fail http://127.0.0.1:8000/workspace > /dev/null
+      - run: node --check marketing/assets/*.js && node --check static/workspace.js
+
   browser:
+    name: Browser end-to-end (Chromium)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install -r requirements.txt playwright
       - run: python -m playwright install --with-deps chromium
       - run: |
@@ -73,14 +111,15 @@ jobs:
           pid=$!
           trap 'kill "$pid"; cat server.log; rm -rf "$HEARTSTRINGS_DATA"' EXIT
           curl --fail --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/health
-          python scripts/browser_smoke.py
-          HEARTSTRINGS_DEMO_OUTPUT=browser-evidence python scripts/record_demo.py
+          HEARTSTRINGS_BROWSER_EVIDENCE=browser-evidence python scripts/browser_smoke.py
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: always()
         with:
-          name: browser-demo
+          name: browser-evidence
           path: browser-evidence/
+
   postgres-and-vector:
+    name: PostgreSQL 16 + pgvector
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -115,12 +154,9 @@ jobs:
           PY
       - run: python -m pytest -q --junitxml=postgres-tests.xml
       - run: python scripts/check_test_report.py postgres-tests.xml --require-postgres
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: postgres-test-evidence
-          path: postgres-tests.xml
-  compose-postgres:
+
+  compose:
+    name: Docker Compose (app + PostgreSQL) with restart
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -131,5 +167,10 @@ jobs:
       - run: pip install httpx
       - run: docker compose up --build --wait --wait-timeout 180
       - run: python scripts/http_acceptance.py
+      - name: Data survives a restart
+        run: |
+          docker compose restart
+          curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/ready
+          python scripts/http_acceptance.py
       - if: always()
         run: docker compose logs && docker compose down -v

@@ -13,5 +13,5 @@ original-ui/dist/
 # Generated verification artifacts
 browser-evidence/
 demo-evidence/
-*.webm
-heartstrings-demo.mp4
+/*.webm
+/heartstrings-demo.mp4

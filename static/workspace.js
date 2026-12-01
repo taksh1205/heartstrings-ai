@@ -335,7 +335,8 @@ function renderInterview(v, id) {
   const content = [
     h('div', { class: 'progress' }, h('div', { class: 'bar' }, h('span', { style: `width:${Math.round(100 * covered / total)}%` })),
       h('p', { class: 'interview-progress' }, `${covered} of ${total} core topics collected`)),
-    h('small', { class: 'muted' }, v.mode + (v.warning ? ' · ' + v.warning : '')),
+    h('small', { class: 'muted' }, [v.mode, v.understood?.mode ? 'answer reading: ' + v.understood.mode : null,
+      v.warning, v.understanding_warning].filter(Boolean).join(' · ')),
     turns.length ? h('div', { class: 'conversation' }, turns) : null,
     understood, follow,
     h('div', { class: 'bubble guide current' }, v.question)];
@@ -473,7 +474,8 @@ function renderThread() {
         empty ? h('p', {}, v.answer) : evidence,
         v.excluded_passages?.length ? h('small', { class: 'warn-text' }, `${v.excluded_passages.length} passage(s) with instruction-like text were ignored.`) : null,
         h('small', { class: 'muted footnote' }, [v.mode, v.tier && v.tier !== 'search' ? 'tier: ' + v.tier : null,
-          v.latency_seconds !== undefined ? `${v.latency_seconds}s` : null, v.warning].filter(Boolean).join(' · '))));
+          v.latency_seconds !== undefined ? `${v.latency_seconds}s` : null,
+          ...(v.warning || '').split('. ').filter((w) => w && !w.includes('instruction-like'))].filter(Boolean).join(' · '))));
   }));
   if (companionThread.length) box.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }

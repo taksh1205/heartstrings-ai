@@ -39,10 +39,10 @@ def revision(model_id):
     if not model_id or Path(model_id).is_dir():
         return {'source': 'local directory', 'path': model_id}
     try:
-        from huggingface_hub import snapshot_download
-        path = snapshot_download(model_id, local_files_only=True)
-        return {'source': 'huggingface', 'id': model_id, 'revision': Path(path).name}
-    except Exception as exc:  # noqa: BLE001
+        from huggingface_hub.constants import HF_HUB_CACHE
+        ref = Path(HF_HUB_CACHE) / ('models--' + model_id.replace('/', '--')) / 'refs' / 'main'
+        return {'source': 'huggingface', 'id': model_id, 'revision': ref.read_text().strip()}
+    except OSError as exc:
         return {'source': 'unresolved', 'id': model_id, 'error': type(exc).__name__}
 
 
@@ -185,8 +185,19 @@ def check_llm():
     born, born_s = timed(lambda: answer('Where was Mira born?', docs, use_local_model=True, subject='Mira'))
     sitar, sitar_s = timed(lambda: answer('Did Mira play the sitar?', docs, use_local_model=True, subject='Mira'))
     verbatim = all(answer_text[f['start']:f['end']] == f['value'] for f in reading['facts'] if 'start' in f)
+    weights = os.getenv('HEARTSTRINGS_LLM_WEIGHTS')  # optional: GGUF path, to record its hash
+    digest = None
+    if weights and Path(weights).is_file():
+        import hashlib
+        h = hashlib.sha256()
+        with open(weights, 'rb') as f:
+            for block in iter(lambda: f.read(1 << 24), b''):
+                h.update(block)
+        digest = h.hexdigest()
     return {
         'model': model_name(), 'api': os.getenv('HEARTSTRINGS_LLM_API', 'ollama'),
+        'weights_file': Path(weights).name if weights else None, 'weights_sha256': digest,
+        'server': os.getenv('HEARTSTRINGS_LLM_SERVER_NOTE'),
         'storyguide': {'answer': answer_text, 'seconds': read_s, **reading, 'all_spans_verbatim': verbatim},
         'companion': [
             {'question': 'Where was Mira born?', 'seconds': born_s, 'answerability': born['answerability'],

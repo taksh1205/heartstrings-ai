@@ -1,64 +1,97 @@
-# Integration setup
+# Configuration and integrations
 
-Use fictional records and disposable local resources. All integrations below require external verification unless the release report states otherwise.
+Everything is optional except the base install. Use fictional data and disposable databases.
 
-## Model profiles
+## Base
 
 ```bash
-pip install -r requirements-neural.txt -r requirements-media.txt
-export HEARTSTRINGS_EMBEDDING_MODEL=/absolute/path/to/embedding
-export HEARTSTRINGS_RERANK_MODEL=/absolute/path/to/reranker
-export HEARTSTRINGS_WHISPER_MODEL=/absolute/path/to/whisper
-export HEARTSTRINGS_RETRIEVAL_MODE=neural-rerank
-export HEARTSTRINGS_LOCAL_LLM_MODEL=qwen2.5:0.5b
-python scripts/verify_live_ai.py
+pip install -r requirements.txt
+python -m uvicorn app:app --port 8000
 ```
 
-Use compatible local SentenceTransformer, CrossEncoder and Faster-Whisper model directories; start Ollama separately and obtain the configured model. The CI workflow resolves and records public model revisions. The speech probe requires espeak-ng or espeak. The local LLM receives approved passages on explicit companion calls only; its logging is outside HeartStrings' control. Run `--component embeddings`, `reranking`, `speech`, or `llm` to isolate a probe.
+| Variable | Purpose |
+|---|---|
+| `HEARTSTRINGS_DATA` | Directory for uploads and the SQLite database (default `./data`) |
+| `PUBLIC_BASE_URL` | Stable base URL encoded in QR codes |
+| `HEARTSTRINGS_DATABASE_URL` | Use PostgreSQL instead of SQLite |
+| `HEARTSTRINGS_PERSIST_VECTORS=1` | Cache embeddings in pgvector (requires PostgreSQL) |
 
-## Database
+## Memory Companion tiers
+
+| Tier | Enable with | Adds |
+|---|---|---|
+| Lexical (default) | — | BM25 + character TF-IDF, deterministic grounding |
+| Neural | `HEARTSTRINGS_RERANK_MODEL` and `HEARTSTRINGS_QA_MODEL` (+ `HEARTSTRINGS_NLI_MODEL`, `HEARTSTRINGS_EMBEDDING_MODEL`) | Cross-encoder ranking, extractive answers with no-answer detection, NLI for yes/no and contradictions |
+| Local LLM | `HEARTSTRINGS_LOCAL_LLM_MODEL` (companion requests only) | LLM judge of evidence, status flags; StoryGuide answer reading and follow-ups |
+
+Calibrated thresholds can be overridden for experiments: `HEARTSTRINGS_QA_MARGIN` (2.0),
+`HEARTSTRINGS_CONFIDENT_RERANK` (2.0), `HEARTSTRINGS_OVERLAP_WEIGHT` (2.0),
+`HEARTSTRINGS_NLI_DECISIVE` (0.6), `HEARTSTRINGS_LLM_POLICY` (`assist` or `judge`). See
+[MODELS.md](MODELS.md) for exact model revisions.
+
+If a configured model cannot load, the companion returns no factual answer and says why. It
+never silently answers with a weaker configuration, except for embeddings, where it falls back
+to lexical retrieval with a visible warning.
+
+### Local LLM servers
+
+```bash
+# llama.cpp (used for the published results)
+llama-server -m Qwen3-4B-Instruct-2507-Q4_K_M.gguf --alias qwen3-4b-instruct-2507 --port 8080 -t 4 --seed 42
+export HEARTSTRINGS_LOCAL_LLM_MODEL=qwen3-4b-instruct-2507 HEARTSTRINGS_LLM_API=openai
+# HEARTSTRINGS_LLM_URL defaults to http://127.0.0.1:8080/v1 and must resolve to loopback.
+
+# or Ollama
+export HEARTSTRINGS_LOCAL_LLM_MODEL=qwen2.5:3b   # Ollama at 127.0.0.1:11434
+```
+
+## Memory Vault media
+
+```bash
+sudo apt-get install tesseract-ocr ffmpeg
+pip install -r requirements-test-media.txt -r requirements-vision.txt -r requirements-media.txt
+export HEARTSTRINGS_WHISPER_MODEL=Systran/faster-whisper-base.en   # or a local directory
+```
+
+PDF text and scanned pages (Tesseract) are extracted. Audio and video are transcribed by Faster-Whisper:
+FFmpeg decodes the audio track, so any container FFmpeg reads works. OpenCV proposes scene-change
+timestamps for video. Every extracted segment is a candidate that the owner accepts or ignores.
+
+## PostgreSQL and pgvector
 
 ```bash
 pip install -r requirements-postgres.txt
-export HEARTSTRINGS_DATABASE_URL='postgresql://USER:PASSWORD@127.0.0.1:5432/heartstrings_test'
+# in the database: CREATE EXTENSION IF NOT EXISTS vector;
+export HEARTSTRINGS_DATABASE_URL=postgresql://USER:PASSWORD@127.0.0.1:5432/heartstrings
 export HEARTSTRINGS_PERSIST_VECTORS=1
-export HEARTSTRINGS_EMBEDDING_REVISION=your-model-revision
-python -m uvicorn app:app
 ```
 
-Provision `CREATE EXTENSION IF NOT EXISTS vector;` first. Use a fresh disposable database. The application initializes schema on startup. Change the embedding revision whenever weights change; old cached versions are not automatically pruned. The vector cache uses exact cosine scoring scoped to authorized passages rather than an ANN index. Protect embeddings as sensitive derived data.
+The schema is created on start-up (the app waits up to 30 s for the database). The vector cache
+is keyed by archive and model revision and uses exact cosine scoring over authorised passages.
 
-### Existing SQLite archives
+### Moving an existing SQLite archive
 
-Stop every writer, back up the source directory and original media, initialize an empty PostgreSQL target, stop the application, then run:
+Stop the app, back up `data/`, start with an empty PostgreSQL database, then:
 
 ```bash
-python scripts/migrate_sqlite.py --data /absolute/path/to/data
+python scripts/migrate_sqlite.py --data /absolute/path/to/data           # dry run
 python scripts/migrate_sqlite.py --data /absolute/path/to/data --apply
 ```
 
-The first call is dry-run. The apply step validates integrity, reference and media hashes, copies records transactionally and checks values. Sessions/invites are revoked at cutover; vectors rebuild on demand. Original media stays in the source directory; this is not a cloud-media migration. Preserve the backup for rollback. The SQLite contract has passed; actual PostgreSQL migration still requires execution.
+The migration validates integrity, references and media hashes and copies everything in one
+transaction. Sessions and invitations are revoked at cutover. Tested against PostgreSQL 16 +
+pgvector 0.6 (`test_real_postgres_migration`).
 
-## Frontend
+## Original React site
 
 ```bash
-cd original-ui
-npm ci
-npm run build
+cd original-ui && npm ci && npm run build
 ```
 
-The checked-in marketing bundle contains a minimal CTA route patch matching the source. Replace it with a freshly built `dist` only after testing. Sample marketing images/fonts require connectivity. Workspace JS is separate from the React landing page.
+The served bundle is in `marketing/` and is unchanged apart from the original "Create a
+StoryThread" route to `/workspace`.
 
-Run `pip install playwright && playwright install chromium` then `python scripts/browser_smoke.py` against a disposable running server. `BASE_URL` can override the default loopback address.
+## Behind a TLS-inspecting proxy (Docker)
 
-## Configuration
-
-`HEARTSTRINGS_DATA` selects the original upload/SQLite directory; `PUBLIC_BASE_URL` sets stable QR destinations. `HEARTSTRINGS_RETRIEVAL_MODE` accepts `bm25`, `char`, `hybrid`, `rrf`, `hybrid-neural`, `neural-rerank`. See `.github/workflows/` for concrete verification setup. Use a fixed trusted public base URL before any nonlocal deployment.
-
-## v0.18 optional neural evidence and interview profiles
-
-Set `HEARTSTRINGS_LOCAL_LLM_MODEL` to an installed Ollama model, listening on loopback port 11434. StoryGuide sends only the current participant's four recent bounded answers and a short set of approved question options. The model cannot change the authoritative interview field, write facts, or access tools. Clear the variable to use the deterministic mode.
-
-Set both `HEARTSTRINGS_QA_MODEL` and `HEARTSTRINGS_NLI_MODEL` to local model directories (the CI provisioning job uses deepset/minilm-uncased-squad2 and cross-encoder/nli-deberta-v3-small). Install requirements-neural.txt. For explicit birth questions only, the optional gate checks an exact extracted span and entailment with fixed, uncalibrated thresholds. If configured but unavailable, it returns no evidence for that question. Other question types retain the deterministic checks; no general neural accuracy is claimed.
-
-Run `python scripts/verify_live_ai.py` to check embeddings, reranking, LLM selection, audio, interview selection, entailment and video audio. Each missing dependency or model fails its probe. For independent accuracy testing, ask a reviewer to supply an unseen fictional archive and labeled queries using `scripts/evaluate_external.py`'s documented JSON format. Do not modify the fixture or tune thresholds using its results if it is intended as a holdout.
+The Dockerfile accepts an optional BuildKit secret, `extra_ca`, for pip; it does nothing when the
+secret is not supplied. Pass it with a Compose override file that you keep outside the repository.

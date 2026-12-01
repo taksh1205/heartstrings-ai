@@ -174,6 +174,8 @@ def main():
     parser.add_argument('--suite', choices=sorted(SUITES), default='dev')
     parser.add_argument('--label')
     parser.add_argument('--output')
+    parser.add_argument('--expect-at-least', type=int, metavar='N',
+                        help='Exit non-zero if fewer than N cases pass (regression guard)')
     parser.add_argument('--require-neural', action='store_true',
                         help='Exit non-zero if any case fell back from neural retrieval')
     args = parser.parse_args()
@@ -188,6 +190,8 @@ def main():
                                          'latency_median_seconds', 'fallback_warnings')}, indent=1))
     for c, v in s['by_category'].items():
         print(f"  {c:13s} {v['passed']:3d}/{v['total']:<3d}")
+    if args.expect_at_least is not None and s['overall']['passed'] < args.expect_at_least:
+        sys.exit(f"Regression: {s['overall']['passed']} passed, expected at least {args.expect_at_least}")
     if args.require_neural and s['fallback_warnings']:
         sys.exit('Neural configuration fell back: ' + '; '.join(s['fallback_warnings']))
 
