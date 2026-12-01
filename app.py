@@ -48,6 +48,8 @@ with db() as c:
     c.execute("CREATE TABLE IF NOT EXISTS interviews(story TEXT REFERENCES stories(id), participant TEXT REFERENCES users(id), skipped TEXT NOT NULL DEFAULT '[]', revision INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(story,participant))")
     c.execute("CREATE TABLE IF NOT EXISTS interview_turns(story TEXT, participant TEXT, revision INTEGER, field TEXT, memory TEXT, PRIMARY KEY(story,participant,revision))")
     # StoryGuide's structured reading of each answer (verbatim spans + follow-up), computed once.
+    # Photo understanding: CLIP embedding, suggested scene tags and EXIF date per image (JSON).
+    c.execute("CREATE TABLE IF NOT EXISTS photo_index(media TEXT PRIMARY KEY, story TEXT, info TEXT)")
     c.execute("CREATE TABLE IF NOT EXISTS interview_insights(story TEXT, participant TEXT, revision INTEGER, memory TEXT, payload TEXT, PRIMARY KEY(story,participant,revision))")
 with db() as c:
     if isinstance(c, PostgresConnection):
@@ -128,7 +130,8 @@ def get(s:str,r:Request):
         row=access(c,s,u); own=row['owner']==u
         contributor=bool(own or (u and c.execute('SELECT 1 FROM members WHERE story=? AND user_id=?',(s,u)).fetchone()))
         viewer=u if contributor else None
-        return {'id':s,'name':row['name'],'relation':row['relation'],'public':bool(row['public']),'owner':own,'can_contribute':contributor,'memories':[dict(x) for x in c.execute('SELECT id,kind,body,approved FROM memories WHERE story=? AND (author=? OR (kind!=\'letter\' AND (approved=1 OR ?)))',(s,viewer,own))],'media':[dict(x) for x in c.execute('SELECT id,name,mime,approved FROM media WHERE story=? AND (approved=1 OR author=? OR ?)',(s,viewer,own))]}
+        pinfo=photo_info(c,s)
+        return {'id':s,'name':row['name'],'relation':row['relation'],'public':bool(row['public']),'owner':own,'can_contribute':contributor,'memories':[dict(x) for x in c.execute('SELECT id,kind,body,approved FROM memories WHERE story=? AND (author=? OR (kind!=\'letter\' AND (approved=1 OR ?)))',(s,viewer,own))],'media':[dict(dict(x),photo=pinfo.get(x['id'])) for x in c.execute('SELECT id,name,mime,approved FROM media WHERE story=? AND (approved=1 OR author=? OR ?)',(s,viewer,own))]}
 @app.post('/api/stories/{s}/memories')
 def add(s:str,v:Memory,r:Request):
     u=user(r); m=uid()
@@ -193,7 +196,44 @@ async def upload(s:str,r:Request,file:UploadFile=File(...)):
     except Exception:
         (DATA/m).unlink(missing_ok=True)
         raise
-    return {'id':m}
+    photo=index_photo(s,m,mime)
+    return {'id':m,'photo':photo}
+
+def index_photo(s,m,mime):
+    """Embed an image for semantic search (local CLIP). Optional; never blocks the upload."""
+    import photos
+    if not mime.startswith('image/') or not photos.configured(): return None
+    try: info=photos.analyze(DATA/m)
+    except Exception: return None
+    with db() as c:
+        c.execute('INSERT INTO photo_index VALUES(?,?,?) ON CONFLICT(media) DO UPDATE SET info=excluded.info',(m,s,json.dumps(info)))
+    return {k:v for k,v in info.items() if k!='embedding'}
+
+def photo_info(c,s):
+    return {row['media']:{k:v for k,v in json.loads(row['info']).items() if k!='embedding'}
+            for row in c.execute('SELECT media,info FROM photo_index WHERE story=?',(s,))}
+
+def photo_answer(c,s,row,question,viewer,owner):
+    """'Show me photos of her garden': the answer is the matching photos themselves."""
+    import photos
+    if not photos.PHOTO_QUESTION.search(question): return None
+    base={'evidence':[],'sources':[],'short_answer':None,'llm_judgement':None,'excluded_passages':[],
+          'notice':'Photos are matched by visual similarity (local CLIP); suggested tags are not facts.',
+          'question_analysis':{'kind':'photo','about':row['name']},'latency_seconds':0}
+    if not photos.configured():
+        return dict(base,answer='Photo search needs the local vision model (HEARTSTRINGS_CLIP_MODEL).',
+                    answerability='insufficient_evidence',photos=[],mode='photo search unavailable',tier='photo',warning='Vision model not configured.')
+    visible=[dict(json.loads(x['info']),id=x['media'],name=x['name'],mime=x['mime']) for x in c.execute(
+        'SELECT p.media,p.info,m.name,m.mime FROM photo_index p JOIN media m ON m.id=p.media WHERE p.story=? AND (m.approved=1 OR m.author=? OR ?)',
+        (s,viewer,owner))]
+    names=[w for w in re.findall(r"[A-Z][a-z]+",row['name'])]
+    started=time.perf_counter()
+    text,hits=photos.search(question,visible,names)
+    found=[{'media_id':h['id'],'name':h['name'],'mime':h['mime'],'score':h['score'],'taken':h.get('taken'),
+            'suggested_tags':h.get('suggested_tags',[])} for h in hits]
+    return dict(base,answer=(f'{len(found)} photo(s) match “{text}”.' if found else f'No photo in the archive matches “{text}”.'),
+                answerability='photo_results' if found else 'insufficient_evidence',photos=found,
+                mode='photo search (local CLIP)',tier='photo',warning=None,latency_seconds=round(time.perf_counter()-started,4))
 @app.get('/api/stories/{s}/media/{m}')
 def media(s:str,m:str,r:Request):
     u=optional(r)
@@ -223,13 +263,17 @@ from memory_assistant import answer as memory_answer
 def ask(s:str,v:Question,r:Request):
     with db() as c:
         row=access(c,s,optional(r)); docs=corpus(c,s)
+        found=photo_answer(c,s,row,v.question,None,False)  # public search: approved photos only
+    if found: return found
     return memory_answer(v.question,docs,archive=s,subject=row['name'],relation=row['relation'])
 
 @app.post('/api/stories/{s}/companion')
 def companion(s:str,v:Question,r:Request):
     # External generation is never invoked by a public memorial read.
     with db() as c:
-        row=access(c,s,user(r),write=True); docs=corpus(c,s)
+        u=user(r); row=access(c,s,u,write=True); docs=corpus(c,s)
+        found=photo_answer(c,s,row,v.question,u,row['owner']==u)
+    if found: return dict(found,resolved_question=v.question)
     from conversation import resolve
     query, clarification=resolve(v.question,v.previous_question)
     if clarification:

@@ -22,6 +22,7 @@ const STATUS = {
   uncertain: ['Mentioned only with uncertainty', 'warn'],
   conflict: ['Family accounts differ', 'alert'],
   insufficient_evidence: ['Not in the archive', 'muted'],
+  photo_results: ['Photos from the archive', 'ok'],
   needs_clarification: ['Needs clarification', 'muted'],
 };
 
@@ -158,7 +159,12 @@ function renderStory() {
   const vault = h('div', { class: 'panel', id: 'memory-vault' }, h('h2', {}, 'Memory Vault'),
     h('p', { class: 'muted' }, 'Photos, letters, recordings and videos. Text and speech are extracted locally and need your approval before they join the archive.'),
     s.media.length ? s.media.map((m) => h('div', { class: 'media-row' },
-      h('div', {}, h('strong', {}, m.name), ' ', badge(m.mime.split('/')[0], 'info'), m.approved ? null : badge('Pending', 'warn')),
+      m.mime.startsWith('image/') ? h('img', { class: 'thumb', 'data-media': m.id, alt: m.name }) : null,
+      h('div', { class: 'media-info' }, h('strong', {}, m.name), ' ', badge(m.mime.split('/')[0], 'info'),
+        m.approved ? null : badge('Pending', 'warn'),
+        m.photo?.taken ? h('small', { class: 'muted' }, ' · taken ' + m.photo.taken) : null,
+        m.photo?.suggested_tags?.length ? h('div', { class: 'chips small' }, m.photo.suggested_tags.map((t) =>
+          h('span', { class: 'chip suggestion', title: 'Suggested by the vision model, not a fact' }, t.label))) : null),
       h('div', { class: 'actions' },
         button('Open', () => showMedia(m.id, m.mime), 'secondary small'),
         s.owner && m.approved ? button('Extract memories', () => extractMedia(m.id), 'small') : null,
@@ -198,8 +204,14 @@ function renderStory() {
       .map(([id, label]) => h('a', { href: '#' + id }, label)));
   workspace.replaceChildren(header, nav, h('div', { class: 'grid two' }, memories, vault), share, guidePanel, companionPanel);
   renderThread();
+  loadThumbnails(workspace);
 }
 
+function loadThumbnails(root) {
+  root.querySelectorAll('img[data-media]:not([src])').forEach((img) => {
+    blob('/stories/' + current + '/media/' + img.dataset.media).then((url) => { img.src = url; }).catch(() => img.remove());
+  });
+}
 function approve(id) { run(async () => { await api('/stories/' + current + '/approve/' + id, 'POST'); await openStory(current); }); }
 function invite() {
   run(async () => {
@@ -483,18 +495,25 @@ function renderThread() {
         h('span', {}, `characters ${e.start}–${e.end}`),
         e.locator ? h('span', {}, e.locator) : null,
         e.interview_field ? h('span', {}, 'interview: ' + fieldLabel(e.interview_field)) : null)));
-    const empty = !(v.evidence || []).length;
+    const photoGrid = (v.photos || []).length ? h('div', { class: 'photo-grid' }, v.photos.map((p) => h('figure', {},
+      h('img', { 'data-media': p.media_id, alt: p.name }),
+      h('figcaption', {}, p.taken ? p.taken + ' · ' : '', 'match ' + p.score.toFixed(2),
+        p.suggested_tags?.length ? h('div', { class: 'chips small' }, p.suggested_tags.map((t) =>
+          h('span', { class: 'chip suggestion' }, t.label))) : null)))) : null;
+    const empty = !(v.evidence || []).length && !photoGrid;
     return h('div', { class: 'exchange' },
       h('div', { class: 'bubble you' }, question, resolved ? h('br') : null, resolved),
       h('div', { class: 'answer-card ' + tone },
         h('div', { class: 'answer-head' }, badge(label, tone), h('small', { class: 'muted' }, companion ? 'Memory companion' : 'Search')),
         v.short_answer ? h('p', { class: 'short-answer' }, v.short_answer) : null,
+        photoGrid ? h('p', {}, v.answer) : null, photoGrid,
         empty ? h('p', {}, v.answer) : evidence,
         v.excluded_passages?.length ? h('small', { class: 'warn-text' }, `${v.excluded_passages.length} passage(s) with instruction-like text were ignored.`) : null,
         h('small', { class: 'muted footnote' }, [v.mode, v.tier && v.tier !== 'search' ? 'tier: ' + v.tier : null,
           v.latency_seconds !== undefined ? `${v.latency_seconds}s` : null,
           ...(v.warning || '').split('. ').filter((w) => w && !w.includes('instruction-like'))].filter(Boolean).join(' · '))));
   }));
+  loadThumbnails(box);
   if (companionThread.length) box.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 

@@ -10,6 +10,7 @@ IDs already in the local cache; nothing is downloaded here):
     HEARTSTRINGS_QA_MODEL         deepset/roberta-base-squad2
     HEARTSTRINGS_NLI_MODEL        cross-encoder/nli-deberta-v3-small
     HEARTSTRINGS_WHISPER_MODEL    Systran/faster-whisper-base.en
+    HEARTSTRINGS_CLIP_MODEL       sentence-transformers/clip-ViT-B-32
     HEARTSTRINGS_LOCAL_LLM_MODEL  e.g. qwen3-4b-instruct-2507 (with HEARTSTRINGS_LLM_API=openai for llama.cpp)
 
 Speech checks synthesise a fictional memory with espeak-ng, wrap the same audio in an MP4 with
@@ -211,9 +212,49 @@ def check_llm():
     }
 
 
+COCO = {  # COCO val2017 images (CC BY 4.0), labelled by hand before running the model
+    '000000000139': 'living room', '000000000632': 'bedroom with bookshelves', '000000000724': 'stop sign',
+    '000000000776': 'teddy bears', '000000000785': 'woman skiing', '000000000802': 'kitchen',
+    '000000000872': 'baseball', '000000000885': 'tennis', '000000001000': 'children group photo',
+    '000000001268': 'riverside under a bridge', '000000001296': 'woman with a phone', '000000039769': 'two cats'}
+PHOTO_QUERIES = [('Show me photos of her kitchen', '000000000802'), ('Any pictures of the cats?', '000000039769'),
+                 ('photos from the skiing holiday in the snow', '000000000785'), ('the kids team photo', '000000001000'),
+                 ('pictures of the teddy bears', '000000000776'), ('photos of him playing tennis', '000000000885'),
+                 ('baseball game photos', '000000000872'), ('photos of the living room', '000000000139'),
+                 ('her bedroom with all the books', '000000000632'), ('pictures by the river', '000000001268'),
+                 ('wedding photos', None), ('birthday cake pictures', None), ('photos of the dog', None),
+                 ('beach holiday photos', None)]
+
+
+def check_photos():
+    import urllib.request
+    import photos
+    folder = Path(os.getenv('HEARTSTRINGS_PHOTO_FIXTURES', tempfile.gettempdir() + '/hs-coco'))
+    folder.mkdir(parents=True, exist_ok=True)
+    index, rows = [], []
+    for image_id, label in COCO.items():
+        path = folder / f'{image_id}.jpg'
+        if not path.exists():
+            urllib.request.urlretrieve(f'http://images.cocodataset.org/val2017/{image_id}.jpg', path)
+        info, seconds = timed(lambda: photos.analyze(path))
+        index.append(dict(id=image_id, embedding=info['embedding']))
+        rows.append({'image': image_id, 'human_label': label, 'suggested_tags': info['suggested_tags'],
+                     'seconds': seconds})
+    results = []
+    for question, expected in PHOTO_QUERIES:
+        text, hits = photos.search(question, index)
+        got = [h['id'] for h in hits]
+        results.append({'question': question, 'query': text, 'expected': expected, 'returned': got[:3],
+                        'scores': [h['score'] for h in hits[:3]],
+                        'passed': got[:1] == [expected] if expected else not got})
+    return {'model': revision(os.environ['HEARTSTRINGS_CLIP_MODEL']), 'images': rows, 'queries': results,
+            'source': 'COCO val2017 (CC BY 4.0); labels written by hand before the run',
+            'passed': all(r['passed'] for r in results)}
+
+
 CHECKS = {'sentence_embeddings': check_embeddings, 'cross_encoder_reranking': check_reranker,
           'extractive_qa': check_qa, 'nli_entailment': check_nli, 'whisper_audio_and_video': check_speech,
-          'companion_neural_pipeline': check_companion, 'local_llm': check_llm}
+          'companion_neural_pipeline': check_companion, 'photo_search': check_photos, 'local_llm': check_llm}
 
 
 def main():

@@ -164,3 +164,14 @@ mark { background: #f7dfa0; color: inherit; border-radius: 4px; padding: 0 2px; 
 
 .bio-heading { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; font-size: 12px; margin-top: 18px; }
 .biography h5 { font-size: 14px; margin: 10px 0 2px; color: var(--muted); }
+
+/* photos */
+.media-row .thumb { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+.media-row { justify-content: flex-start; }
+.media-row .media-info { flex: 1; min-width: 160px; }
+.chips.small .chip { font-size: 11px; padding: 2px 8px; }
+.chip.suggestion { background: var(--info-bg); color: var(--info); }
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 10px 0; }
+.photo-grid figure { margin: 0; background: var(--paper); border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+.photo-grid img { width: 100%; height: 130px; object-fit: cover; display: block; }
+.photo-grid figcaption { font-size: 12px; color: var(--muted); padding: 6px 8px; }
