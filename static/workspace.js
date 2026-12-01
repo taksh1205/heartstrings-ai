@@ -146,7 +146,8 @@ function renderStory() {
         s.owner ? button('Invite family', invite, 'secondary') : null,
         s.owner ? button('Manage family', manageFamily, 'secondary') : null,
         s.owner ? button('Export archive', () => downloadFile('/export', 'story.zip'), 'secondary') : null,
-        button('QR memorial', showQr, 'secondary')),
+        button('QR memorial', showQr, 'secondary'),
+        h('a', { class: 'button-link', href: '/memorial/' + current, target: '_blank', rel: 'noopener' }, 'View memorial page ↗')),
       h('div', { id: 'familyManagement' })),
     h('div', { id: 'qrPanel', class: 'qr-panel' }));
   const memories = h('div', { class: 'panel', id: 'life-memories' }, h('h2', {}, 'Life & memories'),
@@ -207,6 +208,18 @@ function renderStory() {
   loadThumbnails(workspace);
 }
 
+let player;
+async function playMoment(mediaId, locator, btn) {
+  const m = /([\d.]+)\s*[–-]\s*([\d.]+)\s*s/.exec(locator);
+  if (!m) return;
+  if (player) player.pause();
+  player = new Audio(await blob('/stories/' + current + '/media/' + mediaId));
+  player.currentTime = parseFloat(m[1]);
+  btn.textContent = '❚❚ Playing';
+  player.ontimeupdate = () => { if (player.currentTime >= parseFloat(m[2])) player.pause(); };
+  player.onpause = () => { btn.textContent = '▶ Hear it'; };
+  player.play();
+}
 function loadThumbnails(root) {
   root.querySelectorAll('img[data-media]:not([src])').forEach((img) => {
     blob('/stories/' + current + '/media/' + img.dataset.media).then((url) => { img.src = url; }).catch(() => img.remove());
@@ -494,7 +507,8 @@ function renderThread() {
         h('span', {}, 'Evidence: ' + sourceLabel(e.source_id)),
         h('span', {}, `characters ${e.start}–${e.end}`),
         e.locator ? h('span', {}, e.locator) : null,
-        e.interview_field ? h('span', {}, 'interview: ' + fieldLabel(e.interview_field)) : null)));
+        e.interview_field ? h('span', {}, 'interview: ' + fieldLabel(e.interview_field)) : null,
+        e.media_id && /[\d.]+\s*[–-]\s*[\d.]+\s*s/.test(e.locator || '') ? button('▶ Hear it', (ev) => playMoment(e.media_id, e.locator, ev.currentTarget), 'secondary small') : null)));
     const photoGrid = (v.photos || []).length ? h('div', { class: 'photo-grid' }, v.photos.map((p) => h('figure', {},
       h('img', { 'data-media': p.media_id, alt: p.name }),
       h('figcaption', {}, p.taken ? p.taken + ' · ' : '', 'match ' + p.score.toFixed(2),

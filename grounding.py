@@ -308,6 +308,19 @@ def archive_people(docs, subject_name=None, relation=None):
     # First-person narration: who "my grandmother", "Nani" and "my grandfather Ramesh" are.
     narrator = narration.narrator_of(relation) or narration.infer_narrator(texts, subject)
     titles = narration.title_words(narrator)
+    # "My grandmother Asha" names the remembered person even when the StoryThread is titled "Nani".
+    if narrator:
+        for text in texts:
+            for m in narration.MY_KIN.finditer(text):
+                name = m.group('name')
+                if name and name.casefold() not in CAPITALIZED_NON_PERSON and name not in subject and \
+                        narration.compose(narrator, m.group('rel'))[0] == 'subject':
+                    subject.append(name)
+                    people[name] += 1
+        # Title words that never appear in any memory ("Warm up", "Nani's story") yield to learned names.
+        present = [n for n in subject if any(re.search(r'\b' + re.escape(n) + r'\b', t) for t in texts)]
+        subject[:] = present + [n for n in subject if n not in present]
+
     for text in texts:
         for m in narration.MY_KIN.finditer(text):
             name = m.group('name')
@@ -405,6 +418,8 @@ def analyze(question, archive):
         target = Target(relation=pronoun_rel.group(2).casefold(), owner=None)
     else:
         names = [norm_name(w) for w in re.findall(rf"{NAME}(?:'s|’s)?", text)]
+        if any(n.casefold() in archive.titles for n in names) and archive.subject:
+            names = [archive.subject[0]]  # "Where was Nani born?" asks about the remembered person
         names = [n for n in names if n.casefold() not in CAPITALIZED_NON_PERSON]
         known = [n for n in names if n in archive.people or n in archive.subject]
         if known:
@@ -425,6 +440,7 @@ def analyze(question, archive):
                if norm_name(w) in archive.people or norm_name(w) in archive.subject or norm_name(w) == target.name}
     if target.relation:
         exclude.add(target.relation)
+    exclude |= set(archive.titles)  # "Nani", "Dad": forms of address, not content
     content = {stem(w) for w in words(text) if w.casefold() not in STOPWORDS
                and norm_name(w).casefold() not in exclude and len(w) > 2 and w.casefold() != words(text)[0].casefold()}
     return Question(text=text, kind=question_kind(text), target=target, content=content,

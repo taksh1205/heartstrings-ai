@@ -270,20 +270,25 @@ def model_question(q, archive):
     """The question as the models should read it: a relative is replaced by their name when the
     archive itself names exactly one person in that relation ("Milan's wife" -> "Hana")."""
     t = q.target
+    text = q.text
+    if archive.titles and archive.subject:
+        # "Where was Nani born?" -> "Where was Asha born?", matching the resolved passages.
+        titles = '|'.join(map(re.escape, sorted(archive.titles, key=len, reverse=True)))
+        text = re.sub(rf"\b(?:{titles})\b", archive.subject[0], text, flags=re.I)
     if not t.relation or q.kind == 'who' or (t.owner and t.owner not in archive.subject):
-        return q.text
+        return text
     names = set()
     for rel in g.RELATION_MATCHES.get(t.relation, {t.relation}) - {'married', 'marry', 'wedding', 'proposed'}:
         names |= archive.aliases.get(rel, set())
     if t.relation in {'wife', 'husband', 'spouse', 'partner'}:
         names |= archive.aliases.get('spouse', set())
     if len(names) != 1:
-        return q.text
+        return text
     name = next(iter(names))
     owners = [t.owner] if t.owner else list(archive.subject)
     pattern = (rf"\b(?:(?:{'|'.join(map(re.escape, owners))})(?:'s|’s)|her|his|their|the)\s+"
                rf"{re.escape(t.relation)}\b")
-    return re.sub(pattern, name, q.text, count=1, flags=re.I)
+    return re.sub(pattern, name, text, count=1, flags=re.I)
 
 
 def _neural(q, pool, archive, archive_id, warnings, judge=None):
@@ -529,8 +534,8 @@ def answer(question, docs, use_local_model=False, archive=None, subject=None, re
         short = {'yes': 'Yes, according to this memory.', 'no': 'No, according to this memory.'}[chosen[0]['yes_no']]
     elif status == 'answered' and evidence and evidence[0].get('answer_span') and q.kind != 'yes_no':
         span = evidence[0]['answer_span']
-        if span['text'].strip():
-            short = span['text'].strip()
+        if span['text'].strip(" '\"“”‘’.,;"):
+            short = span['text'].strip(" '\"“”‘’,;")
     return {
         'answer': text, 'short_answer': short, 'answerability': status, 'evidence': evidence,
         'sources': sources, 'mode': mode, 'tier': tier if q.is_question else 'search',

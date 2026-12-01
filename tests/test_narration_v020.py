@@ -78,3 +78,15 @@ def test_storyguide_continues_into_oral_history():
     assert 'family' in v['progress']['covered'] and v['field'] == 'education'
     facts = c.get(p + '/intelligence', headers=a).json()['facts']
     assert any(f['field'] == 'family' and f['value'].startswith('married Ramesh') for f in facts)
+
+
+def test_subject_name_learned_when_storythread_title_is_a_nickname():
+    docs = [{'id': 'a', 'body': 'My grandmother Asha was born in Pune.'}]
+    r = answer('Where was Asha born?', docs, subject="Nani's story", relation='Grandmother')
+    assert r['answerability'] == 'answered' and r['evidence'][0]['source_id'] == 'a'
+
+
+@pytest.mark.parametrize('question', ['Where was Nani born?', "What was Nani's job?"])
+def test_forms_of_address_in_questions(question):
+    r = answer(question, ARCHIVE, subject='Kamala Sharma', relation='Grandmother')
+    assert r['answerability'] == 'answered' and r['evidence'][0]['source_id'] in {'k0', 'k1'}

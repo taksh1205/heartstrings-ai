@@ -245,7 +245,8 @@ def media(s:str,m:str,r:Request):
 @app.get('/api/stories/{s}/qr')
 def qr(s:str,r:Request):
     with db() as c: access(c,s,optional(r))
-    base=os.getenv('PUBLIC_BASE_URL',str(r.base_url).rstrip('/')); b=io.BytesIO(); qrcode.make(base+'/?story='+s).save(b,format='PNG'); return Response(b.getvalue(),media_type='image/png')
+    # New QR codes open the public memorial page; older codes (/?story=) still open the workspace.
+    base=os.getenv('PUBLIC_BASE_URL',str(r.base_url).rstrip('/')); b=io.BytesIO(); qrcode.make(base+'/memorial/'+s).save(b,format='PNG'); return Response(b.getvalue(),media_type='image/png')
 @app.get('/api/stories/{s}/export')
 def export(s:str,r:Request):
     import zipfile
@@ -287,6 +288,42 @@ def guide(s:str,r:Request):
     questions={'birth':'Where and when were they born?','career':'What did they do for work or study?','family':'Who were the important people in their life?','interests':'What did they enjoy doing?','qualities':'What qualities made them special?'}
     missing=[k for k,p in fields.items() if not re.search(p,text)]; q=[questions[k] for k in missing] or ['What is a memory you hope future generations will know?']; generated=None
     return {'missing':missing,'question':generated or q[0],'mode':'llm' if generated else 'heuristic'}
+@app.get('/api/stories/{s}/memorial')
+def memorial_data(s:str,r:Request):
+    """Everything the public memorial page shows. Approved, non-letter material and confirmed facts only."""
+    from biography import build_biography
+    from grounding import is_instruction
+    from memory_graph import build_graph
+    with db() as c:
+        row=access(c,s,optional(r)); docs=corpus(c,s)
+        reviewed=reviewed_facts(c,s,docs)
+        pinfo=photo_info(c,s)
+        media=[dict(x) for x in c.execute('SELECT id,name,mime FROM media WHERE story=? AND approved=1',(s,))]
+        segments=[dict(x) for x in c.execute(
+            'SELECT mc.media,mc.locator,mc.memory,m.body FROM media_candidates mc JOIN memories m ON m.id=mc.memory '
+            'WHERE mc.story=? AND m.approved=1 ORDER BY mc.media,mc.locator',(s,))]
+        memories=[dict(x) for x in c.execute(
+            "SELECT id,kind,body FROM memories WHERE story=? AND approved=1 AND kind!='letter' ORDER BY rowid",(s,))]
+    bio=build_biography(docs,reviewed)
+    confirmed={f['field']:f['value'] for f in reviewed['facts'] if f['status']=='confirmed'}
+    timeline=build_graph(s,row['name'],reviewed['facts'],docs)['timeline']
+    by_media={}
+    for seg in segments: by_media.setdefault(seg['media'],[]).append({'locator':seg['locator'],'text':seg['body'],'memory':seg['memory']})
+    transcribed={x['memory'] for x in segments}
+    return {'id':s,'name':row['name'],'public':bool(row['public']),
+            'born':{k:confirmed.get(k) for k in ('birth_year','birthplace')},
+            'biography':bio,
+            'timeline':[{'year':t['year'],'quote':t['quote'],'source_id':t['source_id']} for t in timeline],
+            'photos':[dict(m,photo=pinfo.get(m['id'])) for m in media if m['mime'].startswith('image/')],
+            'voices':[dict(m,segments=by_media.get(m['id'],[])) for m in media if m['mime'].startswith(('audio/','video/'))],
+            # Memories containing instructions to an AI are never shown on the public page.
+            'memories':[m for m in memories if m['id'] not in transcribed and m['kind']!='interview' and not is_instruction(m['body'])],
+            'interview_answers':len([m for m in memories if m['kind']=='interview'])}
+
+@app.get('/memorial/{s}')
+def memorial_page(s:str):
+    return FileResponse(ROOT/'static/memorial.html')
+
 @app.get('/api/stories/{s}/biography')
 def bio(s:str,r:Request):
     # Public reads never transmit archive content to an external provider.
