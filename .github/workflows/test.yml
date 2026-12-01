@@ -12,7 +12,7 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-      - run: for i in 1 2 3; do sudo apt-get update && sudo apt-get install -y tesseract-ocr fonts-dejavu-core ffmpeg && exit 0; sleep 15; done; exit 1
+      - run: for i in 1 2 3; do timeout 240 sudo apt-get update && timeout 360 sudo apt-get install -y tesseract-ocr fonts-dejavu-core ffmpeg && exit 0; sleep 15; done; exit 1
       - run: pip install -r requirements-test-media.txt -r requirements-vision.txt
       - run: python -m pytest -q --junitxml=tests.xml
       - run: python scripts/check_test_report.py tests.xml
@@ -48,7 +48,7 @@ jobs:
           python-version: '3.12'
           cache: pip
       - name: Install espeak-ng and FFmpeg (retried; mirrors can time out)
-        run: for i in 1 2 3; do sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg && exit 0; sleep 15; done; exit 1
+        run: for i in 1 2 3; do timeout 240 sudo apt-get update && timeout 360 sudo apt-get install -y espeak-ng ffmpeg && exit 0; sleep 15; done; exit 1
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r requirements-neural.txt -r requirements-media.txt
       - uses: actions/cache@v4
@@ -156,7 +156,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: for i in 1 2 3; do sudo apt-get update && sudo apt-get install -y tesseract-ocr fonts-dejavu-core && exit 0; sleep 15; done; exit 1
+      - run: for i in 1 2 3; do timeout 240 sudo apt-get update && timeout 360 sudo apt-get install -y tesseract-ocr fonts-dejavu-core && exit 0; sleep 15; done; exit 1
       - run: pip install -r requirements-postgres.txt -r requirements-test-media.txt -r requirements-vision.txt
       - name: Provision pgvector extension
         run: |
