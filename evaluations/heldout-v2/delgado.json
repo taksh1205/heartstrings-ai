@@ -1,0 +1,110 @@
+{
+  "scope": "Held-out v2. Developer-authored fictional archive, frozen and hashed before any v0.19 development. Not independent external validation.",
+  "subject": "Rosa and Marta Delgado",
+  "documents": [
+    {
+      "id": "e0",
+      "body": "Rosa and Marta Delgado were twins born in Valparaiso in 1935."
+    },
+    {
+      "id": "e1",
+      "body": "Rosa became a pharmacist; Marta became a court stenographer."
+    },
+    {
+      "id": "e2",
+      "body": "Marta married twice, first in 1958 and again in 1974."
+    },
+    {
+      "id": "e3",
+      "body": "Rosa never married and lived with Marta's family for most of her life."
+    },
+    {
+      "id": "e4",
+      "body": "Rosa's hobby was restoring antique clocks."
+    },
+    {
+      "id": "e5",
+      "body": "Marta loved tango and danced competitively until she was sixty."
+    },
+    {
+      "id": "e6",
+      "body": "Rosa possibly spoke some German, learned from a neighbour, but no one is sure how much."
+    },
+    {
+      "id": "e7",
+      "body": "The twins emigrated to Mendoza, Argentina, in 1962."
+    }
+  ],
+  "cases": [
+    {
+      "question": "What was Rosa's profession?",
+      "expected": "e1",
+      "category": "relationship"
+    },
+    {
+      "question": "What was Marta's profession?",
+      "expected": "e1",
+      "category": "relationship"
+    },
+    {
+      "question": "When were the twins born?",
+      "expected": "e0",
+      "category": "direct"
+    },
+    {
+      "question": "Did Rosa marry?",
+      "expected": "e3",
+      "category": "negation"
+    },
+    {
+      "question": "When did Rosa marry?",
+      "expected": null,
+      "category": "attribution"
+    },
+    {
+      "question": "What was Rosa's hobby?",
+      "expected": "e4",
+      "category": "direct"
+    },
+    {
+      "question": "What dance did Marta enjoy?",
+      "expected": "e5",
+      "category": "direct"
+    },
+    {
+      "question": "Did Rosa enjoy dancing?",
+      "expected": null,
+      "category": "attribution"
+    },
+    {
+      "question": "Did Rosa speak German?",
+      "expected": {
+        "uncertain": "e6"
+      },
+      "category": "uncertain"
+    },
+    {
+      "question": "Where did the twins move in 1962?",
+      "expected": "e7",
+      "category": "paraphrase"
+    },
+    {
+      "question": "What did Marta restore?",
+      "expected": null,
+      "category": "attribution"
+    },
+    {
+      "question": "What was Rosa's favorite book?",
+      "expected": null,
+      "category": "unsupported"
+    },
+    {
+      "question": "And Marta's?",
+      "expected": "e5",
+      "category": "followup",
+      "history": [
+        "What was Rosa's hobby?"
+      ]
+    }
+  ]
+}
