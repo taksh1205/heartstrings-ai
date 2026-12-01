@@ -11,7 +11,8 @@ measure specific failure modes; they are **not** an estimate of accuracy on real
 | `evaluations/*.json` (v0.18) | 64 | Original release set; development | yes (SHA-256) |
 | `evaluations/dev/` | 37 | Development and calibration | no |
 | `evaluations/heldout-v2/` | 100 | Held out for v0.19-rc, then development | commit `6f84bb1`, before any AI change |
-| `evaluations/heldout-v3/` | 82 | **Final held-out set** | commit `8b2c374`, before any change motivated by v2 failures |
+| `evaluations/heldout-v3/` | 82 | Held out for v0.19, then development | commit `8b2c374`, before any change motivated by v2 failures |
+| `evaluations/heldout-v4/` | 72 | **Held out for v0.20**: first-person narration, oral-history questions | commit `5279bff`, before any v0.20 change |
 
 1. Held-out v2 (5 archives) was committed and pushed before any v0.19 code change.
 2. v0.19-rc was developed on the dev set and the v0.18 archives, then run on v2 **once**
@@ -24,7 +25,9 @@ measure specific failure modes; they are **not** an estimate of accuracy on real
    thresholds were recalibrated on dev + v0.18 + v2 by grid search
    ([`calibrate_thresholds.py`](../scripts/calibrate_thresholds.py),
    [log](calibration-neural-v019.txt)).
-5. v3 was run **once** per configuration. Its failures are listed below and were not fixed.
+5. v3 was run **once** per configuration. Its failures are listed below and were not fixed in v0.19.
+6. For v0.20, held-out v4 (first-person narration) was committed and pushed before any v0.20 change,
+   then run **once** per configuration against both v0.19 and v0.20.
 
 The evaluator answers each question through the same path as `POST /api/stories/{id}/companion`
 (follow-up resolution, then the answer pipeline). Labels:
@@ -36,7 +39,40 @@ The evaluator answers each question through the same path as `POST /api/stories/
 | uncertain (`{"uncertain": id}`) | Not asserted as fact: flagged `uncertain` citing that memory, or withheld |
 | conflict (`{"conflict": [ids]}`) | Flagged `conflict` and every listed memory cited |
 
-## Results: held-out v3 (final, run once)
+## Results: held-out v4 (v0.20, run once)
+
+v4 is written the way families actually write: by a grandchild or child, in the first person
+("My grandmother Kamala…", "Dad…", "Nani would say…", "I was born in 1991…"), with questions about
+sayings, personality, traditions and values. Each archive records the StoryThread relationship
+("Grandmother"), as the application does. The baseline is the previous release (v0.19, `8df34c6`).
+
+| Configuration | Overall | Answerable top-1 | Unsupported abstention | First-person questions | Median latency |
+|---|---:|---:|---:|---:|---:|
+| v0.19 lexical | 36/72 (50.0%) | 17/49 | 16/18 | 2/14 | 5 ms |
+| **v0.20 lexical** | **47/72 (65.3%)** | **33/49** | 12/18 | **10/14** | 5 ms |
+| v0.19 neural | 37/72 (51.4%) | 16/49 | 17/18 | 1/14 | 0.09 s |
+| **v0.20 neural** | **46/72 (63.9%)** | **25/49** | 17/18 | **5/14** | 0.10 s |
+| **v0.20 neural + local LLM** | **48/72 (66.7%)** | **27/49** | 17/18 | **7/14** | 3.1 s |
+
+Narrator-aware grounding (`narration.py`) roughly doubled answerable accuracy on first-person
+archives. Two honest caveats:
+
+* In the **lexical** tier, abstention fell from 16/18 to 12/18: once "Nani" and "Dad" resolve to the
+  remembered person, more passages count as being about them, and keyword overlap alone cannot
+  always tell that they do not answer the question. The neural tiers kept 17/18.
+* The first LLM-tier run is not reported: the llama.cpp server stopped partway through, and the
+  evaluator flagged the fallback (`Local LLM unavailable`). The file was discarded, the server was
+  restarted, and the run above is the first complete one.
+
+**After the v4 run (development data, not held out).** v4's failures were almost all safe abstentions:
+the grounding checks understood "Nani", but the reranker and QA model read the raw text and could not
+link "Nani ran a sweet shop" to a question about Kamala. Models now read a coreference-resolved copy
+of each passage ("Kamala ran a sweet shop"); users still see the original words. With that change the
+neural tier scores **67/72** on v4, with first-person questions 13/14 and oral history 16/17
+([result](results/heldout-v4-neural-postfix.json)). Because the change was motivated by v4, this
+number is development evidence, not a held-out result.
+
+## Results: held-out v3 (v0.19, run once)
 
 | Configuration | Overall | Answerable top-1 | Unsupported abstention | Uncertain not asserted | Median latency |
 |---|---:|---:|---:|---:|---:|
@@ -63,17 +99,19 @@ paraphrase 10/12, negation 3/4, injection 2/3, unsupported 10/11, uncertain 4/4,
 
 ## Development sets (not held out)
 
-| Set | v0.18 | v0.19 lexical | v0.19 neural | v0.19 + LLM |
-|---|---:|---:|---:|---:|
-| v0.18 archives (64) | 50 (28/32 top-1, 22/32 abstention) | 61 (32/32, 29/32) | 60 | 60 |
-| dev (37) | 13 | 36 | 37 | 37 |
-| v2 after it became development data (100) | 36 | 91 | 93 | 92 |
+| Set | v0.18 | v0.20 lexical | v0.20 neural |
+|---|---:|---:|---:|
+| v0.18 archives (64) | 50 (28/32 top-1, 22/32 abstention) | 61 (32/32, 29/32) | 60 |
+| dev (37) | 13 | 36 | 37 |
+| v2 (100) | 36 | 92 | 93 |
+| v3 (82) | 31 | 68 | 69 |
+| v4 after its held-out run (72) | — | 52 | 67 |
 
 Three of the remaining v0.18 "failures" are a policy change. Memories such as "Perhaps her salary
 was 300 dirhams" are now shown flagged as *uncertain*, while the frozen v0.18 labels expect
 silence. The labels were not edited.
 
-## Every held-out v3 failure
+## Every held-out v3 failure (v0.19)
 
 "pass" means the configuration answered correctly; otherwise the cell shows the returned sources
 and status.
@@ -121,21 +159,21 @@ What these show:
 ## Reproduce
 
 ```bash
-python scripts/evaluate_suite.py --suite heldout-v3                       # lexical (default)
+python scripts/evaluate_suite.py --suite heldout-v4                       # lexical (default)
 
 export HEARTSTRINGS_EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2 \
        HEARTSTRINGS_RERANK_MODEL=cross-encoder/ms-marco-MiniLM-L-6-v2 \
        HEARTSTRINGS_QA_MODEL=deepset/roberta-base-squad2 \
        HEARTSTRINGS_NLI_MODEL=cross-encoder/nli-deberta-v3-small
-python scripts/evaluate_suite.py --suite heldout-v3 --require-neural      # neural
+python scripts/evaluate_suite.py --suite heldout-v4 --require-neural      # neural
 
 llama-server -m Qwen3-4B-Instruct-2507-Q4_K_M.gguf --alias qwen3-4b-instruct-2507 --port 8080 -t 4 --seed 42 &
 HEARTSTRINGS_LOCAL_LLM_MODEL=qwen3-4b-instruct-2507 HEARTSTRINGS_LLM_API=openai \
-  python scripts/evaluate_suite.py --suite heldout-v3 --require-neural    # neural + local LLM
+  python scripts/evaluate_suite.py --suite heldout-v4 --require-neural    # neural + local LLM
 ```
 
-CI runs the lexical tier on v0.18, v2 and v3 and the neural tier on v3 on every push, failing if a
-result drops below this release's measurement.
+CI runs the lexical tier on v0.18, v2, v3 and v4 and the neural tier on v3 and v4 on every push,
+failing if a result drops below this release's measurement.
 
 To evaluate your own fictional archive in the same format, use `scripts/evaluate_external.py`
 (see [evaluations/README.md](../evaluations/README.md)). Freeze it before the first run.

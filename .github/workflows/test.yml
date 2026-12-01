@@ -19,8 +19,9 @@ jobs:
       - run: python scripts/demo.py > demo-results.json
       # Regression guards on frozen fictional sets (values = this release's measured results).
       - run: python scripts/evaluate_suite.py --suite v018 --output eval-v018.json --expect-at-least 61
-      - run: python scripts/evaluate_suite.py --suite heldout-v2 --output eval-heldout-v2.json --expect-at-least 91
-      - run: python scripts/evaluate_suite.py --suite heldout-v3 --output eval-heldout-v3.json --expect-at-least 67
+      - run: python scripts/evaluate_suite.py --suite heldout-v2 --output eval-heldout-v2.json --expect-at-least 92
+      - run: python scripts/evaluate_suite.py --suite heldout-v3 --output eval-heldout-v3.json --expect-at-least 68
+      - run: python scripts/evaluate_suite.py --suite heldout-v4 --output eval-heldout-v4.json --expect-at-least 52
       - uses: actions/upload-artifact@v4
         with:
           name: evaluation-lexical
@@ -39,6 +40,7 @@ jobs:
       HEARTSTRINGS_QA_MODEL: deepset/roberta-base-squad2
       HEARTSTRINGS_NLI_MODEL: cross-encoder/nli-deberta-v3-small
       HEARTSTRINGS_WHISPER_MODEL: Systran/faster-whisper-base.en
+      HEARTSTRINGS_CLIP_MODEL: sentence-transformers/clip-ViT-B-32
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -52,7 +54,7 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: hf-models-v019-pinned
+          key: hf-models-v020-pinned
       - name: Download pinned public models (fictional data only)
         run: |
           python - <<'PY'
@@ -63,7 +65,8 @@ jobs:
                             ('cross-encoder/ms-marco-MiniLM-L-6-v2', '233902d25c440f23af6f7d6e94d2946bac0bee0a'),
                             ('deepset/roberta-base-squad2', 'adc3b06f79f797d1c575d5479d6f5efe54a9e3b4'),
                             ('cross-encoder/nli-deberta-v3-small', 'fa2804872c3b4bd748f38c0185cc85775361e735'),
-                            ('Systran/faster-whisper-base.en', '3d3d5dee26484f91867d81cb899cfcf72b96be6c')]:
+                            ('Systran/faster-whisper-base.en', '3d3d5dee26484f91867d81cb899cfcf72b96be6c'),
+                            ('sentence-transformers/clip-ViT-B-32', '327ab6726d33c0e22f920c83f2ff9e4bd38ca37f')]:
               snapshot_download(repo, revision=rev, ignore_patterns=['*onnx*', '*openvino*', '*.h5', '*.msgpack', '*.ot', 'pytorch_model.bin', 'tf_model*', 'flax*', 'rust_model*'])
               # Point "main" at the pinned commit so offline loading by model ID uses exactly it.
               ref = Path(HF_HUB_CACHE) / ('models--' + repo.replace('/', '--')) / 'refs' / 'main'
@@ -73,18 +76,20 @@ jobs:
       - name: Real inference checks (no mocks, no fallback)
         env:
           HF_HUB_OFFLINE: '1'
-        run: python scripts/verify_models.py --only sentence_embeddings cross_encoder_reranking extractive_qa nli_entailment whisper_audio_and_video companion_neural_pipeline --output model-verification.json
-      - name: Frozen held-out v3 with the neural tier
+        run: python scripts/verify_models.py --only sentence_embeddings cross_encoder_reranking extractive_qa nli_entailment whisper_audio_and_video companion_neural_pipeline photo_search --output model-verification.json
+      - name: Frozen held-out v3 and v4 with the neural tier
         env:
           HF_HUB_OFFLINE: '1'
-        run: python scripts/evaluate_suite.py --suite heldout-v3 --require-neural --output eval-heldout-v3-neural.json --expect-at-least 65
+        run: |
+          python scripts/evaluate_suite.py --suite heldout-v3 --require-neural --output eval-heldout-v3-neural.json --expect-at-least 69
+          python scripts/evaluate_suite.py --suite heldout-v4 --require-neural --output eval-heldout-v4-neural.json --expect-at-least 67
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: neural-evidence
           path: |
             model-verification.json
-            eval-heldout-v3-neural.json
+            eval-heldout-v*-neural.json
 
   frontend-source:
     name: Original React site builds

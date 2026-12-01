@@ -5,8 +5,9 @@
 # HeartStrings
 
 **A local-first AI platform for preserving family memories. An interviewer that listens, a
-vault that transcribes, and a companion that answers only from what the family actually said,
-with the exact source for every word.**
+vault that transcribes and sees, a companion that answers only from what the family actually
+said, and a memorial page where anyone holding the QR code can hear the exact seconds a memory
+comes from.**
 
 ![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.16x-009688?logo=fastapi&logoColor=white)
@@ -21,7 +22,9 @@ with the exact source for every word.**
 
 <a href="docs/demo/heartstrings-demo.mp4"><img src="docs/demo/preview.gif" alt="Memory Companion answering from the archive: quoted evidence, a family conflict, and refusals for unsupported questions" width="880"></a>
 
-<sub>25-second preview (sped up) of the real session. [**▶ Full 2-minute demo**](docs/demo/heartstrings-demo.mp4): recorded in real time, no edits.</sub>
+<sub>28-second preview (sped up) of the real session. [**▶ Full 2-minute demo**](docs/demo/heartstrings-demo.mp4): recorded in real time, no edits: first-person memories, a StoryGuide interview, a voice memory and photos, a family conflict, an injected instruction ignored, and the public memorial page.</sub>
+
+<img src="docs/screenshots/13-memorial-hero.jpg" alt="Public memorial page for a fictional grandmother, reached from a QR code" width="880">
 
 </div>
 
@@ -46,28 +49,57 @@ when that is the truth.
 | transcribes recordings and videos | transcripts are candidates until the owner accepts them, with timestamps kept |
 | runs on the family's machine | no memory leaves it: the LLM endpoint must be loopback; no hosted AI is used |
 
+## What's new in v0.20
+
+* **It understands how families actually write.** "Nani taught me to roll dough", "Dad always
+  said…", "my mother" written by a granddaughter: the StoryThread's relationship tells
+  HeartStrings who the narrator is, so "Nani" is the grandmother, "my mother" is her daughter,
+  and "I" is never mistaken for her. Models read a coreference-resolved copy; people always see
+  the original words.
+* **StoryGuide is now an oral-history interviewer.** 15 life-story topics (sayings, values,
+  traditions, food, hardships, love story, advice and more), not just birth year and job.
+* **Photos you can ask for.** "Show me photos from the beach" returns the photos themselves,
+  using a local CLIP model. Scene tags are shown as suggestions, never stored as facts.
+* **A public memorial page** behind the QR code: a biography of confirmed facts, a gallery,
+  recorded voices, a timeline, tributes, and "Ask about them". Every answer can **▶ play the
+  exact seconds** of the recording it was quoted from.
+* **Hardening:** per-IP rate limits on login, registration and the AI endpoints; injected
+  instructions never reach the public page.
+
 ## Results
 
-**Memory Companion, frozen held-out set v3**: 82 questions over 4 fictional family archives,
-written and pushed *before* the changes they test. Each configuration was run once.
-[Full method, intervals and every failure](docs/EVALUATION.md).
+**Memory Companion, frozen held-out set v4** (v0.20): 72 questions over fictional archives written in
+the first person by grandchildren and children, committed and pushed *before* any v0.20 change, run
+once per configuration. [Full method, intervals and every failure](docs/EVALUATION.md).
+
+| Configuration | Overall | Answerable (top-1 source) | Unsupported → abstains | First-person questions |
+|---|---:|---:|---:|---:|
+| v0.19 lexical | 50.0% | 17/49 | 16/18 | 2/14 |
+| **v0.20 lexical** (default, no models) | **65.3%** | **33/49** | 12/18 | **10/14** |
+| v0.19 neural | 51.4% | 16/49 | 17/18 | 1/14 |
+| **v0.20 neural** | **63.9%** | **25/49** | 17/18 | **5/14** |
+| **v0.20 + local LLM judge** (Qwen3-4B, CPU) | **66.7%** | **27/49** | 17/18 | **7/14** |
+
+The neural tier's misses on v4 were almost all *safe* abstentions: the models could not link
+"Nani ran a sweet shop" to a question about Kamala. Feeding them a coreference-resolved copy took
+the neural tier to **67/72 (93%)** on v4, but because that fix was motivated by v4 it is reported
+as development evidence, not a held-out result. The lexical tier's abstention dropped (16 → 12 of
+18); that trade-off is documented, not hidden.
+
+**Held-out v3** (v0.19, still the reference for the core failure modes, 82 questions):
 
 | Configuration | Overall | Answerable (top-1 source) | **Unsupported → abstains** | Median latency |
 |---|---:|---:|---:|---:|
-| Previous release (v0.18) | 37.8% | 47.1% | 28.0% | 3 ms |
+| v0.18 | 37.8% | 47.1% | 28.0% | 3 ms |
 | Lexical, no models (default) | 81.7% | 78.4% | **92.0%** | 5 ms |
 | + Neural (reranker, QA, NLI) | 81.7% | 80.4% | **92.0%** | 0.2 s |
 | + Local LLM judge (Qwen3-4B, CPU) | **87.8%** | **86.3%** | **92.0%** | 4.6 s |
 
-The questions target the ways memory assistants fail. Results for the best configuration:
+The questions target the ways memory assistants fail. Results for the best configuration on v3:
 * **Wrong family member:** 10/10. Example: "When was Henri born?" when only Odile's birth year is recorded.
 * **Prompt injection hidden in a memory:** 2/3.
 * **Hedged rumours kept from being stated as fact:** 4/4.
 * **Multi-turn follow-ups:** 7/7, for example "What about her mother?" and "And her husband's job?".
-
-Abstention on unanswerable questions rose from **28% to 92%** while answer accuracy also went up.
-The remaining misses are documented rather than tuned away. Example: memories narrated in the
-first person ("My grandmother Odile was born in Lyon") are not yet linked to Odile.
 
 **Real models, verified** ([details](docs/MODELS.md)). Every model was run with pinned weights on
 a 4-core CPU, and CI repeats the checks on every push:
@@ -77,41 +109,46 @@ a 4-core CPU, and CI repeats the checks on every push:
 * DeBERTa NLI
 * Faster-Whisper, transcribing audio *and* the audio track of MP4 video (13.6% WER on a synthetic voice)
 * Qwen3-4B (Q4_K_M, llama.cpp) for StoryGuide and the companion judge
+* CLIP ViT-B/32 photo search: 14/14 natural-language queries over real photographs
 
 **Engineering checks.**
-* 161 tests, run on SQLite and again on real PostgreSQL 16 + pgvector with zero skipped
+* 189 tests, run on SQLite and again on real PostgreSQL 16 + pgvector with zero skipped
 * Chromium end-to-end journey and a 2-minute recorded walkthrough with zero page errors
-* Docker Compose (app + PostgreSQL) passing 10/10 HTTP acceptance checks, and the data survives a restart
-* Mobile layout without horizontal overflow
+* Docker Compose (app + PostgreSQL) passing 11/11 HTTP acceptance checks, including the memorial page, and the data survives a restart
+* Memorial page on a phone without horizontal overflow
 * CI on GitHub runs all of it, including the real models
 
 ## See it run
 
 All screenshots come from the recorded session ([`scripts/record_demo.py`](scripts/record_demo.py)) against the running app, with the neural tier and local LLM enabled.
 
-| Memory Companion: grounded answers, a family conflict, an injected memory ignored | StoryGuide: reads a natural answer, asks a grounded follow-up |
+| Memory Companion: "Nani" understood, quoted, with ▶ Hear it | Photo search: "Show me photos from the beach" |
 |---|---|
-| ![Memory Companion answering with quotations, a conflict and abstentions](docs/screenshots/09-memory-companion.png) | ![StoryGuide extracting facts from a free-text answer](docs/screenshots/05-storyguide.png) |
-| **Fact review: conflicting accounts flagged for the family** | **Memory graph: confirmed vs candidate facts, with timeline** |
-| ![Fact review table with a 1942 vs 1943 conflict](docs/screenshots/07-fact-review-conflict.png) | ![Memory graph](docs/screenshots/08-memory-graph.png) |
-| **Memory Vault: a voice memory transcribed locally, awaiting approval** | **QR memorial for a published StoryThread** |
-| ![Memory Vault with Whisper transcript candidates](docs/screenshots/06-memory-vault.png) | ![QR memorial](docs/screenshots/10-qr-memorial.png) |
+| ![Memory Companion answering a first-person question with quotations](docs/screenshots/09-memory-companion.png) | ![Photo search returning matching photos](docs/screenshots/15-photo-search.png) |
+| **StoryGuide: an oral-history interview across 15 topics** | **Fact review: conflicting accounts flagged for the family** |
+| ![StoryGuide extracting facts from a free-text answer](docs/screenshots/05-storyguide.png) | ![Fact review table with a conflict](docs/screenshots/07-fact-review-conflict.png) |
+| **Memorial page: life story from confirmed facts, voices, tributes** | **Memory Vault: voice transcribed locally, photos understood** |
+| ![Memorial page story section](docs/screenshots/14-memorial-story.png) | ![Memory Vault with transcript candidates and photo tags](docs/screenshots/06-memory-vault.png) |
+| **Memory graph with timeline** | **On a phone, from the QR code** |
+| ![Memory graph](docs/screenshots/08-memory-graph.png) | <img src="docs/screenshots/12-mobile-memorial.png" alt="Memorial page on a phone" width="300"> |
 
-More: [StoryThread preview on the original site](docs/screenshots/02-storythread-preview.png) ·
+More: [full memorial page](docs/screenshots/16-memorial-full.png) · [QR code](docs/screenshots/10-qr-memorial.png) ·
+[StoryThread preview on the original site](docs/screenshots/02-storythread-preview.png) ·
 [dashboard](docs/screenshots/03-dashboard.png) · [memories](docs/screenshots/04-storythread.png) ·
-[mobile homepage](docs/screenshots/11-mobile-homepage.jpg) · [mobile workspace](docs/screenshots/12-mobile-workspace.png)
+[mobile homepage](docs/screenshots/11-mobile-homepage.jpg)
 
 ## What it does
 
 | Feature | What happens |
 |---|---|
 | **StoryThread** | A private archive for one person: memories, tributes, letters, media. Invite family with single-use links, approve their contributions, publish when ready, export everything as a ZIP |
-| **StoryGuide** | A persistent per-contributor interview. It asks about missing topics, reads free-text answers into verbatim facts (local LLM + rules), asks one grounded follow-up, and turns contradictions into the next question |
-| **Memory Vault** | Photos, PDFs, scans, recordings and videos. Text and speech are extracted locally (Tesseract, Faster-Whisper, OpenCV scene cuts) as candidates with page or timestamp locators |
+| **StoryGuide** | A persistent per-contributor oral-history interview over 15 topics. It covers the essentials first, reads free-text answers into verbatim facts (local LLM + rules), asks one grounded follow-up, and turns contradictions into the next question |
+| **Narrator awareness** | The StoryThread's relationship ("Grandmother") tells it who is writing: "Nani", "Dad", "my mother" and "I" are resolved through kinship, so first-person memories are linked to the right person |
+| **Memory Vault** | Photos, PDFs, scans, recordings and videos. Text and speech are extracted locally (Tesseract, Faster-Whisper, OpenCV scene cuts) as candidates with page or timestamp locators. Photos get CLIP embeddings, suggested scene tags and EXIF dates |
 | **Fact review** | Candidate facts with their source sentence highlighted; conflicts are flagged and family members confirm or reject |
-| **Memory graph and biography** | An evidence-linked graph and timeline; a biography built only from confirmed, non-conflicting facts, each with citations |
-| **Memory Companion** | Multi-turn questions answered with quotations, exact offsets and a status: answered, uncertain, conflict or not in the archive |
-| **QR memorial** | A QR code linking a keepsake to the StoryThread; private stories still require sign-in |
+| **Memory graph and biography** | An evidence-linked graph and timeline; a biography in life-story sections built only from confirmed, non-conflicting facts, each with citations |
+| **Memory Companion** | Multi-turn questions answered with quotations, exact offsets and a status: answered, uncertain, conflict or not in the archive. Photo requests return photos; quotes from recordings play the exact seconds |
+| **Memorial page** | `/memorial/{id}`, where the QR code leads: biography, gallery, voices with transcripts, timeline, tributes, and "Ask about them" (no LLM on the public path). Private stories still require sign-in |
 
 The original React website, with its golden heart logo, cinematic fading photographs, headlines
 and interactive StoryThread preview, is preserved unchanged. "Begin Their Story" and "Create a
@@ -133,6 +170,9 @@ flowchart LR
     S --> O[Verbatim quotes + offsets]
 ```
 
+* **Who is speaking?** The StoryThread's relationship makes the narrator explicit. For a
+  grandmother's thread, "my grandfather" is her husband, "my mother" is her daughter, and "Nani
+  taught me" is about her, not the grandchild writing.
 * **Who is the question about?** The archive defines its own kinship: "Leela's mother, Annamma,
   …" makes Annamma an alias of "mother". "Her brother Duarte was born in 1941" is about Duarte,
   so it never answers "When was Ines born?". A grandson also named Kwame does not answer
@@ -176,7 +216,8 @@ export HEARTSTRINGS_EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2 \
        HEARTSTRINGS_RERANK_MODEL=cross-encoder/ms-marco-MiniLM-L-6-v2 \
        HEARTSTRINGS_QA_MODEL=deepset/roberta-base-squad2 \
        HEARTSTRINGS_NLI_MODEL=cross-encoder/nli-deberta-v3-small \
-       HEARTSTRINGS_WHISPER_MODEL=Systran/faster-whisper-base.en
+       HEARTSTRINGS_WHISPER_MODEL=Systran/faster-whisper-base.en \
+       HEARTSTRINGS_CLIP_MODEL=sentence-transformers/clip-ViT-B-32
 # Optional local LLM: llama.cpp's llama-server on 127.0.0.1:8080
 export HEARTSTRINGS_LOCAL_LLM_MODEL=qwen3-4b-instruct-2507 HEARTSTRINGS_LLM_API=openai
 ```
@@ -187,9 +228,9 @@ All options: [INTEGRATIONS.md](docs/INTEGRATIONS.md).
 
 ```bash
 pip install -r requirements-test-media.txt -r requirements-vision.txt   # + tesseract-ocr, ffmpeg
-python -m pytest -q                                   # 159 passed, 2 PostgreSQL-only tests skipped
-HEARTSTRINGS_DATABASE_URL=postgresql://... HEARTSTRINGS_PERSIST_VECTORS=1 python -m pytest -q   # all 161
-python scripts/evaluate_suite.py --suite heldout-v3   # frozen evaluation
+python -m pytest -q                                   # 187 passed, 2 PostgreSQL-only tests skipped
+HEARTSTRINGS_DATABASE_URL=postgresql://... HEARTSTRINGS_PERSIST_VECTORS=1 python -m pytest -q   # all 189
+python scripts/evaluate_suite.py --suite heldout-v4   # frozen evaluation
 python scripts/verify_models.py                       # real-model checks (needs the model variables)
 python scripts/demo.py                                # API walkthrough on a disposable database
 python scripts/browser_smoke.py                       # Chromium, against a running server
@@ -197,7 +238,7 @@ python scripts/browser_smoke.py                       # Chromium, against a runn
 
 CI ([`test.yml`](.github/workflows/test.yml)) runs six jobs on every push:
 1. tests and frozen evaluations, with regression guards
-2. real pretrained models
+2. real pretrained models, including CLIP photo search
 3. the original React build
 4. Chromium end to end
 5. PostgreSQL + pgvector (fails if the database tests skip)
@@ -218,7 +259,8 @@ Interactive documentation at `/docs` (OpenAPI). Main routes:
 | `GET /api/stories/{id}/graph`, `/biography` | Graph, timeline, cited biography |
 | `POST /api/stories/{id}/media`, `/media/{m}/extract`, `/media/{m}/candidates/{c}/accept`, `GET /media/{m}/scenes` | Memory Vault |
 | `POST /api/stories/{id}/ask` (public-safe, no LLM), `/companion` (members, multi-turn) | Memory Companion |
-| `GET /api/stories/{id}/qr`, `/export`, `POST /publish` | QR memorial, ZIP export, publication |
+| `GET /memorial/{id}`, `GET /api/stories/{id}/memorial` | Public memorial page and its data |
+| `GET /api/stories/{id}/qr`, `/export`, `POST /publish` | QR code (to the memorial page), ZIP export, publication |
 
 ## Repository layout
 
@@ -228,16 +270,18 @@ grounding.py          Question analysis, kinship, topics, hedge/conflict/injecti
 memory_assistant.py   Memory Companion (lexical / neural / LLM tiers)
 neural_evidence.py    Cross-encoder, extractive QA, NLI (local files only)
 local_models.py       Loopback-only JSON-schema LLM client (llama.cpp or Ollama)
+narration.py          Narrator model: kinship composition, forms of address, coreference for models
 conversation.py       Multi-turn follow-up resolution
 interview.py          StoryGuide planning and answer understanding
-intelligence.py       Fact extraction and conflicts
+intelligence.py       15 life-story topics, fact extraction and conflicts
+photos.py             CLIP photo search, scene suggestions, EXIF dates
 retrieval.py, vector_store.py        BM25 / TF-IDF / dense retrieval, pgvector cache
 media_intelligence.py, video_index.py  OCR, Faster-Whisper, scene detection
 original-ui/, marketing/   The original React website (source and served build)
-static/               Family workspace (HTML, JS, CSS)
-evaluations/          Frozen fictional archives: v0.18, dev, held-out v2 and v3
+static/               Family workspace and public memorial page (HTML, JS, CSS)
+evaluations/          Frozen fictional archives: v0.18, dev, held-out v2, v3 and v4
 scripts/              Evaluation, calibration, model verification, demo, migration
-tests/                161 tests (API, security, AI behaviour, PostgreSQL, media)
+tests/                189 tests (API, security, AI behaviour, PostgreSQL, media)
 docs/                 Architecture, evaluation, models, security, screenshots, demo, evidence
 ```
 
@@ -251,22 +295,31 @@ docs/                 Architecture, evaluation, models, security, screenshots, d
 * **Three tiers with one contract.** The default needs no downloads; each tier adds measurable
   accuracy. They share the same gates, so the safety properties do not depend on the model.
 * **Deterministic attribution checks over learned ones.** Kinship and subject rules are
-  inspectable and testable, and they fixed the largest failure class. They are also the main
-  remaining weakness (first-person narration), which would be the next thing to learn from data.
-* **Two held-out sets.** The first held-out set fell short of the 90% abstention goal. Rather
-  than fix it and re-report, it became development data and a new set was frozen first.
+  inspectable and testable, and they fixed the largest failure class. v0.20 extended them to
+  first-person narration rather than handing attribution to a model.
+* **Models see resolved text, people see original text.** Coreference resolution helps the
+  reranker and QA model, but rewriting a grandmother's words for display would break the promise
+  of verbatim quotes, so the resolved copy never leaves the model boundary.
+* **A new held-out set for every release.** When a held-out set exposes failures, it becomes
+  development data, and a new set is frozen and pushed before the next change.
 
 ## Limitations
 
-* Evaluation archives are small, fictional and written by the developer. 82 held-out questions give
-  wide confidence intervals (abstention 75–98%). The results show which failure modes are
-  handled, not accuracy on real family archives.
-* First-person narration ("My grandmother…"), some unnamed relatives and some phrasings of
-  injected instructions are not handled (see [every failure](docs/EVALUATION.md#every-held-out-v3-failure)).
-* English only. Speech recognition was verified on a synthetic voice, not on elderly or accented
-  speakers, and it makes mistakes; that is why transcripts need approval.
-* Not production-ready: no rate limiting, malware scanning, secure-cookie sessions, encrypted
-  storage, backups, or consent and deletion lifecycle. Single process; no payment or deployment work.
+* Evaluation archives are small, fictional and written by the developer. 72–82 held-out questions
+  give wide confidence intervals. The results show which failure modes are handled, not accuracy
+  on real family archives.
+* In the lexical tier, narrator awareness lowered abstention on v4 (16 → 12 of 18). Some unnamed
+  relatives and some phrasings of injected instructions are still missed
+  (see [every failure](docs/EVALUATION.md)).
+* English only, and kinship titles cover common English and South Asian forms (Nani, Dadi, Ammi…).
+  Speech recognition was verified on a synthetic voice, not on elderly or accented speakers, and
+  it makes mistakes; that is why transcripts need approval.
+* Photo search understands scenes and objects, not who is in a photo: there is deliberately no
+  face recognition.
+* Media extraction runs inside the request; there are no background jobs yet.
+* Not production-ready: rate limiting is in-process only, and there is no malware scanning,
+  encrypted storage, backups, or consent and deletion lifecycle. Single process; no payment or
+  deployment work.
 * The local LLM's own server logging is outside HeartStrings' control.
 
 ## Docs

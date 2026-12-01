@@ -12,7 +12,8 @@ python -m uvicorn app:app --port 8000
 | Variable | Purpose |
 |---|---|
 | `HEARTSTRINGS_DATA` | Directory for uploads and the SQLite database (default `./data`) |
-| `PUBLIC_BASE_URL` | Stable base URL encoded in QR codes |
+| `PUBLIC_BASE_URL` | Stable base URL encoded in QR codes (they point to `/memorial/{id}`) |
+| `HEARTSTRINGS_RATE_LIMIT=0` | Disable the per-IP rate limits (login 10/min, registration 5/min, ask and companion 30/min each). On by default |
 | `HEARTSTRINGS_DATABASE_URL` | Use PostgreSQL instead of SQLite |
 | `HEARTSTRINGS_PERSIST_VECTORS=1` | Cache embeddings in pgvector (requires PostgreSQL) |
 
@@ -56,6 +57,18 @@ export HEARTSTRINGS_WHISPER_MODEL=Systran/faster-whisper-base.en   # or a local 
 PDF text and scanned pages (Tesseract) are extracted. Audio and video are transcribed by Faster-Whisper:
 FFmpeg decodes the audio track, so any container FFmpeg reads works. OpenCV proposes scene-change
 timestamps for video. Every extracted segment is a candidate that the owner accepts or ignores.
+
+### Photo search
+
+```bash
+pip install -r requirements-neural.txt   # sentence-transformers + Pillow
+export HEARTSTRINGS_CLIP_MODEL=sentence-transformers/clip-ViT-B-32   # or a local directory
+```
+
+Photos uploaded while the variable is set are embedded once (about 0.1 s each on CPU). The
+companion and the public `/ask` route then answer requests such as "Show me photos from the
+garden" with the matching photos. `HEARTSTRINGS_PHOTO_MATCH` (default 0.24) sets the minimum
+similarity. Without the variable, photos are stored and shown as before, without search or tags.
 
 ## PostgreSQL and pgvector
 

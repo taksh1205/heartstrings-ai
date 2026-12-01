@@ -11,9 +11,31 @@ import qrcode
 ROOT=Path(__file__).parent
 DATA=Path(os.getenv('HEARTSTRINGS_DATA',str(ROOT/'data')))
 DATA.mkdir(parents=True,exist_ok=True)
-app=FastAPI(title='HeartStrings',version='0.19.0')
+app=FastAPI(title='HeartStrings',version='0.20.0')
+# Per-IP sliding-window limits for credential and public AI routes (HEARTSTRINGS_RATE_LIMIT=0 disables).
+from collections import deque
+from threading import Lock
+RATE_LIMITS={'/api/login':(10,60),'/api/register':(5,60),'ask':(30,60),'companion':(30,60)}
+_hits={}; _hits_lock=Lock()
+def rate_limited(request):
+    if os.getenv('HEARTSTRINGS_RATE_LIMIT','1')=='0' or request.method!='POST': return False
+    path=request.url.path
+    key=path if path in RATE_LIMITS else path.rsplit('/',1)[-1] if path.startswith('/api/stories/') else None
+    if key not in RATE_LIMITS: return False
+    limit,window=RATE_LIMITS[key]; now=time.monotonic()
+    ident=(request.client.host if request.client else '?',key)
+    with _hits_lock:
+        q=_hits.setdefault(ident,deque())
+        while q and now-q[0]>window: q.popleft()
+        if len(q)>=limit: return True
+        q.append(now)
+    return False
+
 @app.middleware('http')
 async def privacy_headers(request, call_next):
+    if rate_limited(request):
+        return Response('{"detail":"Too many requests. Please wait a minute and try again."}',status_code=429,
+                        media_type='application/json',headers={'Retry-After':'60'})
     response = await call_next(request)
     response.headers['Referrer-Policy'] = 'no-referrer'
     response.headers['X-Content-Type-Options'] = 'nosniff'
@@ -303,7 +325,7 @@ def memorial_data(s:str,r:Request):
             'SELECT mc.media,mc.locator,mc.memory,m.body FROM media_candidates mc JOIN memories m ON m.id=mc.memory '
             'WHERE mc.story=? AND m.approved=1 ORDER BY mc.media,mc.locator',(s,))]
         memories=[dict(x) for x in c.execute(
-            "SELECT id,kind,body FROM memories WHERE story=? AND approved=1 AND kind!='letter' ORDER BY rowid",(s,))]
+            "SELECT id,kind,body FROM memories WHERE story=? AND approved=1 AND kind!='letter'",(s,))]
     bio=build_biography(docs,reviewed)
     confirmed={f['field']:f['value'] for f in reviewed['facts'] if f['status']=='confirmed'}
     timeline=build_graph(s,row['name'],reviewed['facts'],docs)['timeline']

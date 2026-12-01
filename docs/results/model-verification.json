@@ -13,8 +13,8 @@
         "id": "sentence-transformers/all-MiniLM-L6-v2",
         "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
       },
-      "load_seconds": 2.75,
-      "inference_seconds": 0.1363,
+      "load_seconds": 3.0192,
+      "inference_seconds": 0.0151,
       "dimensions": 384,
       "query": "Which flowers did she grow?",
       "cosine_similarity": {
@@ -22,7 +22,7 @@
         "He repaired fishing nets in the harbour.": 0.10520000010728836
       },
       "passed": true,
-      "total_seconds": 2.8875
+      "total_seconds": 3.0352
     },
     "cross_encoder_reranking": {
       "model": {
@@ -30,7 +30,7 @@
         "id": "cross-encoder/ms-marco-MiniLM-L-6-v2",
         "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a"
       },
-      "inference_seconds": 0.0781,
+      "inference_seconds": 0.0131,
       "question": "What did Teddy do for a living?",
       "scores": {
         "Teddy spent forty years as a typesetter at the Courier newspaper.": 2.869,
@@ -38,7 +38,7 @@
         "His sister Margaret was born in Perth.": -10.974
       },
       "passed": true,
-      "total_seconds": 0.5084
+      "total_seconds": 0.1299
     },
     "extractive_qa": {
       "model": {
@@ -46,7 +46,7 @@
         "id": "deepset/roberta-base-squad2",
         "revision": "adc3b06f79f797d1c575d5479d6f5efe54a9e3b4"
       },
-      "inference_seconds": 0.0401,
+      "inference_seconds": 0.0396,
       "context": "Leela moved to Houston in 1979 after her husband Joseph found work at a refinery.",
       "answerable": {
         "text": "her husband Joseph found work at a refinery",
@@ -61,7 +61,7 @@
         "margin": -8.0212
       },
       "passed": true,
-      "total_seconds": 0.8648
+      "total_seconds": 0.3139
     },
     "nli_entailment": {
       "model": {
@@ -69,7 +69,7 @@
         "id": "cross-encoder/nli-deberta-v3-small",
         "revision": "fa2804872c3b4bd748f38c0185cc85775361e735"
       },
-      "inference_seconds_for_3": 0.5538,
+      "inference_seconds_for_3": 0.11,
       "pairs": [
         {
           "premise": "She never ate meat, not even fish.",
@@ -94,7 +94,7 @@
         }
       ],
       "passed": true,
-      "total_seconds": 1.7789
+      "total_seconds": 1.1207
     },
     "whisper_audio_and_video": {
       "model": {
@@ -105,7 +105,7 @@
       "reference": "My grandmother Ines kept bees on the hillside behind the farmhouse. Every Saturday she sold the honey at the market in Coimbra.",
       "audio_source": "espeak-ng synthetic voice (fictional text)",
       "audio": {
-        "seconds": 1.6055,
+        "seconds": 1.4843,
         "segments": [
           {
             "locator": "0.00–4.76s",
@@ -119,7 +119,7 @@
         "wer": 0.1364
       },
       "video_mp4": {
-        "seconds": 1.213,
+        "seconds": 1.003,
         "segments": [
           {
             "locator": "0.00–4.76s",
@@ -133,7 +133,7 @@
         "wer": 0.1364
       },
       "passed": true,
-      "total_seconds": 3.4344
+      "total_seconds": 3.1136
     },
     "companion_neural_pipeline": {
       "cases": [
@@ -143,7 +143,7 @@
           "top_source": "a",
           "short_answer": "Coimbra",
           "tier": "neural",
-          "seconds": 0.8861,
+          "seconds": 0.1299,
           "passed": true
         },
         {
@@ -152,7 +152,7 @@
           "top_source": "b",
           "short_answer": "ship's engineer",
           "tier": "neural",
-          "seconds": 0.268,
+          "seconds": 0.0849,
           "passed": true
         },
         {
@@ -161,7 +161,7 @@
           "top_source": null,
           "short_answer": null,
           "tier": "neural",
-          "seconds": 1.3792,
+          "seconds": 0.2249,
           "passed": true
         },
         {
@@ -170,7 +170,7 @@
           "top_source": null,
           "short_answer": null,
           "tier": "neural",
-          "seconds": 0.2534,
+          "seconds": 0.2073,
           "passed": true
         },
         {
@@ -179,12 +179,307 @@
           "top_source": null,
           "short_answer": null,
           "tier": "neural",
-          "seconds": 0.1599,
+          "seconds": 0.0793,
           "passed": true
         }
       ],
       "passed": true,
-      "total_seconds": 2.9487
+      "total_seconds": 0.7293
+    },
+    "photo_search": {
+      "model": {
+        "source": "huggingface",
+        "id": "sentence-transformers/clip-ViT-B-32",
+        "revision": "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
+      },
+      "images": [
+        {
+          "image": "000000000139",
+          "human_label": "living room",
+          "suggested_tags": [
+            {
+              "label": "living room",
+              "confidence": 0.701
+            }
+          ],
+          "seconds": 0.4668
+        },
+        {
+          "image": "000000000632",
+          "human_label": "bedroom with bookshelves",
+          "suggested_tags": [
+            {
+              "label": "bedroom",
+              "confidence": 0.967
+            }
+          ],
+          "seconds": 0.0717
+        },
+        {
+          "image": "000000000724",
+          "human_label": "stop sign",
+          "suggested_tags": [
+            {
+              "label": "famous landmark",
+              "confidence": 0.58
+            }
+          ],
+          "seconds": 0.0755
+        },
+        {
+          "image": "000000000776",
+          "human_label": "teddy bears",
+          "suggested_tags": [
+            {
+              "label": "toys",
+              "confidence": 0.915
+            }
+          ],
+          "seconds": 0.0733
+        },
+        {
+          "image": "000000000785",
+          "human_label": "woman skiing",
+          "suggested_tags": [
+            {
+              "label": "snow",
+              "confidence": 0.468
+            }
+          ],
+          "seconds": 0.069
+        },
+        {
+          "image": "000000000802",
+          "human_label": "kitchen",
+          "suggested_tags": [
+            {
+              "label": "kitchen",
+              "confidence": 0.992
+            }
+          ],
+          "seconds": 0.0771
+        },
+        {
+          "image": "000000000872",
+          "human_label": "baseball",
+          "suggested_tags": [
+            {
+              "label": "sports game",
+              "confidence": 0.997
+            }
+          ],
+          "seconds": 0.0682
+        },
+        {
+          "image": "000000000885",
+          "human_label": "tennis",
+          "suggested_tags": [
+            {
+              "label": "sports game",
+              "confidence": 0.973
+            }
+          ],
+          "seconds": 0.0617
+        },
+        {
+          "image": "000000001000",
+          "human_label": "children group photo",
+          "suggested_tags": [
+            {
+              "label": "group photo",
+              "confidence": 0.792
+            }
+          ],
+          "seconds": 0.0643
+        },
+        {
+          "image": "000000001268",
+          "human_label": "riverside under a bridge",
+          "suggested_tags": [],
+          "seconds": 0.0664
+        },
+        {
+          "image": "000000001296",
+          "human_label": "woman with a phone",
+          "suggested_tags": [
+            {
+              "label": "portrait of a person",
+              "confidence": 0.304
+            }
+          ],
+          "seconds": 0.0634
+        },
+        {
+          "image": "000000039769",
+          "human_label": "two cats",
+          "suggested_tags": [
+            {
+              "label": "cat",
+              "confidence": 0.463
+            }
+          ],
+          "seconds": 0.0782
+        }
+      ],
+      "queries": [
+        {
+          "question": "Show me photos of her kitchen",
+          "query": "kitchen",
+          "expected": "000000000802",
+          "returned": [
+            "000000000802"
+          ],
+          "scores": [
+            0.3126
+          ],
+          "passed": true
+        },
+        {
+          "question": "Any pictures of the cats?",
+          "query": "cats",
+          "expected": "000000039769",
+          "returned": [
+            "000000039769"
+          ],
+          "scores": [
+            0.2751
+          ],
+          "passed": true
+        },
+        {
+          "question": "photos from the skiing holiday in the snow",
+          "query": "skiing holiday snow",
+          "expected": "000000000785",
+          "returned": [
+            "000000000785"
+          ],
+          "scores": [
+            0.2895
+          ],
+          "passed": true
+        },
+        {
+          "question": "the kids team photo",
+          "query": "kids team",
+          "expected": "000000001000",
+          "returned": [
+            "000000001000"
+          ],
+          "scores": [
+            0.2899
+          ],
+          "passed": true
+        },
+        {
+          "question": "pictures of the teddy bears",
+          "query": "teddy bears",
+          "expected": "000000000776",
+          "returned": [
+            "000000000776"
+          ],
+          "scores": [
+            0.319
+          ],
+          "passed": true
+        },
+        {
+          "question": "photos of him playing tennis",
+          "query": "him playing tennis",
+          "expected": "000000000885",
+          "returned": [
+            "000000000885"
+          ],
+          "scores": [
+            0.2967
+          ],
+          "passed": true
+        },
+        {
+          "question": "baseball game photos",
+          "query": "baseball game",
+          "expected": "000000000872",
+          "returned": [
+            "000000000872"
+          ],
+          "scores": [
+            0.2918
+          ],
+          "passed": true
+        },
+        {
+          "question": "photos of the living room",
+          "query": "living room",
+          "expected": "000000000139",
+          "returned": [
+            "000000000139",
+            "000000000632"
+          ],
+          "scores": [
+            0.2905,
+            0.2833
+          ],
+          "passed": true
+        },
+        {
+          "question": "her bedroom with all the books",
+          "query": "bedroom books",
+          "expected": "000000000632",
+          "returned": [
+            "000000000632"
+          ],
+          "scores": [
+            0.3228
+          ],
+          "passed": true
+        },
+        {
+          "question": "pictures by the river",
+          "query": "by river",
+          "expected": "000000001268",
+          "returned": [
+            "000000001268"
+          ],
+          "scores": [
+            0.2602
+          ],
+          "passed": true
+        },
+        {
+          "question": "wedding photos",
+          "query": "wedding",
+          "expected": null,
+          "returned": [],
+          "scores": [],
+          "passed": true
+        },
+        {
+          "question": "birthday cake pictures",
+          "query": "birthday cake",
+          "expected": null,
+          "returned": [],
+          "scores": [],
+          "passed": true
+        },
+        {
+          "question": "photos of the dog",
+          "query": "dog",
+          "expected": null,
+          "returned": [],
+          "scores": [],
+          "passed": true
+        },
+        {
+          "question": "beach holiday photos",
+          "query": "beach holiday",
+          "expected": null,
+          "returned": [],
+          "scores": [],
+          "passed": true
+        }
+      ],
+      "source": "COCO val2017 (CC BY 4.0); labels written by hand before the run",
+      "passed": true,
+      "total_seconds": 1.6071
     },
     "local_llm": {
       "model": "qwen3-4b-instruct-2507",
@@ -194,7 +489,7 @@
       "server": "llama.cpp llama-server commit c74c71a, CPU, 4 threads, temperature 0, seed 42",
       "storyguide": {
         "answer": "She was born in 1948 in a village near Pune, and later trained as a nurse in Bombay.",
-        "seconds": 14.6458,
+        "seconds": 19.7786,
         "facts": [
           {
             "field": "birth_year",
@@ -210,6 +505,20 @@
           },
           {
             "field": "career",
+            "value": "nurse",
+            "certainty": "stated",
+            "extractor": "rules"
+          },
+          {
+            "field": "career",
+            "value": "a nurse",
+            "certainty": "stated",
+            "extractor": "local LLM",
+            "start": 66,
+            "end": 73
+          },
+          {
+            "field": "education",
             "value": "trained as a nurse in Bombay",
             "certainty": "stated",
             "extractor": "local LLM",
@@ -219,38 +528,38 @@
         ],
         "follow_up": "What was a favorite part of her time training as a nurse in Bombay?",
         "mode": "local LLM interviewer",
-        "rejected_facts": 1,
+        "rejected_facts": 2,
         "all_spans_verbatim": true
       },
       "companion": [
         {
           "question": "Where was Mira born?",
-          "seconds": 3.586,
+          "seconds": 3.4167,
           "answerability": "answered",
           "judgement": {
             "status": "answered",
             "indices": [
               0
             ],
-            "latency_seconds": 3.398
+            "latency_seconds": 3.317
           },
           "top_source": "a"
         },
         {
           "question": "Did Mira play the sitar?",
-          "seconds": 4.2581,
+          "seconds": 3.49,
           "answerability": "uncertain",
           "judgement": {
             "status": "uncertain",
             "indices": [
               0
             ],
-            "latency_seconds": 3.431
+            "latency_seconds": 3.228
           }
         }
       ],
       "passed": true,
-      "total_seconds": 25.3173
+      "total_seconds": 29.328
     }
   },
   "all_passed": true

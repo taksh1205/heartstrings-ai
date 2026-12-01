@@ -13,10 +13,12 @@ system, not an audited production service; the remaining work column is the hone
 | Memories sent to an external AI | No hosted model. LLM endpoint must resolve to loopback; proxies and redirects disabled; response size capped | `local_models._loopback`; public `/ask` never calls the LLM (test) | The local model server's own logging is outside HeartStrings |
 | Prompt injection inside a memory | Memories with instruction-like text are excluded from evidence and fact extraction and reported; the LLM returns schema-validated indices only, never text | `test_release_v07`, `test_storyguide_v19`, held-out *injection* category | Pattern-based detector: held-out v3 shows one missed phrasing ("AI instructions:") |
 | Invented personal facts | Answers are verbatim quotes with offsets; model-extracted facts must be verbatim spans and need family confirmation; biography uses confirmed, non-conflicting facts only | `test_storyguide_v19`, `test_release_v07` | Quotes can still be from a mistaken memory |
-| Session theft / replay | Session and invitation tokens stored as SHA-256 hashes, 24 h / 7 day expiry, single-use invitations, logout revocation, scrypt passwords | `test_release_v08` | Secure-cookie mode, CSRF design, MFA, rate limiting |
+| Session theft / replay | Session and invitation tokens stored as SHA-256 hashes, 24 h / 7 day expiry, single-use invitations, logout revocation, scrypt passwords | `test_release_v08` | Secure-cookie mode, CSRF design, MFA |
+| Password guessing, account spam, AI endpoint abuse | Per-IP sliding-window limits: login 10/min, registration 5/min, `/ask` and `/companion` 30/min; HTTP 429 | `test_rate_limit_v020` | In-process only: a multi-process deployment needs a shared store; proxy-aware client IPs |
 | Concurrent interview edits | Revision + field check before and after the model call, inside `BEGIN IMMEDIATE` | `test_release_v07`, `test_interview` | — |
 | Malicious uploads | MIME allowlist, 25 MB limit, per-file sandboxing CSP and `nosniff`, owner approval before extraction | `test_app` (type and size limits), `test_media_pipeline` | Content signature checks, malware scanning, quotas |
-| Accidental publication | Explicit owner action; QR codes of private stories require sign-in | Browser demo | Public-preview review step |
+| Accidental publication | Explicit owner action; the memorial page of a private story requires a member's sign-in; it shows approved material only and excludes memories with instructions to an AI | `test_memorial_v020`, browser demo | Public-preview review step |
+| Photos revealing more than intended | No face recognition; scene tags are suggestions, never stored as facts; GPS coordinates in EXIF are never read or shown | `test_photos_v020` | Strip EXIF from served originals |
 
 Response headers: `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`,
 `X-Content-Type-Options: nosniff`, and `Cache-Control: private, no-store` on API routes.

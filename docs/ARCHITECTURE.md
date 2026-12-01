@@ -9,8 +9,10 @@ flowchart TB
     subgraph Browser
       Site[Original React site<br/>Begin Their Story · Create a StoryThread]
       WS[Workspace<br/>StoryGuide · Vault · Fact review · Graph · Companion · QR]
+      Mem[Public memorial page<br/>/memorial/id · from the QR code]
     end
     Site --> WS
+    Mem -->|public, approved only| API
     WS -->|bearer session| API[FastAPI<br/>story-level access checks]
     API --> DB[(SQLite or PostgreSQL + pgvector)]
     API --> Files[Original media files]
@@ -22,6 +24,8 @@ flowchart TB
     MC --> NM[Reranker · QA · NLI<br/>neural_evidence.py]
     MC --> LLM
     MV --> W[Faster-Whisper · Tesseract OCR · OpenCV]
+    MV --> P[CLIP photo embeddings<br/>photos.py]
+    G --> N[Narrator model<br/>narration.py]
 ```
 
 ## Memory Companion
@@ -78,10 +82,56 @@ flowchart LR
 character offsets into the stored memory. The short answer is an extractive span inside a quoted
 passage, or "Yes/No, according to this memory" from NLI.
 
+## Narrator model (v0.20)
+
+Families rarely write "Kamala was born in 1942". They write "My grandmother was born in 1942",
+"Nani taught me to cook" or "Dad always said…". The StoryThread stores the relationship of its
+owner to the remembered person ("Grandmother"), and `narration.py` uses it:
+
+* **Kinship composition.** For a grandmother's thread, the narrator is her grandchild, so
+  "my grandfather" is her husband, "my mother" is her daughter, and "my grandmother" is her.
+  `compose(narrator, phrase)` maps the narrator's kin term to the subject's.
+* **Forms of address.** Titles such as Nani, Dadi, Grandma, Mum, Dad and Papa map to the
+  subject when they match the relationship. In a question ("Where was Nani born?") they map to
+  the subject too, and they are never treated as answer content.
+* **Inference.** When no relationship is stored, "my grandmother Kamala" in the memories both
+  names the subject and fixes the narrator.
+* **"I" is the narrator.** "I was born in 1991" is never an answer about the grandmother.
+* **Models read resolved text; people see the original.** `resolve_for_models` produces
+  "Kamala ran a sweet shop" from "Nani ran a sweet shop" for the reranker, QA, NLI and LLM judge.
+  QA spans are mapped back to the original text, or shown without a highlight when they cannot be.
+
+The same attribution gates are used by fact extraction, so narrator facts ("I was born in 1991")
+never become candidate facts about the subject.
+
+## Photos (v0.20)
+
+`photos.py` embeds each uploaded photo once with a local CLIP model and stores the vector with
+up to three zero-shot scene suggestions (probability ≥ 0.30) and the EXIF capture date. Requests
+that mention photos ("Show me photos from the beach") are answered by photo search before the
+text pipeline: the question is reduced to its content ("beach"), and photos are returned when
+their similarity is at least 0.24 *and* within 0.035 of the best match. The answer is the photos
+themselves. Scene tags are labelled as suggestions and are never stored as facts about anyone,
+and there is deliberately no face recognition.
+
+## Memorial page (v0.20)
+
+`/memorial/{id}` is where the QR code leads. It is a static page (`static/memorial.*`) that reads
+`GET /api/stories/{id}/memorial`, which applies the same access rule as the story itself:
+published stories are public, private ones require a member's session. It contains only approved
+material: a biography built from confirmed facts grouped into life-story sections, the photo
+gallery, recordings with their accepted transcript segments, a timeline, and tributes. Memories
+that contain instructions to an AI are excluded. "Ask about them" uses the public `/ask` route,
+which never calls the LLM, and "▶ Hear it" seeks the recording to the exact seconds a quote
+came from.
+
 ## StoryGuide
 
 1. `interview.plan` picks the next topic: conflicts first, then missing core topics (birth year,
-   birthplace, work, interests).
+   birthplace, work, interests), then 11 oral-history topics (childhood, family, places,
+   education, love story, values, sayings, traditions, food, hardships, advice), defined once in
+   `intelligence.TOPICS`. A topic counts as covered when the interview has answered it, so
+   "Not sure" is asked again later rather than recorded.
 2. When an answer is saved, `interview.understand` reads it once, *outside* the database write
    transaction (a slow model never holds a lock). The revision is checked again before writing.
 3. The local LLM proposes facts and a follow-up question. `validate_understanding` keeps a fact
@@ -113,8 +163,11 @@ passage, or "Yes/No, according to this memory" from NLI.
 | `neural_evidence.py` | Cross-encoder, extractive QA and NLI wrappers (local files only) |
 | `local_models.py` | Loopback-only JSON-schema LLM transport (Ollama or llama.cpp) |
 | `conversation.py` | Follow-up resolution |
-| `interview.py`, `intelligence.py` | StoryGuide planning, answer understanding, fact extraction |
+| `narration.py` | Narrator model: kinship composition, titles, coreference copies for models |
+| `interview.py`, `intelligence.py` | StoryGuide planning, answer understanding, 15 topics, fact extraction |
+| `photos.py` | CLIP photo embeddings, scene suggestions, EXIF, photo search |
 | `retrieval.py`, `vector_store.py` | BM25 / TF-IDF / dense retrieval, pgvector cache |
 | `media_intelligence.py`, `video_index.py` | PDF/OCR, Faster-Whisper (audio and video), scene cuts |
-| `memory_graph.py`, `biography.py` | Evidence-linked graph and confirmed-fact biography |
+| `memory_graph.py`, `biography.py` | Evidence-linked graph and confirmed-fact biography in sections |
+| `static/memorial.*` | Public memorial page |
 | `database.py`, `migration.py` | SQLite / PostgreSQL adapter, archive migration |
