@@ -10,8 +10,8 @@ measure specific failure modes; they are **not** an estimate of accuracy on real
 |---|---:|---|---|
 | `evaluations/*.json` (v0.18) | 64 | Original release set; development | yes (SHA-256) |
 | `evaluations/dev/` | 37 | Development and calibration | no |
-| `evaluations/heldout-v2/` | 100 | Held out for v0.19-rc, then development | commit `4760e85`, before any AI change |
-| `evaluations/heldout-v3/` | 82 | **Final held-out set** | commit `68bfacb`, before any change motivated by v2 failures |
+| `evaluations/heldout-v2/` | 100 | Held out for v0.19-rc, then development | commit `6f84bb1`, before any AI change |
+| `evaluations/heldout-v3/` | 82 | **Final held-out set** | commit `8b2c374`, before any change motivated by v2 failures |
 
 1. Held-out v2 (5 archives) was committed and pushed before any v0.19 code change.
 2. v0.19-rc was developed on the dev set and the v0.18 archives, then run on v2 **once**

@@ -9,7 +9,7 @@
     "varghese.json": "46be646ea7e5f48dcc18ed1f4009013547a3c95900612824003249a6fdcf75ea"
   },
   "configuration": {
-    "commit": "ccf426b8b5c98a1c126629f795cd49367eb2a69e",
+    "commit": "4260662cdc70c567fd1ff1ebd5f918be977eb452",
     "python_changes_uncommitted": true,
     "python": "3.13.18",
     "machine": "x86_64",

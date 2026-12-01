@@ -36,3 +36,12 @@ without a run. Evidence files are in [`evidence/`](evidence/), [`results/`](resu
 | `original-ui/package-lock.json` resolved all 129 packages from a private build-time mirror, so `npm ci` could not run anywhere else | First CI run | Repointed to registry.npmjs.org with unchanged integrity hashes; rebuilt CSS matches the shipped bundle |
 | CI could not load pinned models offline (no `refs/main` for commit-pinned downloads) | First CI run | Workflow writes `refs/main` to the pinned commit |
 | Held-out v2 failure classes (two subjects, reported speech, relatives sharing a name, multi-sentence injection, yes/no paraphrase) | Held-out v2 run | General fixes, then a new frozen set v3 |
+
+## History note
+
+On 2026-12-01 the repository history was rewritten once, before any external contributor or fork
+existed. The first commit was re-attributed to its author, and the npm lockfile's private
+build-time registry address was replaced with registry.npmjs.org in every commit. Commit hashes
+cited in these documents and in `results/*.json` were mapped to their rewritten equivalents; the
+file trees are otherwise identical. The freeze order of the held-out sets is unchanged:
+v2 (`6f84bb1`) precedes all v0.19 code, and v3 (`8b2c374`) precedes the v2-motivated changes.

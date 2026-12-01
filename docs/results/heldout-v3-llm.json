@@ -8,7 +8,7 @@
     "obi.json": "309f8f177630b0d2c0d4d26fe853868178bf65e18f376eee192d4e152e0105c5"
   },
   "configuration": {
-    "commit": "6c2820a8f81efa1110e829a0d29c5a24e73a82f2",
+    "commit": "3296a8eb81ca949b2c0130385802ffb5335dd57d",
     "python_changes_uncommitted": true,
     "python": "3.13.18",
     "machine": "x86_64",
