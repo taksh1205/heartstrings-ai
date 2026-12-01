@@ -18,7 +18,7 @@ without a run. Evidence files are in [`evidence/`](evidence/), [`results/`](resu
 | 10 | Mobile layout (390 px) | **PASS**: no horizontal overflow | `capture-manifest.json` (`mobile_horizontal_overflow: false`), [`screenshots/`](screenshots/) |
 | 11 | Original React site builds from source; served bundle and logo unchanged | **PASS** | CI job *Original React site builds*; `test_release_v16`, `test_release_v07` |
 | 12 | Secrets and personal data in the repository | **PASS**: no credentials, `.env` files, database files or real personal data; all people are fictional | Manual review; `git ls-files` |
-| 13 | Hosted GitHub Actions: tests + frozen evaluations, real pretrained models, React build, Chromium, PostgreSQL + pgvector, Docker Compose with restart | **PASS**: 6/6 jobs; on GitHub's runner the neural tier reproduced 67/82 on held-out v3 and Whisper WER 13.6%, identical to the local run | [CI run 46680122075](https://github.com/taksh1205/heartstrings-ai/actions/runs/46680122075), [`.github/workflows/test.yml`](../.github/workflows/test.yml) |
+| 13 | Hosted GitHub Actions: tests + frozen evaluations, real pretrained models, React build, Chromium, PostgreSQL + pgvector, Docker Compose with restart | **PASS**: 6/6 jobs; on GitHub's runner the neural tier reproduced 67/82 on held-out v3 and Whisper WER 13.6%, identical to the local run | [CI run 46704626219](https://github.com/taksh1205/heartstrings-ai/actions/runs/46704626219), [`.github/workflows/test.yml`](../.github/workflows/test.yml) |
 | 14 | Local LLM in CI | **Not run in CI**: a 2.5 GB model on hosted runners is impractical; verified locally (row 6) | — |
 
 ## Defects found and fixed during this release

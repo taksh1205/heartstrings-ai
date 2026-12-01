@@ -19,7 +19,9 @@ with the exact source for every word.**
 
 ![The original HeartStrings homepage](docs/screenshots/01-homepage.jpg)
 
-[**▶ Watch the 2-minute demo**](docs/demo/heartstrings-demo.mp4): a real browser session, recorded in real time with no edits.
+<a href="docs/demo/heartstrings-demo.mp4"><img src="docs/demo/preview.gif" alt="Memory Companion answering from the archive: quoted evidence, a family conflict, and refusals for unsupported questions" width="880"></a>
+
+<sub>25-second preview (sped up) of the real session. [**▶ Full 2-minute demo**](docs/demo/heartstrings-demo.mp4): recorded in real time, no edits.</sub>
 
 </div>
 
