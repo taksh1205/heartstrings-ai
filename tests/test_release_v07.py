@@ -17,7 +17,7 @@ def test_short_interview_answers_with_provenance():
         assert state['field']==field and state['revision']==revision
         reply=c.post(p+'/interview',headers=a,json={'revision':revision,'field':field,'answer':value})
         assert reply.status_code==200, reply.text
-    assert reply.json()['complete']
+    assert reply.json()['core_complete'] and not reply.json()['complete'] and reply.json()['phase']=='oral history'
     profile=c.get(p+'/intelligence',headers=a).json()
     assert {(f['field'],f['value']) for f in profile['facts']}=={('birth_year','1948'),('birthplace','Pune'),('career','Teacher'),('interest','Gardening')}
     sources=c.get(p,headers=a).json()['memories']; by_id={x['id']:x['body'] for x in sources}

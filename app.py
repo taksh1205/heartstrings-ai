@@ -354,7 +354,8 @@ def model_facts(c,s,docs):
     return out
 
 def reviewed_facts(c,s,docs):
-    result=extract(docs,model_facts(c,s,docs))
+    story=c.execute('SELECT name,relation FROM stories WHERE id=?',(s,)).fetchone()
+    result=extract(docs,model_facts(c,s,docs),subject=story['name'] if story else None,relation=story['relation'] if story else None)
     reviews={(x['source'],x['field'],x['value']):x['accepted'] for x in c.execute('SELECT * FROM fact_reviews WHERE story=?',(s,))}
     for f in result['facts']:
         v=reviews.get((f['source_id'],f['field'],f['value']))

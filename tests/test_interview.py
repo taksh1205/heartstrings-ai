@@ -11,7 +11,7 @@ def test_persistent_interview():
     assert c.post(route,headers=a,json={'revision':0,'answer':'duplicate'}).status_code==409
     assert c.post(route,headers=a,json={'revision':1,'skip':True}).json()['field']=='interest'
     assert c.get(route,headers=a).json()['revision']==2
-    assert c.post(route,headers=a,json={'revision':2,'answer':'She loved gardening.'}).json()['complete']
+    assert c.post(route,headers=a,json={'revision':2,'answer':'She loved gardening.'}).json()['core_complete']
     assert len(c.get(p,headers=a).json()['memories'])==2
 
 def test_interview_contributor_isolation():

@@ -19,7 +19,7 @@ def test_unknown_context_does_not_become_fact():
 
 def test_affirmative_sentence_preserved():
     result=extract([{'id':'m','body':'Maybe she was born in 1948. She worked as a teacher.'}])
-    assert [(x['field'],x['value']) for x in result['facts']]==[('career','a teacher')]
+    assert [(x['field'],x['value']) for x in result['facts']]==[('career','teacher')]
 
 def test_interview_history_privacy_and_reflection():
     a=account('v17-owner@example.test'); b=account('v17-relative@example.test')
@@ -32,7 +32,7 @@ def test_interview_history_privacy_and_reflection():
     assert not c.get(route,headers=a).json()['history']
     for revision, value in enumerate(['1948','Pune','Teacher','Gardening']):
         v=c.post(route,headers=a,json={'revision':revision,'answer':value}).json()
-    assert v['complete'] and len(v['progress']['covered'])==4
+    assert v['core_complete'] and len(v['progress']['core_covered'])==4 and v['progress']['total']==15
     assert v['reflection']['quote']=='Gardening'
     assert c.get(route,headers=a).json()['history']==v['history']
     assert c.get(route,headers=b).json()['history'][0]['answer']=='Maybe 1948'

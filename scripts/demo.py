@@ -29,7 +29,7 @@ def run():
                 state=call('GET',p+'/interview',owner)
                 assert state['field']==field
                 state=call('POST',p+'/interview',owner,{'revision':state['revision'],'field':field,'answer':value})
-            assert state['complete']
+            assert state['core_complete']
             invite=call('POST',p+'/invite',owner)['token']; call('POST','/api/join/'+invite,relative)
             pending=call('POST',p+'/memories',relative,{'body':'She played chamber music with her neighbors.'})['id']
             assert not call('POST',p+'/ask',owner,{'question':'chamber music'})['sources']

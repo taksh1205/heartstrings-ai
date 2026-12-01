@@ -1,7 +1,10 @@
 """Deterministic, auditable biography planning. No invented narrative or facts."""
 from collections import defaultdict
 
-FIELDS = {'birth_year': 'Birth year', 'birthplace': 'Birthplace', 'career': 'Career', 'interest': 'Interests'}
+from intelligence import TOPICS
+
+FIELDS = {field: spec[0] for field, spec in TOPICS.items()}
+SECTIONS = {field: spec[1] for field, spec in TOPICS.items()}
 
 
 def build_biography(docs, reviewed):
@@ -31,9 +34,11 @@ def build_biography(docs, reviewed):
                 existing['citations'].append(citation)
         else:
             items.append({'value': fact['value'], 'citations': [citation]})
-    chapters = [{'field': key, 'title': title, 'facts': grouped[key]} for key, title in FIELDS.items() if grouped[key]]
+    chapters = [{'field': key, 'title': title, 'section': SECTIONS[key], 'facts': grouped[key]}
+                for key, title in FIELDS.items() if grouped[key]]
     draft = '\n\n'.join(ch['title'] + ': ' + '; '.join(f['value'] for f in ch['facts']) for ch in chapters)
     return {'draft': draft or 'No confirmed, non-conflicting facts yet. Review candidate facts to build the biography.',
             'chapters': chapters, 'sources': docs, 'unresolved_fields': sorted(blocked),
             'missing_confirmed_fields': [k for k in FIELDS if not grouped[k]],
+            'sections': list(dict.fromkeys(SECTIONS[k] for k in FIELDS if grouped[k])),
             'mode': 'verified fact biography', 'notice': 'Only family-confirmed facts are included. Original accounts remain separately available.'}

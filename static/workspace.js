@@ -11,7 +11,11 @@ const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const workspace = $('workspace');
 
-const FIELD_LABELS = { birth_year: 'Birth year', birthplace: 'Birthplace', career: 'Work and studies', interest: 'Loved doing' };
+const FIELD_LABELS = {
+  birth_year: 'Birth year', birthplace: 'Birthplace', career: 'Work', interest: 'Loved doing', family: 'Family',
+  education: 'Education', places: 'Places', personality: 'Personality', saying: 'Saying', tradition: 'Tradition',
+  values: 'Values', favorites: 'Favourites', milestone: 'Proudest moments', challenges: 'Hard times', legacy: 'Legacy',
+};
 const STATUS = {
   answered: ['Answered from the archive', 'ok'],
   candidate_retrieval: ['Matching memories', 'info'],
@@ -314,7 +318,8 @@ function guide() {
 }
 function renderInterview(v, id) {
   const covered = v.progress?.covered.length || 0;
-  const total = v.progress?.total || 4;
+  const total = v.progress?.total || 15;
+  const coreDone = v.progress?.core_covered?.length || 0;
   const box = $('interview');
   const turns = (v.history || []).slice(-6).map((turn) => h('div', { class: 'turn' },
     h('div', { class: 'bubble guide' }, h('small', {}, fieldLabel(turn.field))),
@@ -334,12 +339,17 @@ function renderInterview(v, id) {
     }), 'secondary small')) : null;
   const content = [
     h('div', { class: 'progress' }, h('div', { class: 'bar' }, h('span', { style: `width:${Math.round(100 * covered / total)}%` })),
-      h('p', { class: 'interview-progress' }, `${covered} of ${total} core topics collected`)),
+      h('p', { class: 'interview-progress' }, `${covered} of ${total} life-story topics · core ${coreDone}/${v.progress?.core_total || 4}`
+        + (v.phase === 'oral history' ? ' · now: oral history' : ''))),
     h('small', { class: 'muted' }, [v.mode, v.understood?.mode ? 'answer reading: ' + v.understood.mode : null,
       v.warning, v.understanding_warning].filter(Boolean).join(' · ')),
     turns.length ? h('div', { class: 'conversation' }, turns) : null,
     understood, follow,
     h('div', { class: 'bubble guide current' }, v.question)];
+  if (v.reflection && !v.complete) {
+    content.splice(content.length - 1, 0, h('div', { class: 'follow-up' }, h('small', {}, 'From your memories'),
+      h('blockquote', {}, v.reflection.quote), h('p', {}, v.reflection.question)));
+  }
   if (v.complete) {
     if (v.reflection) {
       content.push(h('blockquote', {}, v.reflection.quote), h('p', {}, v.reflection.question),
@@ -426,13 +436,21 @@ function bio() {
     const id = current;
     const v = await api('/stories/' + id + '/biography');
     if (current !== id) return;
+    const citation = (f, c) => {
+      const at = c.quote.indexOf(f.value);
+      return h('blockquote', {}, highlighted(c.quote, at, at >= 0 ? at + f.value.length : -1),
+        h('small', {}, ' — ' + sourceLabel(c.source_id) + (c.locator ? ', ' + c.locator : '')));
+    };
+    const chapter = (ch) => h('div', {}, h('h5', {}, ch.title),
+      ch.facts.map((f) => h('div', {}, h('p', {}, h('strong', {}, f.value)), f.citations.map((c) => citation(f, c)))));
+    const sections = (v.sections && v.sections.length ? v.sections : [null]).map((section) =>
+      h('section', { class: 'bio-section' }, section ? h('h4', { class: 'bio-heading' }, section) : null,
+        v.chapters.filter((ch) => !section || ch.section === section).map(chapter)));
     $('guide').replaceChildren(h('div', { class: 'subpanel biography' }, h('h3', {}, 'Biography draft'),
       h('p', { class: 'muted' }, v.notice),
-      v.chapters.length ? v.chapters.map((ch) => h('section', {}, h('h4', {}, ch.title),
-        ch.facts.map((f) => h('div', {}, h('p', {}, h('strong', {}, f.value)),
-          f.citations.map((c) => h('blockquote', {}, highlighted(c.quote, c.quote.indexOf(f.value), c.quote.indexOf(f.value) + f.value.length),
-            h('small', {}, ' — ' + sourceLabel(c.source_id) + (c.locator ? ', ' + c.locator : '')))))))) : h('p', {}, v.draft),
-      v.unresolved_fields.length ? h('p', { class: 'warn-text' }, 'Withheld until the family resolves conflicting accounts: ' + v.unresolved_fields.map(fieldLabel).join(', ')) : null));
+      v.chapters.length ? sections : h('p', {}, v.draft),
+      v.unresolved_fields.length ? h('p', { class: 'warn-text' }, 'Withheld until the family resolves conflicting accounts: '
+        + v.unresolved_fields.map(fieldLabel).join(', ')) : null));
   });
 }
 

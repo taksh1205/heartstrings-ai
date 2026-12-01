@@ -161,3 +161,6 @@ mark { background: #f7dfa0; color: inherit; border-radius: 4px; padding: 0 2px; 
   .qr-card { flex-direction: column; align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+
+.bio-heading { color: var(--accent); text-transform: uppercase; letter-spacing: .12em; font-size: 12px; margin-top: 18px; }
+.biography h5 { font-size: 14px; margin: 10px 0 2px; color: var(--muted); }

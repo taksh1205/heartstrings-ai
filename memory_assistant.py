@@ -236,7 +236,8 @@ LIGHT_VERBS = {'do', 'go', 'get', 'have', 'make', 'be', 'say', 'come', 'take', '
 def question_verb(q):
     """The main verb of "What did X verb ...?" questions (stem), when it carries meaning."""
     m = re.search(rf"\b(?:did|does|do)\s+(?:(?:{g.NAME})(?:'s|’s)?(?:\s+(?:{g._RELATION_ALT}))?|her|his|their|she|he|they|"
-                  rf"the\s+\w+)\s+([a-z]+)\b", q.text)
+                  rf"the\s+\w+)\s+(?:(?:always|often|ever|usually|never|really|still|also|sometimes|once|"
+                  rf"mostly|first|later)\s+)*([a-z]+)\b", q.text)
     if not m:
         return None
     verb = g.stem(m.group(1))
