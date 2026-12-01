@@ -52,17 +52,23 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
-          key: hf-models-v019
+          key: hf-models-v019-pinned
       - name: Download pinned public models (fictional data only)
         run: |
           python - <<'PY'
+          from pathlib import Path
           from huggingface_hub import snapshot_download
+          from huggingface_hub.constants import HF_HUB_CACHE
           for repo, rev in [('sentence-transformers/all-MiniLM-L6-v2', '1110a243fdf4706b3f48f1d95db1a4f5529b4d41'),
                             ('cross-encoder/ms-marco-MiniLM-L-6-v2', '233902d25c440f23af6f7d6e94d2946bac0bee0a'),
                             ('deepset/roberta-base-squad2', 'adc3b06f79f797d1c575d5479d6f5efe54a9e3b4'),
                             ('cross-encoder/nli-deberta-v3-small', 'fa2804872c3b4bd748f38c0185cc85775361e735'),
                             ('Systran/faster-whisper-base.en', '3d3d5dee26484f91867d81cb899cfcf72b96be6c')]:
               snapshot_download(repo, revision=rev, ignore_patterns=['*onnx*', '*openvino*', '*.h5', '*.msgpack', '*.ot', 'pytorch_model.bin', 'tf_model*', 'flax*', 'rust_model*'])
+              # Point "main" at the pinned commit so offline loading by model ID uses exactly it.
+              ref = Path(HF_HUB_CACHE) / ('models--' + repo.replace('/', '--')) / 'refs' / 'main'
+              ref.parent.mkdir(parents=True, exist_ok=True)
+              ref.write_text(rev)
           PY
       - name: Real inference checks (no mocks, no fallback)
         env:
