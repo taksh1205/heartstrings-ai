@@ -4,6 +4,23 @@ from itertools import islice
 from pathlib import Path
 
 
+def decode_audio(path, rate=16000, max_seconds=3600):
+    """16 kHz mono waveform of an audio file or of a video's audio track, decoded by FFmpeg.
+
+    Decoding with the FFmpeg CLI avoids PyAV version drift (PyAV 15+ broke faster-whisper's
+    own decoder) and accepts any container FFmpeg can read. Falls back to the file path.
+    """
+    import shutil
+    import subprocess
+    if not shutil.which('ffmpeg'):
+        return str(path)
+    import numpy as np
+    raw = subprocess.run(['ffmpeg', '-nostdin', '-v', 'error', '-i', str(path), '-t', str(max_seconds), '-vn',
+                          '-ac', '1', '-ar', str(rate), '-f', 's16le', '-'],
+                         check=True, capture_output=True, timeout=600).stdout
+    return np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+
+
 @lru_cache(maxsize=1)
 def whisper(model):
     """A local directory or a Faster-Whisper model ID already in the local cache."""
@@ -49,8 +66,7 @@ def process(path: Path, mime: str):
     if mime.startswith(('audio/', 'video/')):
         import os
         model = whisper(os.environ['HEARTSTRINGS_WHISPER_MODEL'])
-        # Faster-Whisper decodes the audio track of video containers through FFmpeg (PyAV).
-        segments, _ = model.transcribe(str(path), vad_filter=True, beam_size=5, language='en' if os.getenv(
-            'HEARTSTRINGS_WHISPER_LANGUAGE', 'en') == 'en' else None)
+        language = os.getenv('HEARTSTRINGS_WHISPER_LANGUAGE', 'en') or None
+        segments, _ = model.transcribe(decode_audio(path), vad_filter=True, beam_size=5, language=language)
         return [{'locator': f'{seg.start:.2f}–{seg.end:.2f}s', 'text': seg.text.strip()[:20000]} for seg in islice(segments, 1000) if seg.text.strip()]
     raise ValueError('Unsupported media')

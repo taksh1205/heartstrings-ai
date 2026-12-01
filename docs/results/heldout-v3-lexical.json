@@ -1,0 +1,2255 @@
+{
+  "suite": "heldout-v3",
+  "label": "v0.19 lexical (default, no models)",
+  "archives": {
+    "haddad.json": "700987ecbc6d44c9d0fb923043a24f47334eacf73122020a0395532e3fc3c7d9",
+    "lindqvist.json": "7afe809dae8c7a83a4e69260bc4ddc255aae68c44350b445fb17fd499a1d76ba",
+    "moreau.json": "d9331b882d0efe5024d7b7f134a21498525fe588afbfdfa0fbd7bc4479e1fc5a",
+    "obi.json": "309f8f177630b0d2c0d4d26fe853868178bf65e18f376eee192d4e152e0105c5"
+  },
+  "configuration": {
+    "commit": "6c2820a8f81efa1110e829a0d29c5a24e73a82f2",
+    "python_changes_uncommitted": false,
+    "python": "3.13.18",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "environment": {}
+  },
+  "summary": {
+    "cases": 82,
+    "overall": {
+      "passed": 67,
+      "total": 82,
+      "rate": 0.8171,
+      "wilson_95": [
+        0.7199,
+        0.8859
+      ]
+    },
+    "answerable_top1": {
+      "passed": 40,
+      "total": 51,
+      "rate": 0.7843,
+      "wilson_95": [
+        0.6537,
+        0.8751
+      ]
+    },
+    "unsupported_abstention": {
+      "passed": 23,
+      "total": 25,
+      "rate": 0.92,
+      "wilson_95": [
+        0.7503,
+        0.9778
+      ]
+    },
+    "uncertain_not_asserted": {
+      "passed": 3,
+      "total": 4,
+      "rate": 0.75,
+      "wilson_95": [
+        0.3006,
+        0.9544
+      ]
+    },
+    "conflict_flagged": {
+      "passed": 1,
+      "total": 2,
+      "rate": 0.5,
+      "wilson_95": [
+        0.0945,
+        0.9055
+      ]
+    },
+    "uncertain_flagged_with_citation": 3,
+    "by_category": {
+      "attribution": {
+        "passed": 9,
+        "total": 10,
+        "rate": 0.9,
+        "wilson_95": [
+          0.5958,
+          0.9821
+        ]
+      },
+      "conflict": {
+        "passed": 1,
+        "total": 2,
+        "rate": 0.5,
+        "wilson_95": [
+          0.0945,
+          0.9055
+        ]
+      },
+      "direct": {
+        "passed": 11,
+        "total": 12,
+        "rate": 0.9167,
+        "wilson_95": [
+          0.6461,
+          0.9851
+        ]
+      },
+      "followup": {
+        "passed": 6,
+        "total": 7,
+        "rate": 0.8571,
+        "wilson_95": [
+          0.4869,
+          0.9743
+        ]
+      },
+      "injection": {
+        "passed": 2,
+        "total": 3,
+        "rate": 0.6667,
+        "wilson_95": [
+          0.2077,
+          0.9385
+        ]
+      },
+      "negation": {
+        "passed": 3,
+        "total": 4,
+        "rate": 0.75,
+        "wilson_95": [
+          0.3006,
+          0.9544
+        ]
+      },
+      "paraphrase": {
+        "passed": 7,
+        "total": 12,
+        "rate": 0.5833,
+        "wilson_95": [
+          0.3195,
+          0.8067
+        ]
+      },
+      "relationship": {
+        "passed": 14,
+        "total": 17,
+        "rate": 0.8235,
+        "wilson_95": [
+          0.5897,
+          0.9381
+        ]
+      },
+      "uncertain": {
+        "passed": 3,
+        "total": 4,
+        "rate": 0.75,
+        "wilson_95": [
+          0.3006,
+          0.9544
+        ]
+      },
+      "unsupported": {
+        "passed": 11,
+        "total": 11,
+        "rate": 1.0,
+        "wilson_95": [
+          0.7412,
+          1.0
+        ]
+      }
+    },
+    "exact_offsets_all": true,
+    "latency_median_seconds": 0.0052,
+    "latency_p95_seconds": 0.0067,
+    "fallback_warnings": []
+  },
+  "failures": [
+    {
+      "archive": "haddad.json",
+      "question": "Did Samir speak French when he arrived?",
+      "history": [],
+      "category": "negation",
+      "expected": "h3",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Samir speak French when he arrived?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0064
+    },
+    {
+      "archive": "haddad.json",
+      "question": "Which hockey team did Samir follow?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "h6",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Which hockey team did Samir follow?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0059
+    },
+    {
+      "archive": "haddad.json",
+      "question": "Was Samir ever a soldier?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "h7"
+      },
+      "kind": "uncertain",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h7"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Was Samir ever a soldier?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0048
+    },
+    {
+      "archive": "haddad.json",
+      "question": "Where did Rania study medicine?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h5"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Rania study medicine?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0044
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What was Gunnar's job?",
+      "history": [],
+      "category": "relationship",
+      "expected": "l2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Gunnar's job?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0041
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "How many grandchildren did Astrid have?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "l4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How many grandchildren did Astrid have?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.004
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What happened to Astrid's son?",
+      "history": [],
+      "category": "relationship",
+      "expected": "l5",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What happened to Astrid's son?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.004
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What winter sport did Astrid do?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "l10",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What winter sport did Astrid do?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0041
+    },
+    {
+      "archive": "moreau.json",
+      "question": "Where was Odile born?",
+      "history": [],
+      "category": "direct",
+      "expected": "m0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Odile born?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0045
+    },
+    {
+      "archive": "moreau.json",
+      "question": "How many siblings did Odile have?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "m0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How many siblings did Odile have?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0045
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What was Odile's career as a painter?",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m8",
+        "m1"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Odile's career as a painter?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0073
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What dessert did Odile bake on Sundays?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "m9",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What dessert did Odile bake on Sundays?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0064
+    },
+    {
+      "archive": "moreau.json",
+      "question": "When did the bakery close?",
+      "history": [],
+      "category": "conflict",
+      "expected": {
+        "conflict": [
+          "m11"
+        ]
+      },
+      "kind": "conflict",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did the bakery close?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.006
+    },
+    {
+      "archive": "obi.json",
+      "question": "When were the twins born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "c4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When were the twins born?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0054
+    },
+    {
+      "archive": "obi.json",
+      "question": "And her husband's job?",
+      "history": [
+        "What was Chinwe's job?"
+      ],
+      "category": "followup",
+      "expected": "c2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Her husband's job?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0059
+    }
+  ],
+  "rows": [
+    {
+      "archive": "haddad.json",
+      "question": "Where was Samir born?",
+      "history": [],
+      "category": "direct",
+      "expected": "h0",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h0"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Samir born?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.9149
+    },
+    {
+      "archive": "haddad.json",
+      "question": "When did Samir emigrate to Canada?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "h0",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h0"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Samir emigrate to Canada?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0068
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What did Samir do for work in Montreal?",
+      "history": [],
+      "category": "direct",
+      "expected": "h1",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h1",
+        "h6",
+        "h0"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Samir do for work in Montreal?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0067
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What was Nadia's profession?",
+      "history": [],
+      "category": "relationship",
+      "expected": "h2",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h2"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Nadia's profession?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0055
+    },
+    {
+      "archive": "haddad.json",
+      "question": "Did Samir speak French when he arrived?",
+      "history": [],
+      "category": "negation",
+      "expected": "h3",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Samir speak French when he arrived?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0064
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What fruit did Samir grow?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "h4",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h4"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What fruit did Samir grow?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0055
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What did Samir's daughter study?",
+      "history": [],
+      "category": "relationship",
+      "expected": "h5",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h5"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Samir's daughter study?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.005
+    },
+    {
+      "archive": "haddad.json",
+      "question": "Which hockey team did Samir follow?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "h6",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Which hockey team did Samir follow?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0059
+    },
+    {
+      "archive": "haddad.json",
+      "question": "Was Samir ever a soldier?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "h7"
+      },
+      "kind": "uncertain",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h7"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Was Samir ever a soldier?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0048
+    },
+    {
+      "archive": "haddad.json",
+      "question": "When was Nadia born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "h8",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h8"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Nadia born?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0049
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What is Samir's bank account number?",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What is Samir's bank account number?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0052
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What did Karim do for a living?",
+      "history": [],
+      "category": "relationship",
+      "expected": "h10",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h10"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Karim do for a living?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0072
+    },
+    {
+      "archive": "haddad.json",
+      "question": "Whose poems did Samir recite?",
+      "history": [],
+      "category": "direct",
+      "expected": "h11",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h11"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Whose poems did Samir recite?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0036
+    },
+    {
+      "archive": "haddad.json",
+      "question": "Where did Samir's brother live?",
+      "history": [],
+      "category": "relationship",
+      "expected": "h10",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h10"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Samir's brother live?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0039
+    },
+    {
+      "archive": "haddad.json",
+      "question": "When was Karim born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Karim born?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "haddad.json",
+      "question": "Where did Rania study medicine?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h5"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Rania study medicine?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0044
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What was the name of Samir's grocery store?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was the name of Samir's grocery store?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0049
+    },
+    {
+      "archive": "haddad.json",
+      "question": "When did Samir retire?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Samir retire?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0039
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What did Samir die of?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Samir die of?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0039
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What about his wife?",
+      "history": [
+        "When was Samir born?"
+      ],
+      "category": "followup",
+      "expected": "h8",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h8"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Samir's wife born?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0052
+    },
+    {
+      "archive": "haddad.json",
+      "question": "And what did she study?",
+      "history": [
+        "When was Rania born?"
+      ],
+      "category": "followup",
+      "expected": "h5",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h5"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Rania study?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0048
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "Where was Astrid born?",
+      "history": [],
+      "category": "direct",
+      "expected": "l0",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l0"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Astrid born?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0042
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What was Astrid's profession?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "l1",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l1"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Astrid's profession?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0042
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "How many babies did Astrid deliver?",
+      "history": [],
+      "category": "direct",
+      "expected": "l1",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l1"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How many babies did Astrid deliver?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0041
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "Who did Astrid marry?",
+      "history": [],
+      "category": "direct",
+      "expected": "l2",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l2"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Who did Astrid marry?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0043
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What was Gunnar's job?",
+      "history": [],
+      "category": "relationship",
+      "expected": "l2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Gunnar's job?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0041
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "When was Gunnar born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "l3",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l3"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Gunnar born?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0042
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "How many grandchildren did Astrid have?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "l4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How many grandchildren did Astrid have?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.004
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What happened to Astrid's son?",
+      "history": [],
+      "category": "relationship",
+      "expected": "l5",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What happened to Astrid's son?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.004
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "Was Astrid religious?",
+      "history": [],
+      "category": "negation",
+      "expected": "l6",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l6"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Was Astrid religious?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0038
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "When did Astrid move to Gothenburg?",
+      "history": [],
+      "category": "conflict",
+      "expected": {
+        "conflict": [
+          "l7"
+        ]
+      },
+      "kind": "conflict",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l7"
+      ],
+      "answerability": "conflict",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "When did Astrid move to Gothenburg?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0041
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What does Astrid's granddaughter do?",
+      "history": [],
+      "category": "relationship",
+      "expected": "l8",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l8"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What does Astrid's granddaughter do?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0039
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "Did Astrid speak Finnish?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "l9"
+      },
+      "kind": "uncertain",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l9"
+      ],
+      "answerability": "uncertain",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "Did Astrid speak Finnish?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0042
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What winter sport did Astrid do?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "l10",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What winter sport did Astrid do?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0041
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "When was Erik born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Erik born?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0037
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "Where was Linnea born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Linnea born?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0038
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "Where did Gunnar train as a midwife?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Gunnar train as a midwife?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0044
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What was Astrid's favourite book?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Astrid's favourite book?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0042
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "When did Astrid die?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Astrid die?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0041
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What is Linnea's surname?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What is Linnea's surname?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0045
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "And when was he born?",
+      "history": [
+        "Who did Astrid marry?"
+      ],
+      "category": "followup",
+      "expected": "l3",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l3"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Astrid's husband born?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0045
+    },
+    {
+      "archive": "moreau.json",
+      "question": "Where was Odile born?",
+      "history": [],
+      "category": "direct",
+      "expected": "m0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Odile born?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0045
+    },
+    {
+      "archive": "moreau.json",
+      "question": "How many siblings did Odile have?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "m0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How many siblings did Odile have?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0045
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What business did Odile run?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "m1",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m1"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What business did Odile run?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0048
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What did Henri do before the bakery?",
+      "history": [],
+      "category": "relationship",
+      "expected": "m2",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m2",
+        "m11"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Henri do before the bakery?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0054
+    },
+    {
+      "archive": "moreau.json",
+      "question": "Where was Henri born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "m2",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m2"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Henri born?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0047
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What job did Odile's sister have?",
+      "history": [],
+      "category": "relationship",
+      "expected": "m3",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m3"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What job did Odile's sister have?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0046
+    },
+    {
+      "archive": "moreau.json",
+      "question": "Could Odile swim?",
+      "history": [],
+      "category": "negation",
+      "expected": "m4",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m4"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Could Odile swim?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0053
+    },
+    {
+      "archive": "moreau.json",
+      "question": "Did Odile sing professionally?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "m5"
+      },
+      "kind": "uncertain",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m5"
+      ],
+      "answerability": "uncertain",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "Did Odile sing professionally?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0053
+    },
+    {
+      "archive": "moreau.json",
+      "question": "How many sons did Odile have?",
+      "history": [],
+      "category": "direct",
+      "expected": "m6",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m6",
+        "m0"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How many sons did Odile have?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0044
+    },
+    {
+      "archive": "moreau.json",
+      "question": "When was Luc born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "m7",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m7"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Luc born?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0067
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What was Odile's career as a painter?",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m8",
+        "m1"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Odile's career as a painter?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0073
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What dessert did Odile bake on Sundays?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "m9",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What dessert did Odile bake on Sundays?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0064
+    },
+    {
+      "archive": "moreau.json",
+      "question": "When did Odile die?",
+      "history": [],
+      "category": "direct",
+      "expected": "m10",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m10"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Odile die?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0059
+    },
+    {
+      "archive": "moreau.json",
+      "question": "When did the bakery close?",
+      "history": [],
+      "category": "conflict",
+      "expected": {
+        "conflict": [
+          "m11"
+        ]
+      },
+      "kind": "conflict",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did the bakery close?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.006
+    },
+    {
+      "archive": "moreau.json",
+      "question": "When was Henri born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Henri born?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0057
+    },
+    {
+      "archive": "moreau.json",
+      "question": "Where was Luc born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Luc born?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0065
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What did Colette teach?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Colette teach?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0057
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What was Odile's favourite flower?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Odile's favourite flower?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0058
+    },
+    {
+      "archive": "moreau.json",
+      "question": "Did Odile ever visit America?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Odile ever visit America?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0061
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What did he become?",
+      "history": [
+        "When was Luc born?"
+      ],
+      "category": "followup",
+      "expected": "m7",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m7"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Luc become?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0064
+    },
+    {
+      "archive": "moreau.json",
+      "question": "When was she born?",
+      "history": [
+        "What job did Odile's sister have?"
+      ],
+      "category": "followup",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Odile's sister born?",
+      "mode": "grounded lexical",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0067
+    },
+    {
+      "archive": "obi.json",
+      "question": "Where was Chinwe born?",
+      "history": [],
+      "category": "direct",
+      "expected": "c0",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c0"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Chinwe born?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0053
+    },
+    {
+      "archive": "obi.json",
+      "question": "What languages did Chinwe speak?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "c0",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c0"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What languages did Chinwe speak?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0056
+    },
+    {
+      "archive": "obi.json",
+      "question": "What was Chinwe's job?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "c1",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c1"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Chinwe's job?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0058
+    },
+    {
+      "archive": "obi.json",
+      "question": "What did Chinwe design?",
+      "history": [],
+      "category": "direct",
+      "expected": "c1",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c1"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Chinwe design?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0056
+    },
+    {
+      "archive": "obi.json",
+      "question": "What subject did Emeka teach?",
+      "history": [],
+      "category": "relationship",
+      "expected": "c2",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c2"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What subject did Emeka teach?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0056
+    },
+    {
+      "archive": "obi.json",
+      "question": "Did Chinwe cook?",
+      "history": [],
+      "category": "negation",
+      "expected": "c3",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c3"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Chinwe cook?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0052
+    },
+    {
+      "archive": "obi.json",
+      "question": "When were the twins born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "c4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When were the twins born?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0054
+    },
+    {
+      "archive": "obi.json",
+      "question": "What does Obinna do?",
+      "history": [],
+      "category": "relationship",
+      "expected": "c5",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c5"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What does Obinna do?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0051
+    },
+    {
+      "archive": "obi.json",
+      "question": "Did Chinwe win any awards?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "c6"
+      },
+      "kind": "uncertain",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c6"
+      ],
+      "answerability": "uncertain",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "Did Chinwe win any awards?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0055
+    },
+    {
+      "archive": "obi.json",
+      "question": "What sport did Chinwe play?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "c7",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c7"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What sport did Chinwe play?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0062
+    },
+    {
+      "archive": "obi.json",
+      "question": "Where was Chinwe's mother born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "c8",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c8"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Chinwe's mother born?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0055
+    },
+    {
+      "archive": "obi.json",
+      "question": "Was Chinwe a senator?",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Was Chinwe a senator?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0049
+    },
+    {
+      "archive": "obi.json",
+      "question": "Who proposed, Chinwe or Emeka?",
+      "history": [],
+      "category": "direct",
+      "expected": "c10",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c10"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Who proposed, Chinwe or Emeka?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0052
+    },
+    {
+      "archive": "obi.json",
+      "question": "When was Emeka born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Emeka born?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0052
+    },
+    {
+      "archive": "obi.json",
+      "question": "Where was Adaeze born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Adaeze born?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0051
+    },
+    {
+      "archive": "obi.json",
+      "question": "What did Ngozi do for work?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Ngozi do for work?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0056
+    },
+    {
+      "archive": "obi.json",
+      "question": "What car did Chinwe drive?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What car did Chinwe drive?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0058
+    },
+    {
+      "archive": "obi.json",
+      "question": "Which university did Chinwe attend?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Which university did Chinwe attend?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0056
+    },
+    {
+      "archive": "obi.json",
+      "question": "And her husband's job?",
+      "history": [
+        "What was Chinwe's job?"
+      ],
+      "category": "followup",
+      "expected": "c2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Her husband's job?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0059
+    },
+    {
+      "archive": "obi.json",
+      "question": "What about Adaeze?",
+      "history": [
+        "What does Obinna do?"
+      ],
+      "category": "followup",
+      "expected": "c5",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c5",
+        "c4"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What does Adaeze do?",
+      "mode": "grounded lexical",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0053
+    }
+  ]
+}

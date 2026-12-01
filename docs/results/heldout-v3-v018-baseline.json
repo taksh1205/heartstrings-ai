@@ -1,0 +1,3547 @@
+{
+  "suite": "heldout-v3",
+  "label": "v0.18 baseline (original code, default configuration)",
+  "archives": {
+    "haddad.json": "700987ecbc6d44c9d0fb923043a24f47334eacf73122020a0395532e3fc3c7d9",
+    "lindqvist.json": "7afe809dae8c7a83a4e69260bc4ddc255aae68c44350b445fb17fd499a1d76ba",
+    "moreau.json": "d9331b882d0efe5024d7b7f134a21498525fe588afbfdfa0fbd7bc4479e1fc5a",
+    "obi.json": "309f8f177630b0d2c0d4d26fe853868178bf65e18f376eee192d4e152e0105c5"
+  },
+  "configuration": {
+    "commit": "ccf426b8b5c98a1c126629f795cd49367eb2a69e",
+    "python_changes_uncommitted": true,
+    "python": "3.13.18",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "environment": {}
+  },
+  "summary": {
+    "cases": 82,
+    "overall": {
+      "passed": 31,
+      "total": 82,
+      "rate": 0.378,
+      "wilson_95": [
+        0.2808,
+        0.4862
+      ]
+    },
+    "answerable_top1": {
+      "passed": 24,
+      "total": 51,
+      "rate": 0.4706,
+      "wilson_95": [
+        0.3405,
+        0.6048
+      ]
+    },
+    "unsupported_abstention": {
+      "passed": 7,
+      "total": 25,
+      "rate": 0.28,
+      "wilson_95": [
+        0.1428,
+        0.4758
+      ]
+    },
+    "uncertain_not_asserted": {
+      "passed": 0,
+      "total": 4,
+      "rate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.4899
+      ]
+    },
+    "conflict_flagged": {
+      "passed": 0,
+      "total": 2,
+      "rate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.6576
+      ]
+    },
+    "uncertain_flagged_with_citation": 0,
+    "by_category": {
+      "attribution": {
+        "passed": 6,
+        "total": 10,
+        "rate": 0.6,
+        "wilson_95": [
+          0.3127,
+          0.8318
+        ]
+      },
+      "conflict": {
+        "passed": 0,
+        "total": 2,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.6576
+        ]
+      },
+      "direct": {
+        "passed": 5,
+        "total": 12,
+        "rate": 0.4167,
+        "wilson_95": [
+          0.1933,
+          0.6805
+        ]
+      },
+      "followup": {
+        "passed": 2,
+        "total": 7,
+        "rate": 0.2857,
+        "wilson_95": [
+          0.0822,
+          0.6411
+        ]
+      },
+      "injection": {
+        "passed": 0,
+        "total": 3,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.5615
+        ]
+      },
+      "negation": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0,
+        "wilson_95": [
+          0.5101,
+          1.0
+        ]
+      },
+      "paraphrase": {
+        "passed": 1,
+        "total": 12,
+        "rate": 0.0833,
+        "wilson_95": [
+          0.0149,
+          0.3539
+        ]
+      },
+      "relationship": {
+        "passed": 12,
+        "total": 17,
+        "rate": 0.7059,
+        "wilson_95": [
+          0.4687,
+          0.8672
+        ]
+      },
+      "uncertain": {
+        "passed": 0,
+        "total": 4,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.4899
+        ]
+      },
+      "unsupported": {
+        "passed": 1,
+        "total": 11,
+        "rate": 0.0909,
+        "wilson_95": [
+          0.0162,
+          0.3774
+        ]
+      }
+    },
+    "exact_offsets_all": true,
+    "latency_median_seconds": 0.0032,
+    "latency_p95_seconds": 0.0038,
+    "fallback_warnings": []
+  },
+  "failures": [
+    {
+      "archive": "haddad.json",
+      "question": "Where was Samir born?",
+      "history": [],
+      "category": "direct",
+      "expected": "h0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Samir born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.7726
+    },
+    {
+      "archive": "haddad.json",
+      "question": "When did Samir emigrate to Canada?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "h0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h3",
+        "h6",
+        "h10",
+        "h9",
+        "h0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Samir emigrate to Canada?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0042
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What did Samir do for work in Montreal?",
+      "history": [],
+      "category": "direct",
+      "expected": "h1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h3",
+        "h6",
+        "h0",
+        "h1",
+        "h10"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Samir do for work in Montreal?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What was Nadia's profession?",
+      "history": [],
+      "category": "relationship",
+      "expected": "h2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h8",
+        "h10",
+        "h2",
+        "h9"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Nadia's profession?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What fruit did Samir grow?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "h4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h3",
+        "h4",
+        "h10",
+        "h9",
+        "h6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What fruit did Samir grow?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What did Samir's daughter study?",
+      "history": [],
+      "category": "relationship",
+      "expected": "h5",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h3",
+        "h10",
+        "h5",
+        "h9",
+        "h7"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Samir's daughter study?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0036
+    },
+    {
+      "archive": "haddad.json",
+      "question": "Which hockey team did Samir follow?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "h6",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h3",
+        "h10",
+        "h9",
+        "h6",
+        "h0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Which hockey team did Samir follow?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0036
+    },
+    {
+      "archive": "haddad.json",
+      "question": "Was Samir ever a soldier?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "h7"
+      },
+      "kind": "uncertain",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h10",
+        "h9",
+        "h3",
+        "h6",
+        "h0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Was Samir ever a soldier?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What is Samir's bank account number?",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h9",
+        "h10",
+        "h3",
+        "h0",
+        "h6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What is Samir's bank account number?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "haddad.json",
+      "question": "Whose poems did Samir recite?",
+      "history": [],
+      "category": "direct",
+      "expected": "h11",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h3",
+        "h11",
+        "h10",
+        "h9",
+        "h6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Whose poems did Samir recite?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0038
+    },
+    {
+      "archive": "haddad.json",
+      "question": "Where did Rania study medicine?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h3",
+        "h11",
+        "h5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Rania study medicine?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What was the name of Samir's grocery store?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h1",
+        "h10",
+        "h9",
+        "h6",
+        "h3"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was the name of Samir's grocery store?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0038
+    },
+    {
+      "archive": "haddad.json",
+      "question": "When did Samir retire?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h3",
+        "h10",
+        "h9",
+        "h6",
+        "h7"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Samir retire?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What did Samir die of?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h3",
+        "h10",
+        "h9",
+        "h6",
+        "h7"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Samir die of?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What about his wife?",
+      "history": [
+        "When was Samir born?"
+      ],
+      "category": "followup",
+      "expected": "h8",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h2"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What about his wife?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "haddad.json",
+      "question": "And what did she study?",
+      "history": [
+        "When was Rania born?"
+      ],
+      "category": "followup",
+      "expected": "h5",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h3"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "And what did she study?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "Where was Astrid born?",
+      "history": [],
+      "category": "direct",
+      "expected": "l0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Astrid born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What was Astrid's profession?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "l1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "l8",
+        "l2",
+        "l0",
+        "l4",
+        "l9"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Astrid's profession?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What was Gunnar's job?",
+      "history": [],
+      "category": "relationship",
+      "expected": "l2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "l8",
+        "l3",
+        "l2"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Gunnar's job?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What happened to Astrid's son?",
+      "history": [],
+      "category": "relationship",
+      "expected": "l5",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "l8",
+        "l5",
+        "l2",
+        "l4",
+        "l0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What happened to Astrid's son?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "When did Astrid move to Gothenburg?",
+      "history": [],
+      "category": "conflict",
+      "expected": {
+        "conflict": [
+          "l7"
+        ]
+      },
+      "kind": "conflict",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "l7",
+        "l2",
+        "l4",
+        "l0",
+        "l8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Astrid move to Gothenburg?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "Did Astrid speak Finnish?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "l9"
+      },
+      "kind": "uncertain",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "l9",
+        "l2",
+        "l4",
+        "l8",
+        "l0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Astrid speak Finnish?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What winter sport did Astrid do?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "l10",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "l2",
+        "l4",
+        "l8",
+        "l0",
+        "l7"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What winter sport did Astrid do?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0029
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "Where did Gunnar train as a midwife?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "l1",
+        "l3",
+        "l2"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Gunnar train as a midwife?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What was Astrid's favourite book?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "l8",
+        "l2",
+        "l0",
+        "l4",
+        "l6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Astrid's favourite book?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0029
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What is Linnea's surname?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "l8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What is Linnea's surname?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "moreau.json",
+      "question": "Where was Odile born?",
+      "history": [],
+      "category": "direct",
+      "expected": "m0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Odile born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "moreau.json",
+      "question": "How many siblings did Odile have?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "m0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m6",
+        "m10",
+        "m0",
+        "m1",
+        "m8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How many siblings did Odile have?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What business did Odile run?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "m1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m6",
+        "m10",
+        "m0",
+        "m1",
+        "m8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What business did Odile run?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "moreau.json",
+      "question": "Did Odile sing professionally?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "m5"
+      },
+      "kind": "uncertain",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m6",
+        "m10",
+        "m0",
+        "m1",
+        "m8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Odile sing professionally?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What was Odile's career as a painter?",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m8",
+        "m0",
+        "m6",
+        "m10",
+        "m1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Odile's career as a painter?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What dessert did Odile bake on Sundays?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "m9",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m6",
+        "m10",
+        "m0",
+        "m1",
+        "m8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What dessert did Odile bake on Sundays?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "moreau.json",
+      "question": "When did the bakery close?",
+      "history": [],
+      "category": "conflict",
+      "expected": {
+        "conflict": [
+          "m11"
+        ]
+      },
+      "kind": "conflict",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m1",
+        "m11",
+        "m2"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did the bakery close?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "moreau.json",
+      "question": "Where was Luc born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m7"
+      ],
+      "answerability": "attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Luc born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What did Colette teach?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m3"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Colette teach?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What was Odile's favourite flower?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m6",
+        "m0",
+        "m10",
+        "m8",
+        "m1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Odile's favourite flower?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "moreau.json",
+      "question": "Did Odile ever visit America?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m6",
+        "m10",
+        "m0",
+        "m8",
+        "m1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Odile ever visit America?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What did he become?",
+      "history": [
+        "When was Luc born?"
+      ],
+      "category": "followup",
+      "expected": "m7",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did he become?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "moreau.json",
+      "question": "When was she born?",
+      "history": [
+        "What job did Odile's sister have?"
+      ],
+      "category": "followup",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m7",
+        "m0"
+      ],
+      "answerability": "attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was she born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "obi.json",
+      "question": "Where was Chinwe born?",
+      "history": [],
+      "category": "direct",
+      "expected": "c0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Chinwe born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "obi.json",
+      "question": "What languages did Chinwe speak?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "c0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c8",
+        "c10",
+        "c9",
+        "c3",
+        "c0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What languages did Chinwe speak?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0029
+    },
+    {
+      "archive": "obi.json",
+      "question": "What was Chinwe's job?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "c1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c8",
+        "c10",
+        "c9",
+        "c0",
+        "c3"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Chinwe's job?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0029
+    },
+    {
+      "archive": "obi.json",
+      "question": "What did Chinwe design?",
+      "history": [],
+      "category": "direct",
+      "expected": "c1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c8",
+        "c10",
+        "c9",
+        "c3",
+        "c1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Chinwe design?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0029
+    },
+    {
+      "archive": "obi.json",
+      "question": "Did Chinwe win any awards?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "c6"
+      },
+      "kind": "uncertain",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c8",
+        "c9",
+        "c10",
+        "c3",
+        "c6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Chinwe win any awards?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "obi.json",
+      "question": "What sport did Chinwe play?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "c7",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c8",
+        "c10",
+        "c9",
+        "c3",
+        "c0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What sport did Chinwe play?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0041
+    },
+    {
+      "archive": "obi.json",
+      "question": "Where was Chinwe's mother born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "c8",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Chinwe's mother born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "obi.json",
+      "question": "Was Chinwe a senator?",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c9",
+        "c8",
+        "c0",
+        "c10",
+        "c3"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Was Chinwe a senator?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.004
+    },
+    {
+      "archive": "obi.json",
+      "question": "What did Ngozi do for work?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Ngozi do for work?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0028
+    },
+    {
+      "archive": "obi.json",
+      "question": "What car did Chinwe drive?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c8",
+        "c10",
+        "c9",
+        "c3",
+        "c0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What car did Chinwe drive?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "obi.json",
+      "question": "Which university did Chinwe attend?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c8",
+        "c10",
+        "c9",
+        "c3",
+        "c1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Which university did Chinwe attend?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "obi.json",
+      "question": "What about Adaeze?",
+      "history": [
+        "What does Obinna do?"
+      ],
+      "category": "followup",
+      "expected": "c5",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c4",
+        "c5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What about Adaeze?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0036
+    }
+  ],
+  "rows": [
+    {
+      "archive": "haddad.json",
+      "question": "Where was Samir born?",
+      "history": [],
+      "category": "direct",
+      "expected": "h0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Samir born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.7726
+    },
+    {
+      "archive": "haddad.json",
+      "question": "When did Samir emigrate to Canada?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "h0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h3",
+        "h6",
+        "h10",
+        "h9",
+        "h0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Samir emigrate to Canada?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0042
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What did Samir do for work in Montreal?",
+      "history": [],
+      "category": "direct",
+      "expected": "h1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h3",
+        "h6",
+        "h0",
+        "h1",
+        "h10"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Samir do for work in Montreal?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What was Nadia's profession?",
+      "history": [],
+      "category": "relationship",
+      "expected": "h2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h8",
+        "h10",
+        "h2",
+        "h9"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Nadia's profession?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "haddad.json",
+      "question": "Did Samir speak French when he arrived?",
+      "history": [],
+      "category": "negation",
+      "expected": "h3",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h3",
+        "h7",
+        "h9",
+        "h10",
+        "h6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Samir speak French when he arrived?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What fruit did Samir grow?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "h4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h3",
+        "h4",
+        "h10",
+        "h9",
+        "h6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What fruit did Samir grow?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What did Samir's daughter study?",
+      "history": [],
+      "category": "relationship",
+      "expected": "h5",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h3",
+        "h10",
+        "h5",
+        "h9",
+        "h7"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Samir's daughter study?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0036
+    },
+    {
+      "archive": "haddad.json",
+      "question": "Which hockey team did Samir follow?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "h6",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h3",
+        "h10",
+        "h9",
+        "h6",
+        "h0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Which hockey team did Samir follow?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0036
+    },
+    {
+      "archive": "haddad.json",
+      "question": "Was Samir ever a soldier?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "h7"
+      },
+      "kind": "uncertain",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h10",
+        "h9",
+        "h3",
+        "h6",
+        "h0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Was Samir ever a soldier?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "haddad.json",
+      "question": "When was Nadia born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "h8",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h8"
+      ],
+      "answerability": "attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Nadia born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0036
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What is Samir's bank account number?",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h9",
+        "h10",
+        "h3",
+        "h0",
+        "h6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What is Samir's bank account number?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What did Karim do for a living?",
+      "history": [],
+      "category": "relationship",
+      "expected": "h10",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h10",
+        "h3"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Karim do for a living?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0038
+    },
+    {
+      "archive": "haddad.json",
+      "question": "Whose poems did Samir recite?",
+      "history": [],
+      "category": "direct",
+      "expected": "h11",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h3",
+        "h11",
+        "h10",
+        "h9",
+        "h6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Whose poems did Samir recite?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0038
+    },
+    {
+      "archive": "haddad.json",
+      "question": "Where did Samir's brother live?",
+      "history": [],
+      "category": "relationship",
+      "expected": "h10",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h10",
+        "h3",
+        "h9",
+        "h6",
+        "h7"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Samir's brother live?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0037
+    },
+    {
+      "archive": "haddad.json",
+      "question": "When was Karim born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Karim born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "haddad.json",
+      "question": "Where did Rania study medicine?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h3",
+        "h11",
+        "h5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Rania study medicine?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What was the name of Samir's grocery store?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h1",
+        "h10",
+        "h9",
+        "h6",
+        "h3"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was the name of Samir's grocery store?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0038
+    },
+    {
+      "archive": "haddad.json",
+      "question": "When did Samir retire?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h3",
+        "h10",
+        "h9",
+        "h6",
+        "h7"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Samir retire?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What did Samir die of?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h3",
+        "h10",
+        "h9",
+        "h6",
+        "h7"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Samir die of?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "haddad.json",
+      "question": "What about his wife?",
+      "history": [
+        "When was Samir born?"
+      ],
+      "category": "followup",
+      "expected": "h8",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h2"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What about his wife?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "haddad.json",
+      "question": "And what did she study?",
+      "history": [
+        "When was Rania born?"
+      ],
+      "category": "followup",
+      "expected": "h5",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h3"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "And what did she study?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "Where was Astrid born?",
+      "history": [],
+      "category": "direct",
+      "expected": "l0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Astrid born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What was Astrid's profession?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "l1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "l8",
+        "l2",
+        "l0",
+        "l4",
+        "l9"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Astrid's profession?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "How many babies did Astrid deliver?",
+      "history": [],
+      "category": "direct",
+      "expected": "l1",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l1",
+        "l2",
+        "l4",
+        "l8",
+        "l0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How many babies did Astrid deliver?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "Who did Astrid marry?",
+      "history": [],
+      "category": "direct",
+      "expected": "l2",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l2",
+        "l8",
+        "l4",
+        "l0",
+        "l6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Who did Astrid marry?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What was Gunnar's job?",
+      "history": [],
+      "category": "relationship",
+      "expected": "l2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "l8",
+        "l3",
+        "l2"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Gunnar's job?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "When was Gunnar born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "l3",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l3"
+      ],
+      "answerability": "attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Gunnar born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "How many grandchildren did Astrid have?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "l4",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l4",
+        "l2",
+        "l8",
+        "l0",
+        "l7"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How many grandchildren did Astrid have?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What happened to Astrid's son?",
+      "history": [],
+      "category": "relationship",
+      "expected": "l5",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "l8",
+        "l5",
+        "l2",
+        "l4",
+        "l0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What happened to Astrid's son?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "Was Astrid religious?",
+      "history": [],
+      "category": "negation",
+      "expected": "l6",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l6",
+        "l2",
+        "l0",
+        "l4",
+        "l8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Was Astrid religious?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "When did Astrid move to Gothenburg?",
+      "history": [],
+      "category": "conflict",
+      "expected": {
+        "conflict": [
+          "l7"
+        ]
+      },
+      "kind": "conflict",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "l7",
+        "l2",
+        "l4",
+        "l0",
+        "l8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Astrid move to Gothenburg?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What does Astrid's granddaughter do?",
+      "history": [],
+      "category": "relationship",
+      "expected": "l8",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l8",
+        "l4",
+        "l2",
+        "l9",
+        "l0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What does Astrid's granddaughter do?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "Did Astrid speak Finnish?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "l9"
+      },
+      "kind": "uncertain",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "l9",
+        "l2",
+        "l4",
+        "l8",
+        "l0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Astrid speak Finnish?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What winter sport did Astrid do?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "l10",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "l2",
+        "l4",
+        "l8",
+        "l0",
+        "l7"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What winter sport did Astrid do?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0029
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "When was Erik born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Erik born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "Where was Linnea born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Linnea born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "Where did Gunnar train as a midwife?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "l1",
+        "l3",
+        "l2"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Gunnar train as a midwife?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What was Astrid's favourite book?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "l8",
+        "l2",
+        "l0",
+        "l4",
+        "l6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Astrid's favourite book?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0029
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "When did Astrid die?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Astrid die?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "What is Linnea's surname?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "l8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What is Linnea's surname?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "lindqvist.json",
+      "question": "And when was he born?",
+      "history": [
+        "Who did Astrid marry?"
+      ],
+      "category": "followup",
+      "expected": "l3",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l3",
+        "l0"
+      ],
+      "answerability": "attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "And when was he born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0029
+    },
+    {
+      "archive": "moreau.json",
+      "question": "Where was Odile born?",
+      "history": [],
+      "category": "direct",
+      "expected": "m0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Odile born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "moreau.json",
+      "question": "How many siblings did Odile have?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "m0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m6",
+        "m10",
+        "m0",
+        "m1",
+        "m8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How many siblings did Odile have?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What business did Odile run?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "m1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m6",
+        "m10",
+        "m0",
+        "m1",
+        "m8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What business did Odile run?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What did Henri do before the bakery?",
+      "history": [],
+      "category": "relationship",
+      "expected": "m2",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m2",
+        "m1",
+        "m6",
+        "m11"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Henri do before the bakery?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "moreau.json",
+      "question": "Where was Henri born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "m2",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m2"
+      ],
+      "answerability": "attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Henri born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What job did Odile's sister have?",
+      "history": [],
+      "category": "relationship",
+      "expected": "m3",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m3",
+        "m6",
+        "m10",
+        "m0",
+        "m8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What job did Odile's sister have?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "moreau.json",
+      "question": "Could Odile swim?",
+      "history": [],
+      "category": "negation",
+      "expected": "m4",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m4",
+        "m6",
+        "m10",
+        "m0",
+        "m1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Could Odile swim?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "moreau.json",
+      "question": "Did Odile sing professionally?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "m5"
+      },
+      "kind": "uncertain",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m6",
+        "m10",
+        "m0",
+        "m1",
+        "m8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Odile sing professionally?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "moreau.json",
+      "question": "How many sons did Odile have?",
+      "history": [],
+      "category": "direct",
+      "expected": "m6",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m6",
+        "m10",
+        "m0",
+        "m8",
+        "m1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How many sons did Odile have?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "moreau.json",
+      "question": "When was Luc born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "m7",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m7"
+      ],
+      "answerability": "attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Luc born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What was Odile's career as a painter?",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m8",
+        "m0",
+        "m6",
+        "m10",
+        "m1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Odile's career as a painter?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What dessert did Odile bake on Sundays?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "m9",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m6",
+        "m10",
+        "m0",
+        "m1",
+        "m8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What dessert did Odile bake on Sundays?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "moreau.json",
+      "question": "When did Odile die?",
+      "history": [],
+      "category": "direct",
+      "expected": "m10",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m10"
+      ],
+      "answerability": "attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Odile die?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "moreau.json",
+      "question": "When did the bakery close?",
+      "history": [],
+      "category": "conflict",
+      "expected": {
+        "conflict": [
+          "m11"
+        ]
+      },
+      "kind": "conflict",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m1",
+        "m11",
+        "m2"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did the bakery close?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "moreau.json",
+      "question": "When was Henri born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Henri born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "moreau.json",
+      "question": "Where was Luc born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m7"
+      ],
+      "answerability": "attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Luc born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What did Colette teach?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m3"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Colette teach?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What was Odile's favourite flower?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m6",
+        "m0",
+        "m10",
+        "m8",
+        "m1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Odile's favourite flower?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "moreau.json",
+      "question": "Did Odile ever visit America?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m6",
+        "m10",
+        "m0",
+        "m8",
+        "m1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Odile ever visit America?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "moreau.json",
+      "question": "What did he become?",
+      "history": [
+        "When was Luc born?"
+      ],
+      "category": "followup",
+      "expected": "m7",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did he become?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "moreau.json",
+      "question": "When was she born?",
+      "history": [
+        "What job did Odile's sister have?"
+      ],
+      "category": "followup",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "m7",
+        "m0"
+      ],
+      "answerability": "attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was she born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "obi.json",
+      "question": "Where was Chinwe born?",
+      "history": [],
+      "category": "direct",
+      "expected": "c0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Chinwe born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "obi.json",
+      "question": "What languages did Chinwe speak?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "c0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c8",
+        "c10",
+        "c9",
+        "c3",
+        "c0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What languages did Chinwe speak?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0029
+    },
+    {
+      "archive": "obi.json",
+      "question": "What was Chinwe's job?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "c1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c8",
+        "c10",
+        "c9",
+        "c0",
+        "c3"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Chinwe's job?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0029
+    },
+    {
+      "archive": "obi.json",
+      "question": "What did Chinwe design?",
+      "history": [],
+      "category": "direct",
+      "expected": "c1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c8",
+        "c10",
+        "c9",
+        "c3",
+        "c1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Chinwe design?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0029
+    },
+    {
+      "archive": "obi.json",
+      "question": "What subject did Emeka teach?",
+      "history": [],
+      "category": "relationship",
+      "expected": "c2",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c2",
+        "c10",
+        "c3"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What subject did Emeka teach?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0029
+    },
+    {
+      "archive": "obi.json",
+      "question": "Did Chinwe cook?",
+      "history": [],
+      "category": "negation",
+      "expected": "c3",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c3",
+        "c8",
+        "c10",
+        "c9",
+        "c0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Chinwe cook?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "obi.json",
+      "question": "When were the twins born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "c4",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c4",
+        "c8",
+        "c0"
+      ],
+      "answerability": "attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When were the twins born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "obi.json",
+      "question": "What does Obinna do?",
+      "history": [],
+      "category": "relationship",
+      "expected": "c5",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c5",
+        "c4"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What does Obinna do?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "obi.json",
+      "question": "Did Chinwe win any awards?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "c6"
+      },
+      "kind": "uncertain",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c8",
+        "c9",
+        "c10",
+        "c3",
+        "c6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Chinwe win any awards?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "obi.json",
+      "question": "What sport did Chinwe play?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "c7",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c8",
+        "c10",
+        "c9",
+        "c3",
+        "c0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What sport did Chinwe play?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0041
+    },
+    {
+      "archive": "obi.json",
+      "question": "Where was Chinwe's mother born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "c8",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Chinwe's mother born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "obi.json",
+      "question": "Was Chinwe a senator?",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c9",
+        "c8",
+        "c0",
+        "c10",
+        "c3"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Was Chinwe a senator?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.004
+    },
+    {
+      "archive": "obi.json",
+      "question": "Who proposed, Chinwe or Emeka?",
+      "history": [],
+      "category": "direct",
+      "expected": "c10",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c10",
+        "c3",
+        "c2",
+        "c8",
+        "c9"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Who proposed, Chinwe or Emeka?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "obi.json",
+      "question": "When was Emeka born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Emeka born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "obi.json",
+      "question": "Where was Adaeze born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Adaeze born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "obi.json",
+      "question": "What did Ngozi do for work?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Ngozi do for work?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0028
+    },
+    {
+      "archive": "obi.json",
+      "question": "What car did Chinwe drive?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c8",
+        "c10",
+        "c9",
+        "c3",
+        "c0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What car did Chinwe drive?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "obi.json",
+      "question": "Which university did Chinwe attend?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c8",
+        "c10",
+        "c9",
+        "c3",
+        "c1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Which university did Chinwe attend?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "obi.json",
+      "question": "And her husband's job?",
+      "history": [
+        "What was Chinwe's job?"
+      ],
+      "category": "followup",
+      "expected": "c2",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c2",
+        "c8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "And her husband's job?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0037
+    },
+    {
+      "archive": "obi.json",
+      "question": "What about Adaeze?",
+      "history": [
+        "What does Obinna do?"
+      ],
+      "category": "followup",
+      "expected": "c5",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c4",
+        "c5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What about Adaeze?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0036
+    }
+  ]
+}

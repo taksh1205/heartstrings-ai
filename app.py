@@ -25,6 +25,19 @@ async def privacy_headers(request, call_next):
 
 def db():
     return connect(DATA)
+
+def wait_for_database(attempts=30, delay=1.0):
+    """Container start-up: the database (and its DNS name) may not be ready yet."""
+    for attempt in range(attempts):
+        try:
+            with db() as c:
+                c.execute('SELECT 1').fetchone()
+            return
+        except Exception:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(delay)
+wait_for_database()
 with db() as c:
     c.executescript('''CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY,email TEXT UNIQUE,password TEXT); CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY,user_id TEXT REFERENCES users(id)); CREATE TABLE IF NOT EXISTS stories(id TEXT PRIMARY KEY,owner TEXT REFERENCES users(id),name TEXT,relation TEXT,public INTEGER DEFAULT 0); CREATE TABLE IF NOT EXISTS members(story TEXT REFERENCES stories(id),user_id TEXT REFERENCES users(id),PRIMARY KEY(story,user_id)); CREATE TABLE IF NOT EXISTS invites(token TEXT PRIMARY KEY,story TEXT REFERENCES stories(id)); CREATE TABLE IF NOT EXISTS memories(id TEXT PRIMARY KEY,story TEXT REFERENCES stories(id),author TEXT REFERENCES users(id),kind TEXT,body TEXT,approved INTEGER DEFAULT 0); CREATE TABLE IF NOT EXISTS media(id TEXT PRIMARY KEY,story TEXT REFERENCES stories(id),author TEXT REFERENCES users(id),name TEXT,mime TEXT,approved INTEGER DEFAULT 0);''')
 with db() as c:
