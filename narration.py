@@ -138,7 +138,48 @@ def title_words(narrator_relation):
     return {t for t, rel in TITLES.items() if rel == narrator_relation and t not in plain}
 
 
-MY_KIN = re.compile(rf"(?P<det>[Mm]y|[Oo]ur)\s+(?:(?:late|beloved|dear|own|younger|older|elder|eldest|youngest|"
+MY_KIN = re.compile(rf"\b(?P<det>[Mm]y|[Oo]ur)\s+(?:(?:late|beloved|dear|own|younger|older|elder|eldest|youngest|"
                     rf"only|little|big|maternal|paternal)\s+)*(?P<rel>{_KIN})\b(?:\s*,?\s+(?P<name>[A-Z][a-z][\w'-]*))?")
 TITLE_START = re.compile(rf"(?P<title>{_TITLE_ALT})(?:'s|’s)?\b(?:\s+(?P<name>[A-Z][a-z][\w'-]*))?", re.I)
 NARRATOR_SELF = re.compile(r"(?:I|we|We)\b(?!')")
+
+
+def resolve_for_models(text, archive):
+    """A copy of ``text`` with narrator references replaced by who they are, for model input only.
+
+    "Nani ran a sweet shop" -> "Kamala ran a sweet shop"; "My grandfather Ramesh worked ..." ->
+    "Kamala's husband Ramesh worked ...". Displayed quotations always use the original text.
+    """
+    subject = archive.subject[0] if archive.subject else None
+    if not subject or not archive.narrator:
+        return text
+    names = '|'.join(map(re.escape, archive.subject))
+
+    def my_kin(m):
+        kind, rel = compose(archive.narrator, m.group('rel'))
+        name = m.group('name')
+        tail = m.group(0)[len(m.group(0).rstrip()):]
+        if kind == 'subject' or (name and name in archive.subject):
+            return subject + (' ' if name and name not in archive.subject else '') + (
+                name if name and name not in archive.subject else '')
+        if kind == 'relation':
+            return f"{subject}'s {rel}" + (f" {name}" if name else '')
+        return m.group(0)
+    out = MY_KIN.sub(my_kin, text)
+    if archive.titles:
+        titles = '|'.join(map(re.escape, sorted(archive.titles, key=len, reverse=True)))
+        out = re.sub(rf"\b(?:{titles})(?=(?:'s|’s)?\b)(?:\s+(?:{names})\b)?",
+                     lambda m: subject if m.group(0)[0].isupper() else m.group(0), out, flags=re.I)
+
+    def other_title(m):
+        if not m.group('title')[0].isupper():
+            return m.group(0)
+        kind, rel = compose(archive.narrator, m.group('title'))
+        if kind == 'relation' and m.group('name'):
+            return f"{subject}'s {rel} {m.group('name')}"
+        return m.group(0)
+    out = re.sub(rf"\b(?P<title>{_TITLE_ALT})\s+(?P<name>[A-Z][a-z][\w'-]*)", other_title, out)
+    # A sentence that opens with the subject's pronoun is about the subject in a first-person archive.
+    pronoun = 'She' if archive.narrator in FEMALE_SUBJECT else 'He'
+    out = re.sub(rf"(^|(?<=[.!?]\s)){pronoun}\b", subject, out)
+    return out

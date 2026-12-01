@@ -252,6 +252,9 @@ def archive_people(docs, subject_name=None, relation=None):
             first = m.group(1)
             if first.casefold() in CAPITALIZED_NON_PERSON:
                 continue
+            if first.casefold() in narration.TITLES and m.group(2):
+                people[m.group(2)] += 1  # "Grandpa Hiroshi": a form of address, then the name
+                continue
             people[first] += 1
             if m.group(2) and m.group(2).casefold() not in CAPITALIZED_NON_PERSON:
                 surnames.add(m.group(2))

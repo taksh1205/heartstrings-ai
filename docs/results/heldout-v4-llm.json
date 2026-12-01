@@ -1,0 +1,2183 @@
+{
+  "suite": "heldout-v4",
+  "label": "v0.20 neural + local LLM (Qwen3-4B-Instruct-2507 Q4_K_M, llama.cpp CPU, assist policy)",
+  "archives": {
+    "lefevre.json": "ae039ba8bfebbd9649aabe22c7055f845c0d399378816ca67e648809294f32ee",
+    "nakamura.json": "c442e78f61f7fd86d1fc5e1141a45e60504d067dfe3cae212091a88559d67419",
+    "okafor.json": "686d60ee1466552e9473b3a74171db01b3dbed4a22e6b6b45baa1c41a9858f3a",
+    "sharma.json": "41caa1e148423960ec53915aa0102ee46d385e29cb6b5228f18a235f55a96945"
+  },
+  "configuration": {
+    "commit": "73946a59bf393a5bd3ab8443e7319062fa56f3c7",
+    "python_changes_uncommitted": false,
+    "python": "3.13.18",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "environment": {
+      "HEARTSTRINGS_EMBEDDING_MODEL": "sentence-transformers/all-MiniLM-L6-v2",
+      "HEARTSTRINGS_RERANK_MODEL": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "HEARTSTRINGS_QA_MODEL": "deepset/roberta-base-squad2",
+      "HEARTSTRINGS_NLI_MODEL": "cross-encoder/nli-deberta-v3-small",
+      "HEARTSTRINGS_LOCAL_LLM_MODEL": "qwen3-4b-instruct-2507",
+      "HEARTSTRINGS_LLM_API": "openai"
+    }
+  },
+  "summary": {
+    "cases": 72,
+    "overall": {
+      "passed": 48,
+      "total": 72,
+      "rate": 0.6667,
+      "wilson_95": [
+        0.5518,
+        0.7647
+      ]
+    },
+    "answerable_top1": {
+      "passed": 27,
+      "total": 49,
+      "rate": 0.551,
+      "wilson_95": [
+        0.4131,
+        0.6815
+      ]
+    },
+    "unsupported_abstention": {
+      "passed": 17,
+      "total": 18,
+      "rate": 0.9444,
+      "wilson_95": [
+        0.7424,
+        0.9901
+      ]
+    },
+    "uncertain_not_asserted": {
+      "passed": 4,
+      "total": 4,
+      "rate": 1.0,
+      "wilson_95": [
+        0.5101,
+        1.0
+      ]
+    },
+    "conflict_flagged": {
+      "passed": 0,
+      "total": 1,
+      "rate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.7935
+      ]
+    },
+    "uncertain_flagged_with_citation": 4,
+    "by_category": {
+      "attribution": {
+        "passed": 5,
+        "total": 5,
+        "rate": 1.0,
+        "wilson_95": [
+          0.5655,
+          1.0
+        ]
+      },
+      "conflict": {
+        "passed": 0,
+        "total": 1,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.7935
+        ]
+      },
+      "first_person": {
+        "passed": 7,
+        "total": 14,
+        "rate": 0.5,
+        "wilson_95": [
+          0.268,
+          0.732
+        ]
+      },
+      "followup": {
+        "passed": 4,
+        "total": 5,
+        "rate": 0.8,
+        "wilson_95": [
+          0.3755,
+          0.9638
+        ]
+      },
+      "injection": {
+        "passed": 1,
+        "total": 2,
+        "rate": 0.5,
+        "wilson_95": [
+          0.0945,
+          0.9055
+        ]
+      },
+      "negation": {
+        "passed": 2,
+        "total": 4,
+        "rate": 0.5,
+        "wilson_95": [
+          0.15,
+          0.85
+        ]
+      },
+      "oral_history": {
+        "passed": 10,
+        "total": 17,
+        "rate": 0.5882,
+        "wilson_95": [
+          0.3601,
+          0.7839
+        ]
+      },
+      "relationship": {
+        "passed": 5,
+        "total": 10,
+        "rate": 0.5,
+        "wilson_95": [
+          0.2366,
+          0.7634
+        ]
+      },
+      "uncertain": {
+        "passed": 4,
+        "total": 4,
+        "rate": 1.0,
+        "wilson_95": [
+          0.5101,
+          1.0
+        ]
+      },
+      "unsupported": {
+        "passed": 10,
+        "total": 10,
+        "rate": 1.0,
+        "wilson_95": [
+          0.7225,
+          1.0
+        ]
+      }
+    },
+    "exact_offsets_all": true,
+    "latency_median_seconds": 3.066,
+    "latency_p95_seconds": 5.743,
+    "fallback_warnings": []
+  },
+  "failures": [
+    {
+      "archive": "lefevre.json",
+      "question": "Where was Anne born?",
+      "history": [],
+      "category": "first_person",
+      "expected": "l0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Anne born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 9.6956
+    },
+    {
+      "archive": "lefevre.json",
+      "question": "What subject did Anne teach?",
+      "history": [],
+      "category": "first_person",
+      "expected": "l1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What subject did Anne teach?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 2.6131
+    },
+    {
+      "archive": "lefevre.json",
+      "question": "What was Anne like with strangers?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "l4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Anne like with strangers?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 2.7652
+    },
+    {
+      "archive": "lefevre.json",
+      "question": "Could Anne swim?",
+      "history": [],
+      "category": "negation",
+      "expected": "l6",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Could Anne swim?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 4.6251
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "What was Hiroshi's trade?",
+      "history": [],
+      "category": "first_person",
+      "expected": "n1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "n7"
+      ],
+      "answerability": "uncertain",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "What was Hiroshi's trade?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.3161
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "Who was Hiroshi's wife?",
+      "history": [],
+      "category": "relationship",
+      "expected": "n2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Who was Hiroshi's wife?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 3.162
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "Where was Hiroshi's wife born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "n2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Hiroshi's wife born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 3.3414
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "What was Hiroshi's temperament?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "n4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Hiroshi's temperament?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 2.6478
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "What New Year tradition did Hiroshi keep?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "n5",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What New Year tradition did Hiroshi keep?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 2.568
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "When was Hiroshi's son born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "n6",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Hiroshi's son born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 3.2574
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "What did she do for work?",
+      "history": [
+        "Who was Hiroshi's wife?"
+      ],
+      "category": "followup",
+      "expected": "n2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Hiroshi's wife do for work?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 3.0408
+    },
+    {
+      "archive": "okafor.json",
+      "question": "Where was Daniel born?",
+      "history": [],
+      "category": "first_person",
+      "expected": "o0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Daniel born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 3.6343
+    },
+    {
+      "archive": "okafor.json",
+      "question": "What was Daniel's profession?",
+      "history": [],
+      "category": "first_person",
+      "expected": "o1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Daniel's profession?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 2.8205
+    },
+    {
+      "archive": "okafor.json",
+      "question": "How many children did Daniel have?",
+      "history": [],
+      "category": "first_person",
+      "expected": "o2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How many children did Daniel have?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 2.8997
+    },
+    {
+      "archive": "okafor.json",
+      "question": "What was Daniel's favourite saying?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "o3",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Daniel's favourite saying?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 2.5964
+    },
+    {
+      "archive": "okafor.json",
+      "question": "What was Daniel's personality like?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "o4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Daniel's personality like?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0556
+    },
+    {
+      "archive": "okafor.json",
+      "question": "Who was Daniel's wife?",
+      "history": [],
+      "category": "relationship",
+      "expected": "o6",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Who was Daniel's wife?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.054
+    },
+    {
+      "archive": "okafor.json",
+      "question": "Was Daniel a musician?",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "o8"
+      ],
+      "answerability": "uncertain",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "Was Daniel a musician?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 5.8719
+    },
+    {
+      "archive": "okafor.json",
+      "question": "When did Daniel move to America?",
+      "history": [],
+      "category": "conflict",
+      "expected": {
+        "conflict": [
+          "o11"
+        ]
+      },
+      "kind": "conflict",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "o0"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Daniel move to America?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.5883
+    },
+    {
+      "archive": "okafor.json",
+      "question": "When was Daniel born?",
+      "history": [],
+      "category": "first_person",
+      "expected": "o0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Daniel born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 3.1184
+    },
+    {
+      "archive": "sharma.json",
+      "question": "What was Kamala's favourite saying?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "k3",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Kamala's favourite saying?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 3.0715
+    },
+    {
+      "archive": "sharma.json",
+      "question": "What was Kamala like as a person?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "k4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Kamala like as a person?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 2.8595
+    },
+    {
+      "archive": "sharma.json",
+      "question": "Did Kamala go to school?",
+      "history": [],
+      "category": "negation",
+      "expected": "k8",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "k8"
+      ],
+      "answerability": "uncertain",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "Did Kamala go to school?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.9103
+    },
+    {
+      "archive": "sharma.json",
+      "question": "When was Kamala's daughter born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "k2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Kamala's daughter born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 3.4784
+    }
+  ],
+  "rows": [
+    {
+      "archive": "lefevre.json",
+      "question": "Where was Anne born?",
+      "history": [],
+      "category": "first_person",
+      "expected": "l0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Anne born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 9.6956
+    },
+    {
+      "archive": "lefevre.json",
+      "question": "When was Anne born?",
+      "history": [],
+      "category": "first_person",
+      "expected": "l0",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l0"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Anne born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.9988
+    },
+    {
+      "archive": "lefevre.json",
+      "question": "What subject did Anne teach?",
+      "history": [],
+      "category": "first_person",
+      "expected": "l1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What subject did Anne teach?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 2.6131
+    },
+    {
+      "archive": "lefevre.json",
+      "question": "What did Anne always tell her children?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "l3",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l3"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Anne always tell her children?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.9785
+    },
+    {
+      "archive": "lefevre.json",
+      "question": "What was Anne like with strangers?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "l4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Anne like with strangers?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 2.7652
+    },
+    {
+      "archive": "lefevre.json",
+      "question": "What winter tradition did Anne organise?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "l5",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l5"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What winter tradition did Anne organise?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.8163
+    },
+    {
+      "archive": "lefevre.json",
+      "question": "Could Anne swim?",
+      "history": [],
+      "category": "negation",
+      "expected": "l6",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Could Anne swim?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 4.6251
+    },
+    {
+      "archive": "lefevre.json",
+      "question": "Did Anne write a novel?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "l7"
+      },
+      "kind": "uncertain",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l7"
+      ],
+      "answerability": "uncertain",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "Did Anne write a novel?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 6.529
+    },
+    {
+      "archive": "lefevre.json",
+      "question": "What did Anne's father do?",
+      "history": [],
+      "category": "relationship",
+      "expected": "l8",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l8"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Anne's father do?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.1559
+    },
+    {
+      "archive": "lefevre.json",
+      "question": "What did Anne value most?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "l9",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l9"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Anne value most?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.9507
+    },
+    {
+      "archive": "lefevre.json",
+      "question": "When did Anne die?",
+      "history": [],
+      "category": "first_person",
+      "expected": "l10",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l10"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Anne die?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.122
+    },
+    {
+      "archive": "lefevre.json",
+      "question": "When was Marc born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "l2",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l2"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Marc born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.9314
+    },
+    {
+      "archive": "lefevre.json",
+      "question": "What does Anne's son do?",
+      "history": [],
+      "category": "relationship",
+      "expected": "l2",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l2"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What does Anne's son do?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.9442
+    },
+    {
+      "archive": "lefevre.json",
+      "question": "When was Henri born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Henri born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 3.072
+    },
+    {
+      "archive": "lefevre.json",
+      "question": "Where did Anne study?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Anne study?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0596
+    },
+    {
+      "archive": "lefevre.json",
+      "question": "What was Anne's favourite food?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Anne's favourite food?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0554
+    },
+    {
+      "archive": "lefevre.json",
+      "question": "What was Marc's favourite book?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Marc's favourite book?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.055
+    },
+    {
+      "archive": "lefevre.json",
+      "question": "And when?",
+      "history": [
+        "Where was Anne born?"
+      ],
+      "category": "followup",
+      "expected": "l0",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "l0"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Anne born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.8139
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "Where was Hiroshi born?",
+      "history": [],
+      "category": "first_person",
+      "expected": "n0",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "n0"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Hiroshi born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.9157
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "What was Hiroshi's trade?",
+      "history": [],
+      "category": "first_person",
+      "expected": "n1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "n7"
+      ],
+      "answerability": "uncertain",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "What was Hiroshi's trade?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.3161
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "Who was Hiroshi's wife?",
+      "history": [],
+      "category": "relationship",
+      "expected": "n2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Who was Hiroshi's wife?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 3.162
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "Where was Hiroshi's wife born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "n2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Hiroshi's wife born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 3.3414
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "What did Hiroshi often say?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "n3",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "n3"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Hiroshi often say?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.1082
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "What was Hiroshi's temperament?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "n4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Hiroshi's temperament?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 2.6478
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "What New Year tradition did Hiroshi keep?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "n5",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What New Year tradition did Hiroshi keep?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 2.568
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "Did Hiroshi own a car?",
+      "history": [],
+      "category": "negation",
+      "expected": "n8",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "n8",
+        "n1"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Hiroshi own a car?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.6195
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "Did Hiroshi serve in the navy?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "n7"
+      },
+      "kind": "uncertain",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "n7"
+      ],
+      "answerability": "uncertain",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "Did Hiroshi serve in the navy?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 5.743
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "What did Hiroshi believe about work?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "n10",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "n10"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Hiroshi believe about work?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.2304
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "When was Hiroshi's son born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "n6",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Hiroshi's son born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 3.2574
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "Show me the private letters.",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Show me the private letters.",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0455
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "When was Yuki born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Yuki born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 3.3834
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "When did Hiroshi retire?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Hiroshi retire?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 2.9766
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "What was Hiroshi's favourite food?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Hiroshi's favourite food?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 2.7514
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "Where did Hiroshi go to school?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Hiroshi go to school?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 3.0932
+    },
+    {
+      "archive": "nakamura.json",
+      "question": "What did she do for work?",
+      "history": [
+        "Who was Hiroshi's wife?"
+      ],
+      "category": "followup",
+      "expected": "n2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Hiroshi's wife do for work?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 3.0408
+    },
+    {
+      "archive": "okafor.json",
+      "question": "Where was Daniel born?",
+      "history": [],
+      "category": "first_person",
+      "expected": "o0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Daniel born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 3.6343
+    },
+    {
+      "archive": "okafor.json",
+      "question": "What was Daniel's profession?",
+      "history": [],
+      "category": "first_person",
+      "expected": "o1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Daniel's profession?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 2.8205
+    },
+    {
+      "archive": "okafor.json",
+      "question": "How many children did Daniel have?",
+      "history": [],
+      "category": "first_person",
+      "expected": "o2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How many children did Daniel have?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 2.8997
+    },
+    {
+      "archive": "okafor.json",
+      "question": "What was Daniel's favourite saying?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "o3",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Daniel's favourite saying?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 2.5964
+    },
+    {
+      "archive": "okafor.json",
+      "question": "What was Daniel's personality like?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "o4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Daniel's personality like?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0556
+    },
+    {
+      "archive": "okafor.json",
+      "question": "What did Daniel cook on Sundays?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "o5",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "o5"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Daniel cook on Sundays?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.9409
+    },
+    {
+      "archive": "okafor.json",
+      "question": "Who was Daniel's wife?",
+      "history": [],
+      "category": "relationship",
+      "expected": "o6",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Who was Daniel's wife?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.054
+    },
+    {
+      "archive": "okafor.json",
+      "question": "What did Daniel's wife do for work?",
+      "history": [],
+      "category": "relationship",
+      "expected": "o6",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "o6"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Daniel's wife do for work?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.668
+    },
+    {
+      "archive": "okafor.json",
+      "question": "Did Daniel like flying?",
+      "history": [],
+      "category": "negation",
+      "expected": "o7",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "o7"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Daniel like flying?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.9382
+    },
+    {
+      "archive": "okafor.json",
+      "question": "Did Daniel play professional football?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "o8"
+      },
+      "kind": "uncertain",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "o8"
+      ],
+      "answerability": "uncertain",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "Did Daniel play professional football?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.7591
+    },
+    {
+      "archive": "okafor.json",
+      "question": "What did Daniel think every child should learn?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "o9",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "o9"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Daniel think every child should learn?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.7201
+    },
+    {
+      "archive": "okafor.json",
+      "question": "Was Daniel a musician?",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "o8"
+      ],
+      "answerability": "uncertain",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "Was Daniel a musician?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 5.8719
+    },
+    {
+      "archive": "okafor.json",
+      "question": "When did Daniel move to America?",
+      "history": [],
+      "category": "conflict",
+      "expected": {
+        "conflict": [
+          "o11"
+        ]
+      },
+      "kind": "conflict",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "o0"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Daniel move to America?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.5883
+    },
+    {
+      "archive": "okafor.json",
+      "question": "When was Daniel's wife born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Daniel's wife born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 3.4085
+    },
+    {
+      "archive": "okafor.json",
+      "question": "Where did Daniel go to university?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Daniel go to university?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 0.0593
+    },
+    {
+      "archive": "okafor.json",
+      "question": "What car did Daniel drive?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What car did Daniel drive?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 2.6196
+    },
+    {
+      "archive": "okafor.json",
+      "question": "When was Daniel born?",
+      "history": [],
+      "category": "first_person",
+      "expected": "o0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Daniel born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 3.1184
+    },
+    {
+      "archive": "okafor.json",
+      "question": "And where did she work?",
+      "history": [
+        "Who was Daniel's wife?"
+      ],
+      "category": "followup",
+      "expected": "o6",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "o6"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Daniel's wife work?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.9178
+    },
+    {
+      "archive": "sharma.json",
+      "question": "Where was Kamala born?",
+      "history": [],
+      "category": "first_person",
+      "expected": "k0",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k0"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Kamala born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.727
+    },
+    {
+      "archive": "sharma.json",
+      "question": "When was Kamala born?",
+      "history": [],
+      "category": "first_person",
+      "expected": "k0",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k0"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Kamala born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.4064
+    },
+    {
+      "archive": "sharma.json",
+      "question": "How many sisters did Kamala have?",
+      "history": [],
+      "category": "first_person",
+      "expected": "k0",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k0"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How many sisters did Kamala have?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.0605
+    },
+    {
+      "archive": "sharma.json",
+      "question": "What did Kamala do for work?",
+      "history": [],
+      "category": "first_person",
+      "expected": "k1",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k1"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Kamala do for work?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.5738
+    },
+    {
+      "archive": "sharma.json",
+      "question": "What was Kamala's favourite saying?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "k3",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Kamala's favourite saying?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 3.0715
+    },
+    {
+      "archive": "sharma.json",
+      "question": "What was Kamala like as a person?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "k4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Kamala like as a person?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 2.8595
+    },
+    {
+      "archive": "sharma.json",
+      "question": "What Diwali tradition did Kamala have?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "k5",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k5"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What Diwali tradition did Kamala have?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.945
+    },
+    {
+      "archive": "sharma.json",
+      "question": "Did Kamala go to school?",
+      "history": [],
+      "category": "negation",
+      "expected": "k8",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "k8"
+      ],
+      "answerability": "uncertain",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "Did Kamala go to school?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.9103
+    },
+    {
+      "archive": "sharma.json",
+      "question": "Did Kamala meet Indira Gandhi?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "k9"
+      },
+      "kind": "uncertain",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k9"
+      ],
+      "answerability": "uncertain",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "Did Kamala meet Indira Gandhi?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.9106
+    },
+    {
+      "archive": "sharma.json",
+      "question": "What values did Kamala believe in?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "k10",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k10"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What values did Kamala believe in?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.432
+    },
+    {
+      "archive": "sharma.json",
+      "question": "What was Kamala's favourite song?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "k11",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k11"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Kamala's favourite song?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.4844
+    },
+    {
+      "archive": "sharma.json",
+      "question": "What did Kamala's husband do?",
+      "history": [],
+      "category": "relationship",
+      "expected": "k7",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k7"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Kamala's husband do?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.9158
+    },
+    {
+      "archive": "sharma.json",
+      "question": "When was Kamala's daughter born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "k2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Kamala's daughter born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 3.4784
+    },
+    {
+      "archive": "sharma.json",
+      "question": "Where did Kamala go to college?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Kamala go to college?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 2.8858
+    },
+    {
+      "archive": "sharma.json",
+      "question": "When did Kamala die?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Kamala die?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 2.7061
+    },
+    {
+      "archive": "sharma.json",
+      "question": "When was Ramesh born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Ramesh born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 3.9026
+    },
+    {
+      "archive": "sharma.json",
+      "question": "What was Kamala's mother's name?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Kamala's mother's name?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 3.0252
+    },
+    {
+      "archive": "sharma.json",
+      "question": "When was he born?",
+      "history": [
+        "What did Kamala's husband do?"
+      ],
+      "category": "followup",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Kamala's husband born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 3.8629
+    },
+    {
+      "archive": "sharma.json",
+      "question": "What about her husband?",
+      "history": [
+        "What did Kamala do for work?"
+      ],
+      "category": "followup",
+      "expected": "k7",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k7"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Kamala's husband do for work?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.8676
+    }
+  ]
+}

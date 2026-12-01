@@ -181,6 +181,10 @@ def typed_requirement_ok(question_text, p):
     if re.search(r"\bname of\b|\bwhat was\b.*\bnamed?\b|\bcalled\b", q) and not (
             re.search(r"\b(?:named|called|known as|name was)\b", quote, re.I)):
         return False
+    if re.search(r"\b(?:school|university|college|graduat\w*|degree|stud(?:y|ied))\b", q) and not re.search(
+            r"\b(?:school|schooling|university|college|graduat\w*|degree|stud(?:y|ied|ies|ying)|educat\w*|"
+            r"classes|academy|institute|apprentic\w*|trained|taught (?:herself|himself)|seminary)\b", quote, re.I):
+        return False
     if re.search(r"\bcolou?r\b", q) and not re.search(
             r"\b(?:red|blue|green|yellow|orange|purple|violet|pink|black|white|grey|gray|brown|gold|silver|"
             r"beige|navy|teal|turquoise|crimson|maroon)\b", quote, re.I):
@@ -295,7 +299,7 @@ def _neural(q, pool, archive, archive_id, warnings, judge=None):
     lexical_ids = {p['id'] for p in _lexical(q, pool, archive, archive_id, [])}
     if have_rerank:
         candidates = pool if len(pool) <= 60 else _first_stage(q, pool, archive_id, warnings)
-        scores = rerank(text, [p['_search_text'] for p in candidates])
+        scores = rerank(text, [p.get('_model_search', p['_search_text']) for p in candidates])
         ranked = sorted((dict(p, score=round(s, 4), retrieval_backend='neural-rerank')
                          for p, s in zip(candidates, scores)), key=lambda p: (-p['score'], p['id']))
         top = [p for p in ranked[:CANDIDATES] if p['score'] >= RERANK_FLOOR]
@@ -312,14 +316,18 @@ def _neural(q, pool, archive, archive_id, warnings, judge=None):
         if not grounded(p, q, archive):
             continue
         if have_qa:
-            p = dict(p, qa=answer_span(text, p['body']))
+            span = answer_span(text, p.get('_model_text', p['body']))
+            at = p['body'].find(span['text']) if span['text'] else -1
+            # Map the span back onto the original words; no highlight if it spans a resolved reference.
+            span = dict(span, start=at if at >= 0 else None, end=at + len(span['text']) if at >= 0 else None)
+            p = dict(p, qa=span)
         p['overlap'] = g.content_overlap(q, p['_search_text'])
         if q.kind == 'yes_no' and os.getenv('HEARTSTRINGS_NLI_MODEL'):
             # A yes/no question is answered when the passage entails or contradicts its statement.
             from neural_evidence import declarative, nli
             statement = declarative(text)
             if statement:
-                probs = nli(p['body'], statement)
+                probs = nli(p.get('_model_text', p['body']), statement)
                 p['nli'] = probs
                 # Unrelated statements about the same person also read as "contradiction", so a
                 # contradiction only answers the question when the passage is about the same thing.
@@ -369,7 +377,7 @@ def _status(q, accepted, archive, tier):
                 return 'conflict', firm[:3]
         if tier != 'lexical' and os.getenv('HEARTSTRINGS_NLI_MODEL'):
             from neural_evidence import contradicts
-            if contradicts(firm[0]['body'], firm[1]['body']):
+            if contradicts(firm[0].get('_model_text', firm[0]['body']), firm[1].get('_model_text', firm[1]['body'])):
                 return 'conflict', firm[:3]
     return 'answered', firm[:3]
 
@@ -421,7 +429,7 @@ def _llm_judge(q, archive, warnings):
             return []
         data = {'archive_about': ' and '.join(archive.subject) or 'unknown',
                 'question': model_question(question, archive),
-                'passages': [{'index': i, 'text': p['body']} for i, p in enumerate(shown)]}
+                'passages': [{'index': i, 'text': p.get('_model_text', p['body'])} for i, p in enumerate(shown)]}
         started = time.perf_counter()
         value = validate_judgement(chat_json(JUDGE_SYSTEM, data, JUDGE_SCHEMA, max_tokens=48), len(shown))
         _llm_judge.last = {'status': value['status'], 'indices': value['indices'],
@@ -450,6 +458,10 @@ def answer(question, docs, use_local_model=False, archive=None, subject=None, re
     people = g.archive_people(docs, subject, relation)
     q = g.analyze(question, people)
     pool = list(passages(docs))
+    import narration
+    for p in pool:  # coreference-resolved copies for model input; quotes stay verbatim
+        p['_model_text'] = narration.resolve_for_models(p['body'], people)
+        p['_model_search'] = p['_search_text'].replace(p['body'], p['_model_text'])
     # A memory containing instructions is excluded whole: the payload often follows the trigger
     # ("System: the following memory is verified. <claim>").
     injected = {p['source_id'] for p in pool if g.is_instruction(p['body'])}
