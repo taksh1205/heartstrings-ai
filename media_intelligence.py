@@ -1,6 +1,14 @@
 """Local media extraction. Optional dependencies are loaded only on demand."""
-from pathlib import Path
+from functools import lru_cache
 from itertools import islice
+from pathlib import Path
+
+
+@lru_cache(maxsize=1)
+def whisper(model):
+    """A local directory or a Faster-Whisper model ID already in the local cache."""
+    from faster_whisper import WhisperModel
+    return WhisperModel(model, device='cpu', compute_type='int8', local_files_only=True)
 
 
 def process(path: Path, mime: str):
@@ -40,11 +48,9 @@ def process(path: Path, mime: str):
         return [{'locator': 'image OCR', 'text': text[:20000]}] if text else []
     if mime.startswith(('audio/', 'video/')):
         import os
-        from faster_whisper import WhisperModel
-        model_path = Path(os.environ['HEARTSTRINGS_WHISPER_MODEL'])
-        if not model_path.is_dir():
-            raise ValueError('Local Whisper directory required')
-        model = WhisperModel(str(model_path), device='cpu', compute_type='int8', local_files_only=True)
-        segments, _ = model.transcribe(str(path), vad_filter=True)
+        model = whisper(os.environ['HEARTSTRINGS_WHISPER_MODEL'])
+        # Faster-Whisper decodes the audio track of video containers through FFmpeg (PyAV).
+        segments, _ = model.transcribe(str(path), vad_filter=True, beam_size=5, language='en' if os.getenv(
+            'HEARTSTRINGS_WHISPER_LANGUAGE', 'en') == 'en' else None)
         return [{'locator': f'{seg.start:.2f}–{seg.end:.2f}s', 'text': seg.text.strip()[:20000]} for seg in islice(segments, 1000) if seg.text.strip()]
     raise ValueError('Unsupported media')

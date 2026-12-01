@@ -1,7 +1,7 @@
 """Small synthetic retrieval smoke benchmark; not a generalization claim."""
 import json,sys,time
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from retrieval import retrieve
 D=[{'id':'1','body':'Mira taught chemistry in Pune for twenty years.'},{'id':'2','body':'Mira grew orchids and roses in her garden.'},{'id':'3','body':'Mira moved to Seattle in 1998.'},{'id':'4','body':'Her favorite recipe was mango pickle.'}]
 Q=[('chemistry teacher','1'),('orchids','2'),('Seattle relocation','3'),('mango recipe','4'),('astronaut mission',None),('quantum computing',None)]

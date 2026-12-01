@@ -3,7 +3,7 @@ Not an independent external evaluation. Do not tune on these rows.
 """
 import sys, json, hashlib
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from memory_assistant import answer
 DOCS=[{'id':str(i),'body':s} for i,s in enumerate([
  'Leela was born in Mysuru in 1939.', 'She repaired sewing machines in a cooperative workshop.',

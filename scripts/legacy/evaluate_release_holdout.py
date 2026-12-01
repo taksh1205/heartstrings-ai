@@ -1,7 +1,7 @@
 """Frozen author-created release holdout; no ranking changes based on these results."""
 import hashlib,json,sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from memory_assistant import answer,evidence_for
 DOCS=[{'id':str(i),'body':text} for i,text in enumerate([
     'Hana maintained a greenhouse of heirloom tomatoes in Sapporo.',

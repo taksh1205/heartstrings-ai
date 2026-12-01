@@ -4,7 +4,9 @@
     python scripts/evaluate_suite.py --suite dev
 
 Suites:
-  heldout-v2  evaluations/heldout-v2/*.json, verified against SHA256SUMS (frozen)
+  heldout-v2  evaluations/heldout-v2/*.json, verified against SHA256SUMS (frozen; used for
+              development after its single v0.19 run)
+  heldout-v3  evaluations/heldout-v3/*.json, verified against SHA256SUMS (frozen)
   dev         evaluations/dev/*.json (tuning only)
   v018        the four v0.18 archives in evaluations/ (verified against SHA256SUMS)
 
@@ -28,6 +30,7 @@ sys.path.insert(0, str(ROOT))
 
 SUITES = {
     'heldout-v2': (ROOT / 'evaluations' / 'heldout-v2', True),
+    'heldout-v3': (ROOT / 'evaluations' / 'heldout-v3', True),
     'dev': (ROOT / 'evaluations' / 'dev', False),
     'v018': (ROOT / 'evaluations', True),
 }

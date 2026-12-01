@@ -1,7 +1,7 @@
 """Compare gates on a separate synthetic, developer-authored relation fixture."""
 import json,sys,hashlib
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from answerability import filter_evidence as old
 from evidence_gate import filter_evidence as new
 CASES=[

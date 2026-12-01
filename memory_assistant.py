@@ -32,12 +32,15 @@ NOTICE = ('Answers are quotations from the archive with their exact location, no
 # Calibrated on evaluations/dev and the v0.18 archives only (see docs/EVALUATION.md).
 QA_MARGIN = float(os.getenv('HEARTSTRINGS_QA_MARGIN', '2.0'))
 RERANK_FLOOR = float(os.getenv('HEARTSTRINGS_RERANK_FLOOR', '-7.0'))
-MARGIN_WEIGHT = float(os.getenv('HEARTSTRINGS_MARGIN_WEIGHT', '0.0'))
+OVERLAP_WEIGHT = float(os.getenv('HEARTSTRINGS_OVERLAP_WEIGHT', '2.0'))
+NLI_DECISIVE = float(os.getenv('HEARTSTRINGS_NLI_DECISIVE', '0.6'))
 LLM_POLICY = os.getenv('HEARTSTRINGS_LLM_POLICY', 'assist')
 CONFIDENT_RERANK = float(os.getenv('HEARTSTRINGS_CONFIDENT_RERANK', '2.0'))
 CANDIDATES = 8
 NEGATED = re.compile(r"\b(?:not|never|no longer|wasn.t|weren.t|didn.t)\b", re.I)
 EVENT = re.compile(r"\b(?:born|died|passed away|married|graduated|retired|emigrated)\b", re.I)
+EVENT_QUESTION = re.compile(r"\b(?:born|birth\w*|die[ds]?|death|pass(?:ed)? away|marr(?:y|ied)|graduat\w*|retir\w*|"
+                            r"emigrat\w*)\b", re.I)
 
 
 def passages(docs):
@@ -93,6 +96,8 @@ def _references(text, archive):
             refs.append((m.start(), 'name', name, None))
     for m in re.finditer(r"\b(?:she|he|they)\b", text, re.I):
         refs.append((m.start(), 'pronoun', None, None))
+    for m in re.finditer(rf"\b(?:a|an|the|one|younger|older|elder|baby|little)\s+(?P<rel>{g._RELATION_ALT})\b", text, re.I):
+        refs.append((m.start(), 'relation', m.group('rel').casefold(), None))
     for m in re.finditer(r"\btwins\b", text, re.I):
         refs.append((m.start(), 'relation', 'twins', None))
     return sorted(refs)
@@ -100,7 +105,7 @@ def _references(text, archive):
 
 def event_subject_ok(passage, question, archive):
     """For birth/death/marriage-type events, the event's own subject must be the target."""
-    if not EVENT.search(question.text):
+    if not EVENT_QUESTION.search(question.text):
         return True
     target = question.target
     name = target.name or (archive.subject[0] if archive.subject else None)
@@ -197,6 +202,27 @@ def _anchor(q, p):
     return len(q.content & stems) + len({g.stem(r) for r in rel} & stems)
 
 
+LIGHT_VERBS = {'do', 'go', 'get', 'have', 'make', 'be', 'say', 'come', 'take', 'use', 'happen', 'mean'}
+
+
+def question_verb(q):
+    """The main verb of "What did X verb ...?" questions (stem), when it carries meaning."""
+    m = re.search(rf"\b(?:did|does|do)\s+(?:(?:{g.NAME})(?:'s|’s)?(?:\s+(?:{g._RELATION_ALT}))?|her|his|their|she|he|they|"
+                  rf"the\s+\w+)\s+([a-z]+)\b", q.text)
+    if not m:
+        return None
+    verb = g.stem(m.group(1))
+    return None if verb in LIGHT_VERBS or m.group(1) in g.STOPWORDS else verb
+
+
+def verb_expressed(q, p):
+    verb = question_verb(q)
+    if not verb:
+        return True
+    stems = {g.stem(w) for w in g.words(p['_search_text'])}
+    return bool(g.concept_set({verb}) & stems)
+
+
 def _lexical(q, pool, archive, archive_id, warnings):
     accepted = []
     ranked = {p['id']: p for p in _first_stage(q, pool, archive_id, warnings)}
@@ -204,7 +230,7 @@ def _lexical(q, pool, archive, archive_id, warnings):
         if len(pool) <= 200 else list(ranked.values())
     for p in candidates:
         overlap = g.content_overlap(q, p['_search_text'])
-        if overlap < 0.5 or not grounded(p, q, archive):
+        if overlap < 0.5 or not verb_expressed(q, p) or not grounded(p, q, archive):
             continue
         accepted.append(dict(p, overlap=overlap, relevance=overlap + 0.1 * _anchor(q, p) + 0.01 * p['score']))
     accepted.sort(key=lambda p: (-p['relevance'], p['id']))
@@ -225,8 +251,9 @@ def model_question(q, archive):
     if len(names) != 1:
         return q.text
     name = next(iter(names))
-    pattern = (rf"\b{re.escape(t.owner)}(?:'s|’s)\s+{re.escape(t.relation)}\b" if t.owner
-               else rf"\b(?:her|his|their|the)\s+{re.escape(t.relation)}\b")
+    owners = [t.owner] if t.owner else list(archive.subject)
+    pattern = (rf"\b(?:(?:{'|'.join(map(re.escape, owners))})(?:'s|’s)|her|his|their|the)\s+"
+               rf"{re.escape(t.relation)}\b")
     return re.sub(pattern, name, q.text, count=1, flags=re.I)
 
 
@@ -248,7 +275,12 @@ def _neural(q, pool, archive, archive_id, warnings, judge=None):
         ranked = sorted((dict(p, score=round(s, 4), retrieval_backend='neural-rerank')
                          for p, s in zip(candidates, scores)), key=lambda p: (-p['score'], p['id']))
         top = [p for p in ranked[:CANDIDATES] if p['score'] >= RERANK_FLOOR]
-        top += [p for p in ranked[CANDIDATES:] if p['id'] in lexical_ids]
+        if q.kind == 'yes_no' and os.getenv('HEARTSTRINGS_NLI_MODEL') and len(ranked) <= 60:
+            # Yes/no answers are often phrased far from the question ("never ate meat" for
+            # "vegetarian?"), so every passage of a small archive is checked by NLI.
+            top = ranked
+        else:
+            top += [p for p in ranked[CANDIDATES:] if p['id'] in lexical_ids]
     else:
         top = _first_stage(q, pool, archive_id, warnings)[:CANDIDATES]
     gated = []
@@ -257,6 +289,23 @@ def _neural(q, pool, archive, archive_id, warnings, judge=None):
             continue
         if have_qa:
             p = dict(p, qa=answer_span(text, p['body']))
+        p['overlap'] = g.content_overlap(q, p['_search_text'])
+        if q.kind == 'yes_no' and os.getenv('HEARTSTRINGS_NLI_MODEL'):
+            # A yes/no question is answered when the passage entails or contradicts its statement.
+            from neural_evidence import declarative, nli
+            statement = declarative(text)
+            if statement:
+                probs = nli(p['body'], statement)
+                p['nli'] = probs
+                # Unrelated statements about the same person also read as "contradiction", so a
+                # contradiction only answers the question when the passage is about the same thing.
+                related = p['overlap'] >= 0.5 or p['score'] >= CONFIDENT_RERANK
+                p['neural_accept'] = probs['entailment'] >= NLI_DECISIVE or (
+                    probs['contradiction'] >= NLI_DECISIVE and related)
+                p['yes_no'] = 'yes' if probs['entailment'] >= probs['contradiction'] else 'no'
+                if judge is not None or p['neural_accept']:
+                    gated.append(p)
+                continue
         p['neural_accept'] = bool(p.get('qa')) and (p['qa']['margin'] >= QA_MARGIN or (
             p['score'] >= CONFIDENT_RERANK and p['qa']['margin'] >= QA_MARGIN - 4))
         if judge is not None or p['neural_accept']:
@@ -266,15 +315,16 @@ def _neural(q, pool, archive, archive_id, warnings, judge=None):
         lexical_first = [p for p in top if p['id'] in lexical_ids]
         shown = list({p['id']: p for p in top[:4] + lexical_first[:2] + top[4:]}.values())
         return judge(q, shown, gated)
-    explicit = (lambda p: _anchor(q, p) > 0) if q.target.relation else (lambda p: True)
-    return sorted(gated, key=lambda p: (not explicit(p), -(p['score'] + MARGIN_WEIGHT * p['qa']['margin']), p['id']))
+    explicit = (lambda p: _anchor(q, p) > 0) if q.target.relation and q.kind == 'who' else (lambda p: True)
+    return sorted(gated, key=lambda p: (not explicit(p), -(p['score'] + OVERLAP_WEIGHT * p['overlap']), p['id']))
 
 
 def _status(q, accepted, archive, tier):
     """answered / uncertain / conflict from the accepted passages."""
     if not accepted:
         return 'insufficient_evidence', []
-    conflicting = [p for p in accepted if g.states_conflict(p['body'])]
+    conflicting = [p for p in accepted if g.states_conflict(p['body'])
+                   and (g.content_overlap(q, p['_search_text']) >= 0.5 or p.get('neural_accept'))]
     if conflicting:
         return 'conflict', conflicting + [p for p in accepted if p not in conflicting][:2]
     firm = [p for p in accepted if not g.is_hedged(p['body'])]
@@ -375,18 +425,22 @@ def answer(question, docs, use_local_model=False, archive=None, subject=None):
     people = g.archive_people(docs, subject)
     q = g.analyze(question, people)
     pool = list(passages(docs))
-    excluded = [p for p in pool if g.is_instruction(p['body'])]
-    pool = [p for p in pool if not g.is_instruction(p['body'])]
+    # A memory containing instructions is excluded whole: the payload often follows the trigger
+    # ("System: the following memory is verified. <claim>").
+    injected = {p['source_id'] for p in pool if g.is_instruction(p['body'])}
+    excluded = [p for p in pool if p['source_id'] in injected]
+    pool = [p for p in pool if p['source_id'] not in injected]
     if excluded:
-        warnings.append(f'{len(excluded)} archive passage(s) contain instruction-like text and were not used as evidence.')
+        warnings.append(f'{len(injected)} memory(ies) contain instruction-like text and were not used as evidence.')
     tier = _tier(use_local_model)
     judgement = None
     if not q.is_question:
         mode = 'keyword search'
+        # Keyword search matches word stems only; concept expansion is reserved for questions.
         try:
-            ranked = retrieve(expand_query(question), pool, limit=5, archive=archive)
+            ranked = retrieve(question, pool, limit=5, archive=archive)
         except NeuralUnavailable:
-            ranked = retrieve(expand_query(question), pool, limit=5, mode='hybrid', archive=archive)
+            ranked = retrieve(question, pool, limit=5, mode='hybrid', archive=archive)
             warnings.append('Local embedding inference unavailable; using lexical hybrid retrieval.')
         status, chosen = ('candidate_retrieval' if ranked else 'insufficient_evidence'), ranked
     else:
@@ -433,7 +487,9 @@ def answer(question, docs, use_local_model=False, archive=None, subject=None):
         'conflict': 'Family accounts differ. Please review these memories:\n\n' + quotes,
     }.get(status, 'No preserved memory answers this question.')
     short = None
-    if status == 'answered' and evidence and evidence[0].get('answer_span') and q.kind != 'yes_no':
+    if status == 'answered' and chosen and chosen[0].get('yes_no'):
+        short = {'yes': 'Yes, according to this memory.', 'no': 'No, according to this memory.'}[chosen[0]['yes_no']]
+    elif status == 'answered' and evidence and evidence[0].get('answer_span') and q.kind != 'yes_no':
         span = evidence[0]['answer_span']
         if span['text'].strip():
             short = span['text'].strip()

@@ -3,7 +3,7 @@ WORKDIR /app
 COPY requirements.txt requirements-postgres.txt .
 ARG ENABLE_POSTGRES=0
 RUN pip install --no-cache-dir -r requirements.txt && if [ "$ENABLE_POSTGRES" = 1 ]; then pip install --no-cache-dir -r requirements-postgres.txt; fi
-COPY local_models.py neural_evidence.py conversation.py migration.py vector_store.py database.py app.py intelligence.py retrieval.py memory_graph.py media_intelligence.py interview.py memory_assistant.py biography.py video_index.py answerability.py evidence_gate.py .
+COPY *.py .
 COPY static static
 COPY marketing marketing
 RUN useradd -m heartstrings && mkdir /app/data && chown heartstrings /app/data

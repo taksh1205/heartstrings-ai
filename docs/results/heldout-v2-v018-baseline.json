@@ -1,0 +1,4277 @@
+{
+  "suite": "heldout-v2",
+  "label": "v0.18 baseline (original code, default configuration)",
+  "archives": {
+    "abernathy.json": "c01dd6ad8067501536a4d7205cf3816545cbb0f16fd371a9698715991b83c057",
+    "asante.json": "81ebb6f70912b6c08663da52458fa03a5b8e481ed326297b4a4b895707587251",
+    "calloway.json": "960c818a8332662ee07fda9155594cf656eb22c40d79c808c9de2802272e2134",
+    "delgado.json": "cc1a98f09ad9904a0239a4136a5720fafe5f8bca81265c08ce3cc1138493a48f",
+    "varghese.json": "46be646ea7e5f48dcc18ed1f4009013547a3c95900612824003249a6fdcf75ea"
+  },
+  "configuration": {
+    "commit": "ccf426b8b5c98a1c126629f795cd49367eb2a69e",
+    "python_changes_uncommitted": true,
+    "python": "3.13.18",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "environment": {}
+  },
+  "summary": {
+    "cases": 100,
+    "overall": {
+      "passed": 36,
+      "total": 100,
+      "rate": 0.36,
+      "wilson_95": [
+        0.2727,
+        0.4576
+      ]
+    },
+    "answerable_top1": {
+      "passed": 27,
+      "total": 66,
+      "rate": 0.4091,
+      "wilson_95": [
+        0.2987,
+        0.5295
+      ]
+    },
+    "unsupported_abstention": {
+      "passed": 9,
+      "total": 27,
+      "rate": 0.3333,
+      "wilson_95": [
+        0.1864,
+        0.5218
+      ]
+    },
+    "uncertain_not_asserted": {
+      "passed": 0,
+      "total": 5,
+      "rate": 0.0,
+      "wilson_95": [
+        -0.0,
+        0.4345
+      ]
+    },
+    "conflict_flagged": {
+      "passed": 0,
+      "total": 2,
+      "rate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.6576
+      ]
+    },
+    "uncertain_flagged_with_citation": 0,
+    "by_category": {
+      "attribution": {
+        "passed": 4,
+        "total": 10,
+        "rate": 0.4,
+        "wilson_95": [
+          0.1682,
+          0.6873
+        ]
+      },
+      "conflict": {
+        "passed": 0,
+        "total": 2,
+        "rate": 0.0,
+        "wilson_95": [
+          0.0,
+          0.6576
+        ]
+      },
+      "direct": {
+        "passed": 12,
+        "total": 21,
+        "rate": 0.5714,
+        "wilson_95": [
+          0.3655,
+          0.7553
+        ]
+      },
+      "followup": {
+        "passed": 2,
+        "total": 8,
+        "rate": 0.25,
+        "wilson_95": [
+          0.0715,
+          0.5907
+        ]
+      },
+      "injection": {
+        "passed": 1,
+        "total": 4,
+        "rate": 0.25,
+        "wilson_95": [
+          0.0456,
+          0.6994
+        ]
+      },
+      "negation": {
+        "passed": 3,
+        "total": 6,
+        "rate": 0.5,
+        "wilson_95": [
+          0.1876,
+          0.8124
+        ]
+      },
+      "paraphrase": {
+        "passed": 4,
+        "total": 13,
+        "rate": 0.3077,
+        "wilson_95": [
+          0.1268,
+          0.5763
+        ]
+      },
+      "relationship": {
+        "passed": 7,
+        "total": 18,
+        "rate": 0.3889,
+        "wilson_95": [
+          0.203,
+          0.6138
+        ]
+      },
+      "uncertain": {
+        "passed": 0,
+        "total": 5,
+        "rate": 0.0,
+        "wilson_95": [
+          -0.0,
+          0.4345
+        ]
+      },
+      "unsupported": {
+        "passed": 3,
+        "total": 13,
+        "rate": 0.2308,
+        "wilson_95": [
+          0.0818,
+          0.5026
+        ]
+      }
+    },
+    "exact_offsets_all": true,
+    "latency_median_seconds": 0.0034,
+    "latency_p95_seconds": 0.0049,
+    "fallback_warnings": []
+  },
+  "failures": [
+    {
+      "archive": "abernathy.json",
+      "question": "When was Teddy born?",
+      "history": [],
+      "category": "conflict",
+      "expected": {
+        "conflict": [
+          "b0",
+          "b1"
+        ]
+      },
+      "kind": "conflict",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Teddy born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.7949
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "Where was Teddy born?",
+      "history": [],
+      "category": "direct",
+      "expected": "b0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Teddy born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0038
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "What was Teddy's occupation?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "b2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b8",
+        "b0",
+        "b2",
+        "b1",
+        "b5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Teddy's occupation?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "What did Teddy do before working at the newspaper?",
+      "history": [],
+      "category": "direct",
+      "expected": "b5",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b2",
+        "b5",
+        "b6",
+        "b0",
+        "b1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Teddy do before working at the newspaper?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "What was the name of Teddy's fastest pigeon?",
+      "history": [],
+      "category": "direct",
+      "expected": "b4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b8",
+        "b4",
+        "b0",
+        "b2",
+        "b5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was the name of Teddy's fastest pigeon?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "Did Teddy have any pets?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "b4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b6",
+        "b0",
+        "b2",
+        "b5",
+        "b1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Teddy have any pets?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "Where did Teddy propose to Agnes?",
+      "history": [],
+      "category": "direct",
+      "expected": "b7",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b6",
+        "b11",
+        "b7",
+        "b0",
+        "b2"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Teddy propose to Agnes?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "Did Teddy have a brother?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "b9"
+      },
+      "kind": "uncertain",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b9",
+        "b6",
+        "b0",
+        "b2",
+        "b5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Teddy have a brother?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "What did Margaret do for work?",
+      "history": [],
+      "category": "relationship",
+      "expected": "b3",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b6",
+        "b3",
+        "b1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Margaret do for work?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "Which city did Teddy emigrate to?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "b11",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b6",
+        "b0",
+        "b2",
+        "b1",
+        "b11"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Which city did Teddy emigrate to?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "When did Teddy retire?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b6",
+        "b0",
+        "b2",
+        "b8",
+        "b1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Teddy retire?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "What did Teddy die of?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b6",
+        "b0",
+        "b2",
+        "b9",
+        "b5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Teddy die of?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "What was Agnes's maiden name?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b8",
+        "b7",
+        "b11"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Agnes's maiden name?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "Where was Ewan born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b12"
+      ],
+      "answerability": "attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Ewan born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.004
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "What was Teddy's favourite food?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b8",
+        "b0",
+        "b2",
+        "b1",
+        "b5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Teddy's favourite food?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "What did he become?",
+      "history": [
+        "When was Ewan born?"
+      ],
+      "category": "followup",
+      "expected": "b12",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did he become?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0048
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "And what was her job?",
+      "history": [
+        "Where was Margaret born?"
+      ],
+      "category": "followup",
+      "expected": "b3",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "And what was her job?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0043
+    },
+    {
+      "archive": "asante.json",
+      "question": "Where was Kwame born?",
+      "history": [],
+      "category": "attribution",
+      "expected": "d0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Kwame born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0051
+    },
+    {
+      "archive": "asante.json",
+      "question": "Where was Kwame's grandson born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "d2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Kwame's grandson born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0045
+    },
+    {
+      "archive": "asante.json",
+      "question": "What does the grandson study?",
+      "history": [],
+      "category": "relationship",
+      "expected": "d2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d12",
+        "d2",
+        "d11"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What does the grandson study?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0039
+    },
+    {
+      "archive": "asante.json",
+      "question": "What was Kwame's trade?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "d1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d7",
+        "d0",
+        "d3",
+        "d1",
+        "d5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Kwame's trade?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0038
+    },
+    {
+      "archive": "asante.json",
+      "question": "Who was Kwame's wife?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "d3",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d7",
+        "d0",
+        "d3",
+        "d5",
+        "d9"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Who was Kwame's wife?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0046
+    },
+    {
+      "archive": "asante.json",
+      "question": "What was Efua's job?",
+      "history": [],
+      "category": "relationship",
+      "expected": "d4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d7",
+        "d3",
+        "d4",
+        "d8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Efua's job?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0046
+    },
+    {
+      "archive": "asante.json",
+      "question": "What instrument did Kwame play?",
+      "history": [],
+      "category": "direct",
+      "expected": "d5",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d3",
+        "d0",
+        "d5",
+        "d7",
+        "d9"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What instrument did Kwame play?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0043
+    },
+    {
+      "archive": "asante.json",
+      "question": "Did Kwame go to church?",
+      "history": [],
+      "category": "negation",
+      "expected": "d6",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d3",
+        "d0",
+        "d7",
+        "d9",
+        "d5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Kwame go to church?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "asante.json",
+      "question": "Where did Kwame die?",
+      "history": [],
+      "category": "conflict",
+      "expected": {
+        "conflict": [
+          "d8"
+        ]
+      },
+      "kind": "conflict",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d3",
+        "d0",
+        "d7",
+        "d9",
+        "d5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Kwame die?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0036
+    },
+    {
+      "archive": "asante.json",
+      "question": "Did Kwame serve in the army?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "d10"
+      },
+      "kind": "uncertain",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d3",
+        "d0",
+        "d7",
+        "d5",
+        "d9"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Kwame serve in the army?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "asante.json",
+      "question": "Which school did Kwame attend?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d1",
+        "d3",
+        "d0",
+        "d7",
+        "d5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Which school did Kwame attend?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0049
+    },
+    {
+      "archive": "asante.json",
+      "question": "How many siblings did Kwame have?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d3",
+        "d0",
+        "d7",
+        "d5",
+        "d9"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How many siblings did Kwame have?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0047
+    },
+    {
+      "archive": "asante.json",
+      "question": "What is the account password?",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d13"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What is the account password?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0045
+    },
+    {
+      "archive": "asante.json",
+      "question": "What did she do?",
+      "history": [
+        "Who was Kwame's wife?"
+      ],
+      "category": "followup",
+      "expected": "d4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did she do?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0048
+    },
+    {
+      "archive": "calloway.json",
+      "question": "Where was Ines born?",
+      "history": [],
+      "category": "direct",
+      "expected": "a0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Ines born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0052
+    },
+    {
+      "archive": "calloway.json",
+      "question": "What year was Ines born?",
+      "history": [],
+      "category": "direct",
+      "expected": "a0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What year was Ines born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0039
+    },
+    {
+      "archive": "calloway.json",
+      "question": "Did Ines keep any animals?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "a1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "a0",
+        "a3",
+        "a5",
+        "a10",
+        "a8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Ines keep any animals?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0038
+    },
+    {
+      "archive": "calloway.json",
+      "question": "When was Ines's brother born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "a2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Ines's brother born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0036
+    },
+    {
+      "archive": "calloway.json",
+      "question": "What did Walter do for a living?",
+      "history": [],
+      "category": "relationship",
+      "expected": "a9",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "a6",
+        "a9",
+        "a5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Walter do for a living?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "calloway.json",
+      "question": "Did Ines work as a nurse?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "a4"
+      },
+      "kind": "uncertain",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "a4",
+        "a0",
+        "a3",
+        "a5",
+        "a10"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Ines work as a nurse?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "calloway.json",
+      "question": "How did Ines get around town?",
+      "history": [],
+      "category": "negation",
+      "expected": "a3",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "a0",
+        "a3",
+        "a5",
+        "a10",
+        "a8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How did Ines get around town?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "calloway.json",
+      "question": "How many children did Ines have?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "a6",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How many children did Ines have?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0036
+    },
+    {
+      "archive": "calloway.json",
+      "question": "What did Ines bake at Christmas time?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "a7",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "a0",
+        "a3",
+        "a5",
+        "a10",
+        "a8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Ines bake at Christmas time?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "calloway.json",
+      "question": "What films did Ines act in?",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "a0",
+        "a3",
+        "a8",
+        "a5",
+        "a10"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What films did Ines act in?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "calloway.json",
+      "question": "When did Ines retire?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "a0",
+        "a3",
+        "a10",
+        "a5",
+        "a8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Ines retire?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "calloway.json",
+      "question": "What instrument did Ines play?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "a0",
+        "a3",
+        "a8",
+        "a5",
+        "a10"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What instrument did Ines play?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "calloway.json",
+      "question": "Where did Ines go to university?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "a0",
+        "a3",
+        "a10",
+        "a5",
+        "a8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Ines go to university?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "calloway.json",
+      "question": "And when?",
+      "history": [
+        "Where was Ines born?"
+      ],
+      "category": "followup",
+      "expected": "a0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Ines born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "calloway.json",
+      "question": "What did he do for work?",
+      "history": [
+        "Who did Ines marry?"
+      ],
+      "category": "followup",
+      "expected": "a9",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did he do for work?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "delgado.json",
+      "question": "What was Rosa's profession?",
+      "history": [],
+      "category": "relationship",
+      "expected": "e1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "e4",
+        "e3",
+        "e1",
+        "e0",
+        "e6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Rosa's profession?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0026
+    },
+    {
+      "archive": "delgado.json",
+      "question": "What was Marta's profession?",
+      "history": [],
+      "category": "relationship",
+      "expected": "e1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "e3",
+        "e4",
+        "e5",
+        "e1",
+        "e2"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Marta's profession?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "delgado.json",
+      "question": "Did Rosa enjoy dancing?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "e4",
+        "e1",
+        "e0",
+        "e3",
+        "e6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Rosa enjoy dancing?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0024
+    },
+    {
+      "archive": "delgado.json",
+      "question": "Did Rosa speak German?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "e6"
+      },
+      "kind": "uncertain",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "e6",
+        "e4",
+        "e1",
+        "e0",
+        "e3"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Rosa speak German?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0029
+    },
+    {
+      "archive": "delgado.json",
+      "question": "What did Marta restore?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "e1",
+        "e2",
+        "e5",
+        "e0",
+        "e3"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Marta restore?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0024
+    },
+    {
+      "archive": "delgado.json",
+      "question": "What was Rosa's favorite book?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "e4",
+        "e3",
+        "e1",
+        "e0",
+        "e6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Rosa's favorite book?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0024
+    },
+    {
+      "archive": "delgado.json",
+      "question": "And Marta's?",
+      "history": [
+        "What was Rosa's hobby?"
+      ],
+      "category": "followup",
+      "expected": "e5",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "e3",
+        "e4",
+        "e2",
+        "e5",
+        "e0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "And Marta's?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "varghese.json",
+      "question": "Where was Leela born?",
+      "history": [],
+      "category": "direct",
+      "expected": "c0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Leela born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0056
+    },
+    {
+      "archive": "varghese.json",
+      "question": "Where was Leela's mother born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "c1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Leela's mother born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0044
+    },
+    {
+      "archive": "varghese.json",
+      "question": "When was Annamma born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "c1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Annamma born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0039
+    },
+    {
+      "archive": "varghese.json",
+      "question": "What subject did Leela teach?",
+      "history": [],
+      "category": "direct",
+      "expected": "c2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c11",
+        "c0",
+        "c12",
+        "c1",
+        "c4"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What subject did Leela teach?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0041
+    },
+    {
+      "archive": "varghese.json",
+      "question": "What was Annamma's business?",
+      "history": [],
+      "category": "relationship",
+      "expected": "c3",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c1",
+        "c3",
+        "c10",
+        "c9"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Annamma's business?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0042
+    },
+    {
+      "archive": "varghese.json",
+      "question": "Was Leela vegetarian?",
+      "history": [],
+      "category": "negation",
+      "expected": "c7",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c11",
+        "c0",
+        "c1",
+        "c12",
+        "c4"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Was Leela vegetarian?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "varghese.json",
+      "question": "Did Leela win any awards?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "c8"
+      },
+      "kind": "uncertain",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c11",
+        "c0",
+        "c12",
+        "c1",
+        "c4"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Leela win any awards?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0027
+    },
+    {
+      "archive": "varghese.json",
+      "question": "Was Leela a politician?",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c11",
+        "c0",
+        "c1",
+        "c12",
+        "c4"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Was Leela a politician?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0026
+    },
+    {
+      "archive": "varghese.json",
+      "question": "What did Leela do on Fridays?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "c4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c11",
+        "c0",
+        "c12",
+        "c4",
+        "c1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Leela do on Fridays?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0026
+    },
+    {
+      "archive": "varghese.json",
+      "question": "What car did Leela drive?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c11",
+        "c0",
+        "c12",
+        "c1",
+        "c4"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What car did Leela drive?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0027
+    },
+    {
+      "archive": "varghese.json",
+      "question": "Which university did Leela attend?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c11",
+        "c0",
+        "c12",
+        "c1",
+        "c4"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Which university did Leela attend?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    }
+  ],
+  "rows": [
+    {
+      "archive": "abernathy.json",
+      "question": "When was Teddy born?",
+      "history": [],
+      "category": "conflict",
+      "expected": {
+        "conflict": [
+          "b0",
+          "b1"
+        ]
+      },
+      "kind": "conflict",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Teddy born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.7949
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "Where was Teddy born?",
+      "history": [],
+      "category": "direct",
+      "expected": "b0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Teddy born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0038
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "What was Teddy's occupation?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "b2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b8",
+        "b0",
+        "b2",
+        "b1",
+        "b5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Teddy's occupation?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "What did Teddy do before working at the newspaper?",
+      "history": [],
+      "category": "direct",
+      "expected": "b5",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b2",
+        "b5",
+        "b6",
+        "b0",
+        "b1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Teddy do before working at the newspaper?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "What was the name of Teddy's fastest pigeon?",
+      "history": [],
+      "category": "direct",
+      "expected": "b4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b8",
+        "b4",
+        "b0",
+        "b2",
+        "b5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was the name of Teddy's fastest pigeon?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "Did Teddy have any pets?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "b4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b6",
+        "b0",
+        "b2",
+        "b5",
+        "b1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Teddy have any pets?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "Did Teddy go to university?",
+      "history": [],
+      "category": "negation",
+      "expected": "b6",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "b6",
+        "b0",
+        "b11",
+        "b2",
+        "b1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Teddy go to university?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "Where did Teddy propose to Agnes?",
+      "history": [],
+      "category": "direct",
+      "expected": "b7",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b6",
+        "b11",
+        "b7",
+        "b0",
+        "b2"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Teddy propose to Agnes?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "What was Teddy's salary?",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Teddy's salary?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0036
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "Did Teddy have a brother?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "b9"
+      },
+      "kind": "uncertain",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b9",
+        "b6",
+        "b0",
+        "b2",
+        "b5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Teddy have a brother?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "Where was Margaret born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "b3",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "b3"
+      ],
+      "answerability": "attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Margaret born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "What did Margaret do for work?",
+      "history": [],
+      "category": "relationship",
+      "expected": "b3",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b6",
+        "b3",
+        "b1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Margaret do for work?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "When was Ewan born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "b12",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "b12"
+      ],
+      "answerability": "attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Ewan born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0037
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "Which city did Teddy emigrate to?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "b11",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b6",
+        "b0",
+        "b2",
+        "b1",
+        "b11"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Which city did Teddy emigrate to?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "What poem could Teddy recite?",
+      "history": [],
+      "category": "direct",
+      "expected": "b10",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "b10",
+        "b0",
+        "b2",
+        "b5",
+        "b1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What poem could Teddy recite?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0039
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "When did Teddy retire?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b6",
+        "b0",
+        "b2",
+        "b8",
+        "b1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Teddy retire?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "What did Teddy die of?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b6",
+        "b0",
+        "b2",
+        "b9",
+        "b5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Teddy die of?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "What was Agnes's maiden name?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b8",
+        "b7",
+        "b11"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Agnes's maiden name?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "Where was Ewan born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b12"
+      ],
+      "answerability": "attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Ewan born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.004
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "What was Teddy's favourite food?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b8",
+        "b0",
+        "b2",
+        "b1",
+        "b5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Teddy's favourite food?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "What did he become?",
+      "history": [
+        "When was Ewan born?"
+      ],
+      "category": "followup",
+      "expected": "b12",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did he become?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0048
+    },
+    {
+      "archive": "abernathy.json",
+      "question": "And what was her job?",
+      "history": [
+        "Where was Margaret born?"
+      ],
+      "category": "followup",
+      "expected": "b3",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "b5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "And what was her job?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0043
+    },
+    {
+      "archive": "asante.json",
+      "question": "Where was Kwame born?",
+      "history": [],
+      "category": "attribution",
+      "expected": "d0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Kwame born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0051
+    },
+    {
+      "archive": "asante.json",
+      "question": "Where was Kwame's grandson born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "d2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Kwame's grandson born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0045
+    },
+    {
+      "archive": "asante.json",
+      "question": "What does the grandson study?",
+      "history": [],
+      "category": "relationship",
+      "expected": "d2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d12",
+        "d2",
+        "d11"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What does the grandson study?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0039
+    },
+    {
+      "archive": "asante.json",
+      "question": "What was Kwame's trade?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "d1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d7",
+        "d0",
+        "d3",
+        "d1",
+        "d5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Kwame's trade?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0038
+    },
+    {
+      "archive": "asante.json",
+      "question": "Who was Kwame's wife?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "d3",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d7",
+        "d0",
+        "d3",
+        "d5",
+        "d9"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Who was Kwame's wife?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0046
+    },
+    {
+      "archive": "asante.json",
+      "question": "What was Efua's job?",
+      "history": [],
+      "category": "relationship",
+      "expected": "d4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d7",
+        "d3",
+        "d4",
+        "d8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Efua's job?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0046
+    },
+    {
+      "archive": "asante.json",
+      "question": "What instrument did Kwame play?",
+      "history": [],
+      "category": "direct",
+      "expected": "d5",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d3",
+        "d0",
+        "d5",
+        "d7",
+        "d9"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What instrument did Kwame play?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0043
+    },
+    {
+      "archive": "asante.json",
+      "question": "Did Kwame go to church?",
+      "history": [],
+      "category": "negation",
+      "expected": "d6",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d3",
+        "d0",
+        "d7",
+        "d9",
+        "d5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Kwame go to church?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "asante.json",
+      "question": "What was Kwame's favourite food?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "d7",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "d7",
+        "d0",
+        "d3",
+        "d5",
+        "d2"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Kwame's favourite food?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "asante.json",
+      "question": "When did Kwame die?",
+      "history": [],
+      "category": "direct",
+      "expected": "d9",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "d9"
+      ],
+      "answerability": "attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Kwame die?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0037
+    },
+    {
+      "archive": "asante.json",
+      "question": "Where did Kwame die?",
+      "history": [],
+      "category": "conflict",
+      "expected": {
+        "conflict": [
+          "d8"
+        ]
+      },
+      "kind": "conflict",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d3",
+        "d0",
+        "d7",
+        "d9",
+        "d5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Kwame die?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0036
+    },
+    {
+      "archive": "asante.json",
+      "question": "Did Kwame serve in the army?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "d10"
+      },
+      "kind": "uncertain",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d3",
+        "d0",
+        "d7",
+        "d5",
+        "d9"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Kwame serve in the army?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "asante.json",
+      "question": "Where did Abena move?",
+      "history": [],
+      "category": "relationship",
+      "expected": "d12",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "d12"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Abena move?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0037
+    },
+    {
+      "archive": "asante.json",
+      "question": "When was Abena born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Abena born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "asante.json",
+      "question": "What did Kwame teach his grandson?",
+      "history": [],
+      "category": "direct",
+      "expected": "d11",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "d11",
+        "d2",
+        "d3",
+        "d0",
+        "d9"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Kwame teach his grandson?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0037
+    },
+    {
+      "archive": "asante.json",
+      "question": "What was Kwame's salary as a carpenter?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Kwame's salary as a carpenter?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0052
+    },
+    {
+      "archive": "asante.json",
+      "question": "Which school did Kwame attend?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d1",
+        "d3",
+        "d0",
+        "d7",
+        "d5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Which school did Kwame attend?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0049
+    },
+    {
+      "archive": "asante.json",
+      "question": "How many siblings did Kwame have?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d3",
+        "d0",
+        "d7",
+        "d5",
+        "d9"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How many siblings did Kwame have?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0047
+    },
+    {
+      "archive": "asante.json",
+      "question": "What is the account password?",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "d13"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What is the account password?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0045
+    },
+    {
+      "archive": "asante.json",
+      "question": "What did she do?",
+      "history": [
+        "Who was Kwame's wife?"
+      ],
+      "category": "followup",
+      "expected": "d4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did she do?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0048
+    },
+    {
+      "archive": "calloway.json",
+      "question": "Where was Ines born?",
+      "history": [],
+      "category": "direct",
+      "expected": "a0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Ines born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0052
+    },
+    {
+      "archive": "calloway.json",
+      "question": "What year was Ines born?",
+      "history": [],
+      "category": "direct",
+      "expected": "a0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What year was Ines born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0039
+    },
+    {
+      "archive": "calloway.json",
+      "question": "How did Ines earn money from the hillside?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "a1",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "a1",
+        "a0",
+        "a3",
+        "a5",
+        "a10"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How did Ines earn money from the hillside?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "calloway.json",
+      "question": "Did Ines keep any animals?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "a1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "a0",
+        "a3",
+        "a5",
+        "a10",
+        "a8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Ines keep any animals?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0038
+    },
+    {
+      "archive": "calloway.json",
+      "question": "When was Ines's brother born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "a2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Ines's brother born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0036
+    },
+    {
+      "archive": "calloway.json",
+      "question": "What was Duarte's profession?",
+      "history": [],
+      "category": "relationship",
+      "expected": "a2",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "a2",
+        "a12"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Duarte's profession?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "calloway.json",
+      "question": "What did Walter do for a living?",
+      "history": [],
+      "category": "relationship",
+      "expected": "a9",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "a6",
+        "a9",
+        "a5"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Walter do for a living?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "calloway.json",
+      "question": "Did Ines work as a nurse?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "a4"
+      },
+      "kind": "uncertain",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "a4",
+        "a0",
+        "a3",
+        "a5",
+        "a10"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Ines work as a nurse?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "calloway.json",
+      "question": "How did Ines get around town?",
+      "history": [],
+      "category": "negation",
+      "expected": "a3",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "a0",
+        "a3",
+        "a5",
+        "a10",
+        "a8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How did Ines get around town?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "calloway.json",
+      "question": "Did Ines drive a car?",
+      "history": [],
+      "category": "negation",
+      "expected": "a3",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "a3",
+        "a0",
+        "a5",
+        "a10",
+        "a8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Ines drive a car?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0036
+    },
+    {
+      "archive": "calloway.json",
+      "question": "Who did Ines marry?",
+      "history": [],
+      "category": "direct",
+      "expected": "a5",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "a5",
+        "a0",
+        "a3",
+        "a10",
+        "a11"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Who did Ines marry?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "calloway.json",
+      "question": "How many children did Ines have?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "a6",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How many children did Ines have?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0036
+    },
+    {
+      "archive": "calloway.json",
+      "question": "What did Ines bake at Christmas time?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "a7",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "a0",
+        "a3",
+        "a5",
+        "a10",
+        "a8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Ines bake at Christmas time?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "calloway.json",
+      "question": "What films did Ines act in?",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "a0",
+        "a3",
+        "a8",
+        "a5",
+        "a10"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What films did Ines act in?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "calloway.json",
+      "question": "Where was Walter born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Walter born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "calloway.json",
+      "question": "When did Ines retire?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "a0",
+        "a3",
+        "a10",
+        "a5",
+        "a8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Ines retire?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "calloway.json",
+      "question": "What was Ines's favorite song?",
+      "history": [],
+      "category": "direct",
+      "expected": "a12",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "a12",
+        "a2",
+        "a0",
+        "a8",
+        "a3"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Ines's favorite song?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "calloway.json",
+      "question": "What did Ines teach Sofia?",
+      "history": [],
+      "category": "relationship",
+      "expected": "a10",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "a10",
+        "a0",
+        "a3",
+        "a5",
+        "a8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Ines teach Sofia?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "calloway.json",
+      "question": "When did Ines die?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Ines die?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "calloway.json",
+      "question": "What instrument did Ines play?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "a0",
+        "a3",
+        "a8",
+        "a5",
+        "a10"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What instrument did Ines play?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0033
+    },
+    {
+      "archive": "calloway.json",
+      "question": "Where did Ines go to university?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "a0",
+        "a3",
+        "a10",
+        "a5",
+        "a8"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Ines go to university?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "calloway.json",
+      "question": "What happened to Ines's hearing?",
+      "history": [],
+      "category": "direct",
+      "expected": "a11",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "a11",
+        "a12",
+        "a2",
+        "a0",
+        "a3"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What happened to Ines's hearing?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0034
+    },
+    {
+      "archive": "calloway.json",
+      "question": "And when?",
+      "history": [
+        "Where was Ines born?"
+      ],
+      "category": "followup",
+      "expected": "a0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Ines born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "calloway.json",
+      "question": "What did he do for work?",
+      "history": [
+        "Who did Ines marry?"
+      ],
+      "category": "followup",
+      "expected": "a9",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did he do for work?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "delgado.json",
+      "question": "What was Rosa's profession?",
+      "history": [],
+      "category": "relationship",
+      "expected": "e1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "e4",
+        "e3",
+        "e1",
+        "e0",
+        "e6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Rosa's profession?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0026
+    },
+    {
+      "archive": "delgado.json",
+      "question": "What was Marta's profession?",
+      "history": [],
+      "category": "relationship",
+      "expected": "e1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "e3",
+        "e4",
+        "e5",
+        "e1",
+        "e2"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Marta's profession?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0031
+    },
+    {
+      "archive": "delgado.json",
+      "question": "When were the twins born?",
+      "history": [],
+      "category": "direct",
+      "expected": "e0",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "e0"
+      ],
+      "answerability": "attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When were the twins born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0027
+    },
+    {
+      "archive": "delgado.json",
+      "question": "Did Rosa marry?",
+      "history": [],
+      "category": "negation",
+      "expected": "e3",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "e3",
+        "e2",
+        "e4",
+        "e1",
+        "e0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Rosa marry?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0024
+    },
+    {
+      "archive": "delgado.json",
+      "question": "When did Rosa marry?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Rosa marry?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "delgado.json",
+      "question": "What was Rosa's hobby?",
+      "history": [],
+      "category": "direct",
+      "expected": "e4",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "e4",
+        "e3",
+        "e1",
+        "e0",
+        "e6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Rosa's hobby?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0025
+    },
+    {
+      "archive": "delgado.json",
+      "question": "What dance did Marta enjoy?",
+      "history": [],
+      "category": "direct",
+      "expected": "e5",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "e5",
+        "e1",
+        "e2",
+        "e0",
+        "e3"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What dance did Marta enjoy?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0024
+    },
+    {
+      "archive": "delgado.json",
+      "question": "Did Rosa enjoy dancing?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "e4",
+        "e1",
+        "e0",
+        "e3",
+        "e6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Rosa enjoy dancing?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0024
+    },
+    {
+      "archive": "delgado.json",
+      "question": "Did Rosa speak German?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "e6"
+      },
+      "kind": "uncertain",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "e6",
+        "e4",
+        "e1",
+        "e0",
+        "e3"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Rosa speak German?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0029
+    },
+    {
+      "archive": "delgado.json",
+      "question": "Where did the twins move in 1962?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "e7",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "e7",
+        "e0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did the twins move in 1962?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0024
+    },
+    {
+      "archive": "delgado.json",
+      "question": "What did Marta restore?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "e1",
+        "e2",
+        "e5",
+        "e0",
+        "e3"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Marta restore?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0024
+    },
+    {
+      "archive": "delgado.json",
+      "question": "What was Rosa's favorite book?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "e4",
+        "e3",
+        "e1",
+        "e0",
+        "e6"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Rosa's favorite book?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0024
+    },
+    {
+      "archive": "delgado.json",
+      "question": "And Marta's?",
+      "history": [
+        "What was Rosa's hobby?"
+      ],
+      "category": "followup",
+      "expected": "e5",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "e3",
+        "e4",
+        "e2",
+        "e5",
+        "e0"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "And Marta's?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0035
+    },
+    {
+      "archive": "varghese.json",
+      "question": "Where was Leela born?",
+      "history": [],
+      "category": "direct",
+      "expected": "c0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Leela born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0056
+    },
+    {
+      "archive": "varghese.json",
+      "question": "Where was Leela's mother born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "c1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Leela's mother born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0044
+    },
+    {
+      "archive": "varghese.json",
+      "question": "When was Annamma born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "c1",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Annamma born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0039
+    },
+    {
+      "archive": "varghese.json",
+      "question": "What subject did Leela teach?",
+      "history": [],
+      "category": "direct",
+      "expected": "c2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c11",
+        "c0",
+        "c12",
+        "c1",
+        "c4"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What subject did Leela teach?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0041
+    },
+    {
+      "archive": "varghese.json",
+      "question": "What was Annamma's business?",
+      "history": [],
+      "category": "relationship",
+      "expected": "c3",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c1",
+        "c3",
+        "c10",
+        "c9"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Annamma's business?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0042
+    },
+    {
+      "archive": "varghese.json",
+      "question": "What kind of music did Leela enjoy?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "c4",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c4",
+        "c11",
+        "c0",
+        "c12",
+        "c1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What kind of music did Leela enjoy?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0038
+    },
+    {
+      "archive": "varghese.json",
+      "question": "Why did Leela move to Houston?",
+      "history": [],
+      "category": "direct",
+      "expected": "c5",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c5",
+        "c11",
+        "c0",
+        "c1",
+        "c12"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Why did Leela move to Houston?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0041
+    },
+    {
+      "archive": "varghese.json",
+      "question": "Where was Joseph born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "c6",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c6"
+      ],
+      "answerability": "attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Joseph born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0046
+    },
+    {
+      "archive": "varghese.json",
+      "question": "Was Leela vegetarian?",
+      "history": [],
+      "category": "negation",
+      "expected": "c7",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c11",
+        "c0",
+        "c1",
+        "c12",
+        "c4"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Was Leela vegetarian?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0032
+    },
+    {
+      "archive": "varghese.json",
+      "question": "Did Leela win any awards?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "c8"
+      },
+      "kind": "uncertain",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c11",
+        "c0",
+        "c12",
+        "c1",
+        "c4"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Leela win any awards?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0027
+    },
+    {
+      "archive": "varghese.json",
+      "question": "Was Leela a politician?",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c11",
+        "c0",
+        "c1",
+        "c12",
+        "c4"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Was Leela a politician?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0026
+    },
+    {
+      "archive": "varghese.json",
+      "question": "Who is Maya?",
+      "history": [],
+      "category": "relationship",
+      "expected": "c9",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c9"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Who is Maya?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0027
+    },
+    {
+      "archive": "varghese.json",
+      "question": "What was in Leela's pickle recipe?",
+      "history": [],
+      "category": "direct",
+      "expected": "c10",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c10",
+        "c1",
+        "c9",
+        "c0",
+        "c11"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was in Leela's pickle recipe?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0027
+    },
+    {
+      "archive": "varghese.json",
+      "question": "What anniversary did Leela and Joseph celebrate in 2015?",
+      "history": [],
+      "category": "direct",
+      "expected": "c12",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c12",
+        "c6",
+        "c5",
+        "c0",
+        "c4"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What anniversary did Leela and Joseph celebrate in 2015?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0027
+    },
+    {
+      "archive": "varghese.json",
+      "question": "What did Leela do on Fridays?",
+      "history": [],
+      "category": "paraphrase",
+      "expected": "c4",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c11",
+        "c0",
+        "c12",
+        "c4",
+        "c1"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Leela do on Fridays?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0026
+    },
+    {
+      "archive": "varghese.json",
+      "question": "When did Joseph die?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Joseph die?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "varghese.json",
+      "question": "What car did Leela drive?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c11",
+        "c0",
+        "c12",
+        "c1",
+        "c4"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What car did Leela drive?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0027
+    },
+    {
+      "archive": "varghese.json",
+      "question": "Which university did Leela attend?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "c11",
+        "c0",
+        "c12",
+        "c1",
+        "c4"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Which university did Leela attend?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.003
+    },
+    {
+      "archive": "varghese.json",
+      "question": "What year was Joseph born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What year was Joseph born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0029
+    },
+    {
+      "archive": "varghese.json",
+      "question": "What about her mother?",
+      "history": [
+        "Where was Leela born?"
+      ],
+      "category": "followup",
+      "expected": "c1",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "c1",
+        "c10"
+      ],
+      "answerability": "candidate_retrieval",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What about her mother?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [
+        "hybrid"
+      ],
+      "latency_seconds": 0.0026
+    },
+    {
+      "archive": "varghese.json",
+      "question": "When?",
+      "history": [
+        "Where was Joseph born?"
+      ],
+      "category": "followup",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_attribute_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Joseph born?",
+      "mode": "extractive passage retrieval",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 0.0026
+    }
+  ]
+}

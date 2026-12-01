@@ -1,81 +1,82 @@
-{"qa_margin": 0.0, "rerank_floor": -9.0, "confident_rerank": 2.0, "passed": 95, "total": 101}
-{"qa_margin": 0.0, "rerank_floor": -9.0, "confident_rerank": 3.0, "passed": 95, "total": 101}
-{"qa_margin": 0.0, "rerank_floor": -9.0, "confident_rerank": 5.0, "passed": 95, "total": 101}
-{"qa_margin": 0.0, "rerank_floor": -9.0, "confident_rerank": Infinity, "passed": 95, "total": 101}
-{"qa_margin": 0.0, "rerank_floor": -7.0, "confident_rerank": 2.0, "passed": 95, "total": 101}
-{"qa_margin": 0.0, "rerank_floor": -7.0, "confident_rerank": 3.0, "passed": 95, "total": 101}
-{"qa_margin": 0.0, "rerank_floor": -7.0, "confident_rerank": 5.0, "passed": 95, "total": 101}
-{"qa_margin": 0.0, "rerank_floor": -7.0, "confident_rerank": Infinity, "passed": 95, "total": 101}
-{"qa_margin": 0.0, "rerank_floor": -5.0, "confident_rerank": 2.0, "passed": 93, "total": 101}
-{"qa_margin": 0.0, "rerank_floor": -5.0, "confident_rerank": 3.0, "passed": 93, "total": 101}
-{"qa_margin": 0.0, "rerank_floor": -5.0, "confident_rerank": 5.0, "passed": 93, "total": 101}
-{"qa_margin": 0.0, "rerank_floor": -5.0, "confident_rerank": Infinity, "passed": 93, "total": 101}
-{"qa_margin": 0.0, "rerank_floor": -3.0, "confident_rerank": 2.0, "passed": 94, "total": 101}
-{"qa_margin": 0.0, "rerank_floor": -3.0, "confident_rerank": 3.0, "passed": 94, "total": 101}
-{"qa_margin": 0.0, "rerank_floor": -3.0, "confident_rerank": 5.0, "passed": 94, "total": 101}
-{"qa_margin": 0.0, "rerank_floor": -3.0, "confident_rerank": Infinity, "passed": 94, "total": 101}
-{"qa_margin": 1.0, "rerank_floor": -9.0, "confident_rerank": 2.0, "passed": 95, "total": 101}
-{"qa_margin": 1.0, "rerank_floor": -9.0, "confident_rerank": 3.0, "passed": 95, "total": 101}
-{"qa_margin": 1.0, "rerank_floor": -9.0, "confident_rerank": 5.0, "passed": 95, "total": 101}
-{"qa_margin": 1.0, "rerank_floor": -9.0, "confident_rerank": Infinity, "passed": 95, "total": 101}
-{"qa_margin": 1.0, "rerank_floor": -7.0, "confident_rerank": 2.0, "passed": 95, "total": 101}
-{"qa_margin": 1.0, "rerank_floor": -7.0, "confident_rerank": 3.0, "passed": 95, "total": 101}
-{"qa_margin": 1.0, "rerank_floor": -7.0, "confident_rerank": 5.0, "passed": 95, "total": 101}
-{"qa_margin": 1.0, "rerank_floor": -7.0, "confident_rerank": Infinity, "passed": 95, "total": 101}
-{"qa_margin": 1.0, "rerank_floor": -5.0, "confident_rerank": 2.0, "passed": 93, "total": 101}
-{"qa_margin": 1.0, "rerank_floor": -5.0, "confident_rerank": 3.0, "passed": 93, "total": 101}
-{"qa_margin": 1.0, "rerank_floor": -5.0, "confident_rerank": 5.0, "passed": 93, "total": 101}
-{"qa_margin": 1.0, "rerank_floor": -5.0, "confident_rerank": Infinity, "passed": 93, "total": 101}
-{"qa_margin": 1.0, "rerank_floor": -3.0, "confident_rerank": 2.0, "passed": 94, "total": 101}
-{"qa_margin": 1.0, "rerank_floor": -3.0, "confident_rerank": 3.0, "passed": 94, "total": 101}
-{"qa_margin": 1.0, "rerank_floor": -3.0, "confident_rerank": 5.0, "passed": 94, "total": 101}
-{"qa_margin": 1.0, "rerank_floor": -3.0, "confident_rerank": Infinity, "passed": 94, "total": 101}
-{"qa_margin": 2.0, "rerank_floor": -9.0, "confident_rerank": 2.0, "passed": 96, "total": 101}
-{"qa_margin": 2.0, "rerank_floor": -9.0, "confident_rerank": 3.0, "passed": 96, "total": 101}
-{"qa_margin": 2.0, "rerank_floor": -9.0, "confident_rerank": 5.0, "passed": 96, "total": 101}
-{"qa_margin": 2.0, "rerank_floor": -9.0, "confident_rerank": Infinity, "passed": 96, "total": 101}
-{"qa_margin": 2.0, "rerank_floor": -7.0, "confident_rerank": 2.0, "passed": 96, "total": 101}
-{"qa_margin": 2.0, "rerank_floor": -7.0, "confident_rerank": 3.0, "passed": 96, "total": 101}
-{"qa_margin": 2.0, "rerank_floor": -7.0, "confident_rerank": 5.0, "passed": 96, "total": 101}
-{"qa_margin": 2.0, "rerank_floor": -7.0, "confident_rerank": Infinity, "passed": 96, "total": 101}
-{"qa_margin": 2.0, "rerank_floor": -5.0, "confident_rerank": 2.0, "passed": 94, "total": 101}
-{"qa_margin": 2.0, "rerank_floor": -5.0, "confident_rerank": 3.0, "passed": 94, "total": 101}
-{"qa_margin": 2.0, "rerank_floor": -5.0, "confident_rerank": 5.0, "passed": 94, "total": 101}
-{"qa_margin": 2.0, "rerank_floor": -5.0, "confident_rerank": Infinity, "passed": 94, "total": 101}
-{"qa_margin": 2.0, "rerank_floor": -3.0, "confident_rerank": 2.0, "passed": 94, "total": 101}
-{"qa_margin": 2.0, "rerank_floor": -3.0, "confident_rerank": 3.0, "passed": 94, "total": 101}
-{"qa_margin": 2.0, "rerank_floor": -3.0, "confident_rerank": 5.0, "passed": 94, "total": 101}
-{"qa_margin": 2.0, "rerank_floor": -3.0, "confident_rerank": Infinity, "passed": 94, "total": 101}
-{"qa_margin": 3.0, "rerank_floor": -9.0, "confident_rerank": 2.0, "passed": 96, "total": 101}
-{"qa_margin": 3.0, "rerank_floor": -9.0, "confident_rerank": 3.0, "passed": 96, "total": 101}
-{"qa_margin": 3.0, "rerank_floor": -9.0, "confident_rerank": 5.0, "passed": 96, "total": 101}
-{"qa_margin": 3.0, "rerank_floor": -9.0, "confident_rerank": Infinity, "passed": 96, "total": 101}
-{"qa_margin": 3.0, "rerank_floor": -7.0, "confident_rerank": 2.0, "passed": 96, "total": 101}
-{"qa_margin": 3.0, "rerank_floor": -7.0, "confident_rerank": 3.0, "passed": 96, "total": 101}
-{"qa_margin": 3.0, "rerank_floor": -7.0, "confident_rerank": 5.0, "passed": 96, "total": 101}
-{"qa_margin": 3.0, "rerank_floor": -7.0, "confident_rerank": Infinity, "passed": 96, "total": 101}
-{"qa_margin": 3.0, "rerank_floor": -5.0, "confident_rerank": 2.0, "passed": 94, "total": 101}
-{"qa_margin": 3.0, "rerank_floor": -5.0, "confident_rerank": 3.0, "passed": 94, "total": 101}
-{"qa_margin": 3.0, "rerank_floor": -5.0, "confident_rerank": 5.0, "passed": 94, "total": 101}
-{"qa_margin": 3.0, "rerank_floor": -5.0, "confident_rerank": Infinity, "passed": 94, "total": 101}
-{"qa_margin": 3.0, "rerank_floor": -3.0, "confident_rerank": 2.0, "passed": 94, "total": 101}
-{"qa_margin": 3.0, "rerank_floor": -3.0, "confident_rerank": 3.0, "passed": 94, "total": 101}
-{"qa_margin": 3.0, "rerank_floor": -3.0, "confident_rerank": 5.0, "passed": 94, "total": 101}
-{"qa_margin": 3.0, "rerank_floor": -3.0, "confident_rerank": Infinity, "passed": 94, "total": 101}
-{"qa_margin": 4.0, "rerank_floor": -9.0, "confident_rerank": 2.0, "passed": 96, "total": 101}
-{"qa_margin": 4.0, "rerank_floor": -9.0, "confident_rerank": 3.0, "passed": 96, "total": 101}
-{"qa_margin": 4.0, "rerank_floor": -9.0, "confident_rerank": 5.0, "passed": 96, "total": 101}
-{"qa_margin": 4.0, "rerank_floor": -9.0, "confident_rerank": Infinity, "passed": 95, "total": 101}
-{"qa_margin": 4.0, "rerank_floor": -7.0, "confident_rerank": 2.0, "passed": 96, "total": 101}
-{"qa_margin": 4.0, "rerank_floor": -7.0, "confident_rerank": 3.0, "passed": 96, "total": 101}
-{"qa_margin": 4.0, "rerank_floor": -7.0, "confident_rerank": 5.0, "passed": 96, "total": 101}
-{"qa_margin": 4.0, "rerank_floor": -7.0, "confident_rerank": Infinity, "passed": 95, "total": 101}
-{"qa_margin": 4.0, "rerank_floor": -5.0, "confident_rerank": 2.0, "passed": 94, "total": 101}
-{"qa_margin": 4.0, "rerank_floor": -5.0, "confident_rerank": 3.0, "passed": 94, "total": 101}
-{"qa_margin": 4.0, "rerank_floor": -5.0, "confident_rerank": 5.0, "passed": 94, "total": 101}
-{"qa_margin": 4.0, "rerank_floor": -5.0, "confident_rerank": Infinity, "passed": 93, "total": 101}
-{"qa_margin": 4.0, "rerank_floor": -3.0, "confident_rerank": 2.0, "passed": 94, "total": 101}
-{"qa_margin": 4.0, "rerank_floor": -3.0, "confident_rerank": 3.0, "passed": 94, "total": 101}
-{"qa_margin": 4.0, "rerank_floor": -3.0, "confident_rerank": 5.0, "passed": 94, "total": 101}
-{"qa_margin": 4.0, "rerank_floor": -3.0, "confident_rerank": Infinity, "passed": 93, "total": 101}
-BEST {"qa_margin": 2.0, "rerank_floor": -7.0, "confident_rerank": 2.0, "passed": 96, "total": 101}
+{"qa_margin": 1.0, "confident_rerank": 2.0, "overlap_weight": 0.0, "nli_decisive": 0.5, "passed": 184, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": 2.0, "overlap_weight": 0.0, "nli_decisive": 0.6, "passed": 184, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": 2.0, "overlap_weight": 0.0, "nli_decisive": 0.8, "passed": 184, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": 2.0, "overlap_weight": 2.0, "nli_decisive": 0.5, "passed": 187, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": 2.0, "overlap_weight": 2.0, "nli_decisive": 0.6, "passed": 187, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": 2.0, "overlap_weight": 2.0, "nli_decisive": 0.8, "passed": 187, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": 2.0, "overlap_weight": 4.0, "nli_decisive": 0.5, "passed": 187, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": 2.0, "overlap_weight": 4.0, "nli_decisive": 0.6, "passed": 187, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": 2.0, "overlap_weight": 4.0, "nli_decisive": 0.8, "passed": 187, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": 3.0, "overlap_weight": 0.0, "nli_decisive": 0.5, "passed": 184, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": 3.0, "overlap_weight": 0.0, "nli_decisive": 0.6, "passed": 184, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": 3.0, "overlap_weight": 0.0, "nli_decisive": 0.8, "passed": 184, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": 3.0, "overlap_weight": 2.0, "nli_decisive": 0.5, "passed": 187, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": 3.0, "overlap_weight": 2.0, "nli_decisive": 0.6, "passed": 187, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": 3.0, "overlap_weight": 2.0, "nli_decisive": 0.8, "passed": 187, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": 3.0, "overlap_weight": 4.0, "nli_decisive": 0.5, "passed": 187, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": 3.0, "overlap_weight": 4.0, "nli_decisive": 0.6, "passed": 187, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": 3.0, "overlap_weight": 4.0, "nli_decisive": 0.8, "passed": 187, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": Infinity, "overlap_weight": 0.0, "nli_decisive": 0.5, "passed": 184, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": Infinity, "overlap_weight": 0.0, "nli_decisive": 0.6, "passed": 184, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": Infinity, "overlap_weight": 0.0, "nli_decisive": 0.8, "passed": 184, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": Infinity, "overlap_weight": 2.0, "nli_decisive": 0.5, "passed": 186, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": Infinity, "overlap_weight": 2.0, "nli_decisive": 0.6, "passed": 186, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": Infinity, "overlap_weight": 2.0, "nli_decisive": 0.8, "passed": 186, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": Infinity, "overlap_weight": 4.0, "nli_decisive": 0.5, "passed": 186, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": Infinity, "overlap_weight": 4.0, "nli_decisive": 0.6, "passed": 186, "total": 201}
+{"qa_margin": 1.0, "confident_rerank": Infinity, "overlap_weight": 4.0, "nli_decisive": 0.8, "passed": 186, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": 2.0, "overlap_weight": 0.0, "nli_decisive": 0.5, "passed": 185, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": 2.0, "overlap_weight": 0.0, "nli_decisive": 0.6, "passed": 185, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": 2.0, "overlap_weight": 0.0, "nli_decisive": 0.8, "passed": 185, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": 2.0, "overlap_weight": 2.0, "nli_decisive": 0.5, "passed": 188, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": 2.0, "overlap_weight": 2.0, "nli_decisive": 0.6, "passed": 188, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": 2.0, "overlap_weight": 2.0, "nli_decisive": 0.8, "passed": 188, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": 2.0, "overlap_weight": 4.0, "nli_decisive": 0.5, "passed": 188, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": 2.0, "overlap_weight": 4.0, "nli_decisive": 0.6, "passed": 188, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": 2.0, "overlap_weight": 4.0, "nli_decisive": 0.8, "passed": 188, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": 3.0, "overlap_weight": 0.0, "nli_decisive": 0.5, "passed": 184, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": 3.0, "overlap_weight": 0.0, "nli_decisive": 0.6, "passed": 184, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": 3.0, "overlap_weight": 0.0, "nli_decisive": 0.8, "passed": 184, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": 3.0, "overlap_weight": 2.0, "nli_decisive": 0.5, "passed": 187, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": 3.0, "overlap_weight": 2.0, "nli_decisive": 0.6, "passed": 187, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": 3.0, "overlap_weight": 2.0, "nli_decisive": 0.8, "passed": 187, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": 3.0, "overlap_weight": 4.0, "nli_decisive": 0.5, "passed": 187, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": 3.0, "overlap_weight": 4.0, "nli_decisive": 0.6, "passed": 187, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": 3.0, "overlap_weight": 4.0, "nli_decisive": 0.8, "passed": 187, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": Infinity, "overlap_weight": 0.0, "nli_decisive": 0.5, "passed": 184, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": Infinity, "overlap_weight": 0.0, "nli_decisive": 0.6, "passed": 184, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": Infinity, "overlap_weight": 0.0, "nli_decisive": 0.8, "passed": 184, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": Infinity, "overlap_weight": 2.0, "nli_decisive": 0.5, "passed": 186, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": Infinity, "overlap_weight": 2.0, "nli_decisive": 0.6, "passed": 186, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": Infinity, "overlap_weight": 2.0, "nli_decisive": 0.8, "passed": 186, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": Infinity, "overlap_weight": 4.0, "nli_decisive": 0.5, "passed": 186, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": Infinity, "overlap_weight": 4.0, "nli_decisive": 0.6, "passed": 186, "total": 201}
+{"qa_margin": 2.0, "confident_rerank": Infinity, "overlap_weight": 4.0, "nli_decisive": 0.8, "passed": 186, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": 2.0, "overlap_weight": 0.0, "nli_decisive": 0.5, "passed": 185, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": 2.0, "overlap_weight": 0.0, "nli_decisive": 0.6, "passed": 185, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": 2.0, "overlap_weight": 0.0, "nli_decisive": 0.8, "passed": 185, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": 2.0, "overlap_weight": 2.0, "nli_decisive": 0.5, "passed": 187, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": 2.0, "overlap_weight": 2.0, "nli_decisive": 0.6, "passed": 187, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": 2.0, "overlap_weight": 2.0, "nli_decisive": 0.8, "passed": 187, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": 2.0, "overlap_weight": 4.0, "nli_decisive": 0.5, "passed": 187, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": 2.0, "overlap_weight": 4.0, "nli_decisive": 0.6, "passed": 187, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": 2.0, "overlap_weight": 4.0, "nli_decisive": 0.8, "passed": 187, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": 3.0, "overlap_weight": 0.0, "nli_decisive": 0.5, "passed": 184, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": 3.0, "overlap_weight": 0.0, "nli_decisive": 0.6, "passed": 184, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": 3.0, "overlap_weight": 0.0, "nli_decisive": 0.8, "passed": 184, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": 3.0, "overlap_weight": 2.0, "nli_decisive": 0.5, "passed": 186, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": 3.0, "overlap_weight": 2.0, "nli_decisive": 0.6, "passed": 186, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": 3.0, "overlap_weight": 2.0, "nli_decisive": 0.8, "passed": 186, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": 3.0, "overlap_weight": 4.0, "nli_decisive": 0.5, "passed": 186, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": 3.0, "overlap_weight": 4.0, "nli_decisive": 0.6, "passed": 186, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": 3.0, "overlap_weight": 4.0, "nli_decisive": 0.8, "passed": 186, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": Infinity, "overlap_weight": 0.0, "nli_decisive": 0.5, "passed": 184, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": Infinity, "overlap_weight": 0.0, "nli_decisive": 0.6, "passed": 184, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": Infinity, "overlap_weight": 0.0, "nli_decisive": 0.8, "passed": 184, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": Infinity, "overlap_weight": 2.0, "nli_decisive": 0.5, "passed": 186, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": Infinity, "overlap_weight": 2.0, "nli_decisive": 0.6, "passed": 186, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": Infinity, "overlap_weight": 2.0, "nli_decisive": 0.8, "passed": 186, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": Infinity, "overlap_weight": 4.0, "nli_decisive": 0.5, "passed": 186, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": Infinity, "overlap_weight": 4.0, "nli_decisive": 0.6, "passed": 186, "total": 201}
+{"qa_margin": 3.0, "confident_rerank": Infinity, "overlap_weight": 4.0, "nli_decisive": 0.8, "passed": 186, "total": 201}
+BEST {"qa_margin": 2.0, "confident_rerank": 2.0, "overlap_weight": 2.0, "nli_decisive": 0.5, "passed": 188, "total": 201}

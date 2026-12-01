@@ -96,10 +96,10 @@ IRREGULAR = {
 }
 CONCEPTS = [
     {'work', 'job', 'profession', 'occupation', 'trade', 'career', 'living', 'employ', 'become',
-     'train', 'run', 'worker', 'serve'},
+     'train', 'run', 'worker', 'serve', 'business', 'shop', 'store', 'company', 'firm', 'stall', 'own'},
     {'earn', 'money', 'salary', 'wage', 'income', 'pay', 'sell', 'living'},
     {'study', 'school', 'university', 'college', 'educate', 'education', 'graduate', 'degree',
-     'attend', 'student', 'learn'},
+     'attend', 'student'},
     {'marry', 'wedding', 'wife', 'husband', 'spouse', 'propose', 'anniversary'},
     {'move', 'emigrate', 'immigrate', 'relocate', 'settle', 'abroad', 'overseas'},
     {'die', 'pass', 'funeral', 'bury'},
@@ -173,15 +173,18 @@ def stem(word):
     if w in IRREGULAR:
         w = IRREGULAR[w]
     else:
-        for suffix, replacement in (('ies', 'y'), ('ied', 'y'), ('ying', 'y'), ('ing', ''), ('ed', ''),
-                                    ('es', ''), ('s', ''), ('er', '')):
-            if w.endswith(suffix) and len(w) - len(suffix) >= 3:
-                base = w[:-len(suffix)] + replacement
-                if len(base) > 3 and base[-1] == base[-2] and base[-1] not in 'aeiouls':
-                    base = base[:-1]  # stopped -> stop, planned -> plan
-                w = base
-                break
-    if len(w) > 4 and w.endswith('e'):
+        for _ in range(2):  # "daughters" -> "daughter" -> "daught", the same stem as "daughter"
+            for suffix, replacement in (('ies', 'y'), ('ied', 'y'), ('ying', 'y'), ('ing', ''), ('ed', ''),
+                                        ('es', ''), ('s', ''), ('er', '')):
+                if w.endswith(suffix) and len(w) - len(suffix) >= 3:
+                    base = w[:-len(suffix)] + replacement
+                    if len(base) > 3 and base[-1] == base[-2] and base[-1] not in 'aeiouls':
+                        base = base[:-1]  # stopped -> stop, planned -> plan
+                    w = base
+                    break
+            if w in IRREGULAR:
+                w = IRREGULAR[w]
+    if len(w) >= 4 and w.endswith('e'):
         w = w[:-1]
     return w
 
@@ -247,7 +250,7 @@ def archive_people(docs, subject_name=None):
             if m.group(2) and m.group(2).casefold() not in CAPITALIZED_NON_PERSON:
                 surnames.add(m.group(2))
         for m in APPOSITIVE.finditer(text):
-            names = m.group('name').split()
+            names = [norm_name(n) for n in m.group('name').split()]
             if names[0].casefold() in CAPITALIZED_NON_PERSON:
                 continue
             people[names[0]] += 1
@@ -352,7 +355,12 @@ def analyze(question, archive):
                            rf"({_RELATION_ALT})\b", text)
     pronoun_rel = re.search(rf"\b(her|his|their|the)\s+(?:(?:late|younger|older|elder|eldest|youngest|"
                             rf"only)\s+)?({_RELATION_ALT})\b", text, re.I)
-    if possessive and possessive.group(1).casefold() not in CAPITALIZED_NON_PERSON:
+    subject_position = re.search(rf"\b(?:did|does|do|was|were|is|has|had|could|would)\s+({NAME})\b(?!'s|’s)", text)
+    if subject_position and norm_name(subject_position.group(1)) in archive.people | set(archive.subject) and not (
+            possessive and possessive.start() <= subject_position.start(1)):
+        # "What did Kwame teach his grandson?" is about Kwame, not the grandson.
+        target = Target(name=norm_name(subject_position.group(1)))
+    elif possessive and possessive.group(1).casefold() not in CAPITALIZED_NON_PERSON:
         target = Target(relation=possessive.group(2).casefold(), owner=possessive.group(1))
     elif pronoun_rel:
         target = Target(relation=pronoun_rel.group(2).casefold(), owner=None)
@@ -430,16 +438,21 @@ def _clause_topic(clause, archive):
     m = re.match(rf"(?:(?P<det>her|his|their|my|our)|(?P<owner>{NAME})(?:'s|’s))\s+(?:(?:late|younger|older|"
                  rf"elder|eldest|youngest|only|little|big|first|second)\s+)?(?P<rel>{_RELATION_ALT})\b"
                  rf"(?:,?\s+(?:(?:also\s+)?(?:named|called)\s+)?(?P<name>{NAME}))?", s, re.I)
+    if m and m.group('det') and reported:
+        # "Clara recalls that her mother ...": "her" is the speaker, whose relation is unknown here.
+        return Topic('none', reported=True)
     if m and (m.group('det') or m.group('owner').casefold() not in CAPITALIZED_NON_PERSON):
         name = m.group('name')
         if name and name.casefold() in CAPITALIZED_NON_PERSON:
             name = None
         return Topic('relation', (name,) if name else (), m.group('rel').casefold(),
                      m.group('owner'), reported)
+    if re.match(r"(?:she|he|they|we|i)\b", s, re.I):
+        return Topic('pronoun', reported=reported)  # includes "She and Walter raised ..."
     m = re.match(rf"(?P<names>{NAME}(?:\s+{NAME})?(?:\s*(?:,|and|&)\s*{NAME}(?:\s+{NAME})?)*)", s)
     if m:
-        names = tuple(n for n in re.findall(NAME, m.group('names'))
-                      if n.casefold() not in CAPITALIZED_NON_PERSON and n not in archive.surnames)
+        names = tuple(norm_name(n) for n in re.findall(NAME, m.group('names'))
+                      if norm_name(n).casefold() not in CAPITALIZED_NON_PERSON and norm_name(n) not in archive.surnames)
         if names and any(n in archive.people or n in archive.subject for n in names):
             return Topic('name', names, reported=reported)
     if re.match(r"(?:she|he|they|we|i)\b", s, re.I):
@@ -472,6 +485,7 @@ def about_target(passage, question, archive):
             aliases |= archive.aliases.get(rel, set())
         if target.relation in {'wife', 'husband', 'spouse', 'partner'}:
             aliases |= archive.aliases.get('spouse', set())
+        aliases -= set(archive.subject)  # a grandson "also named Kwame" is not identified by name
         owner = target.owner
         for t in tps:
             if t.kind == 'relation' and relation_matches(target.relation, t.relation):
@@ -494,11 +508,14 @@ def about_target(passage, question, archive):
         return False
     name = target.name or (archive.subject[0] if archive.subject else None)
     is_subject = name is None or name in archive.subject
+    if question.kind == 'who' and target.name and mentions(passage, target.name):
+        return True  # "Who is Maya?" is answered by any passage that introduces Maya
     for t in tps:
         if t.kind == 'name':
             if name and name in t.names:
                 return True
-            if is_subject and set(t.names) & set(archive.subject):
+            # With several remembered people (twins), a named question needs that name.
+            if is_subject and target.implicit and set(t.names) & set(archive.subject):
                 return True
         elif t.kind == 'relation':
             if name and t.names and name in t.names and not (is_subject and not t.owner):
@@ -540,6 +557,11 @@ def has_value_for(question, passage, archive):
             token = norm_name(m.group(1))
             if token.casefold() not in MONTHS | DAYS and token not in archive.people:
                 return True
+        for m in re.finditer(r"(?<![.!?]\s)(?<!^)\b([A-Z][a-z][\w'’-]+)", passage):
+            token = norm_name(m.group(1))
+            if (token not in archive.people and token not in archive.subject
+                    and token.casefold() not in CAPITALIZED_NON_PERSON and m.start() > 0):
+                return True
         return bool(re.search(r"\b(?:at|in|on|near|beside|behind) (?:the|a|an) [a-z]+", passage))
     if kind == 'how_many':
         return bool(NUMBER.search(passage))
@@ -549,7 +571,7 @@ def has_value_for(question, passage, archive):
     return True
 
 
-JOB_PHRASE = re.compile(r"\b(?:was|is|became|worked as|trained as|served as) (?:an? |the )?[a-z]+(?:er|or|ist|ian|ant|"
+JOB_PHRASE = re.compile(r"\b(?:was|is|became|worked as|trained as|served as|years as|career as) (?:an? |the )?[a-z]+(?:er|or|ist|ian|ant|"
                         r"man|woman|wife|keeper|maker|smith|nurse|clerk|teacher|cook|chef|midwife|pilot|"
                         r"engineer|doctor|lawyer|farmer|seamstress|tailor|carpenter|postman)\b")
 

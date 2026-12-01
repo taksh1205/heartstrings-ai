@@ -89,7 +89,14 @@ def resolve(question, previous=None):
     q = q[:1].upper() + q[1:]
     if names or not pronoun or not prev:
         return q, None
-    found = _person_phrase(prev)
+    married = re.match(rf"^\s*who\s+did\s+({NAME})\s+marry\b", prev, re.I)
+    p_word = pronoun.group(1).casefold()
+    if married and p_word in {'he', 'him', 'his', 'she', 'her'}:
+        # After "Who did Ines marry?", "he" is the person she married.
+        spouse = 'husband' if p_word in {'he', 'him', 'his'} else 'wife'
+        found = (f"{married.group(1)}'s {spouse}", married.group(1), spouse)
+    else:
+        found = _person_phrase(prev)
     if not found:
         return q, None
     phrase, owner, relation = found
