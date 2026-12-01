@@ -12,7 +12,7 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr fonts-dejavu-core ffmpeg
+      - run: for i in 1 2 3; do sudo apt-get update && sudo apt-get install -y tesseract-ocr fonts-dejavu-core ffmpeg && exit 0; sleep 15; done; exit 1
       - run: pip install -r requirements-test-media.txt -r requirements-vision.txt
       - run: python -m pytest -q --junitxml=tests.xml
       - run: python scripts/check_test_report.py tests.xml
@@ -45,7 +45,8 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-      - run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
+      - name: Install espeak-ng and FFmpeg (retried; mirrors can time out)
+        run: for i in 1 2 3; do sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg && exit 0; sleep 15; done; exit 1
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r requirements-neural.txt -r requirements-media.txt
       - uses: actions/cache@v4
@@ -89,7 +90,8 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: original-ui/package-lock.json
-      - run: npm ci
+      - name: npm ci (retried; npm can crash with "Exit handler never called")
+        run: for i in 1 2 3; do npm ci --no-audit --no-fund && exit 0; sleep 10; done; exit 1
         working-directory: original-ui
       - run: npm run build
         working-directory: original-ui
@@ -143,7 +145,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr fonts-dejavu-core
+      - run: for i in 1 2 3; do sudo apt-get update && sudo apt-get install -y tesseract-ocr fonts-dejavu-core && exit 0; sleep 15; done; exit 1
       - run: pip install -r requirements-postgres.txt -r requirements-test-media.txt -r requirements-vision.txt
       - name: Provision pgvector extension
         run: |
@@ -170,7 +172,7 @@ jobs:
       - name: Data survives a restart
         run: |
           docker compose restart
-          curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/ready
+          curl --fail --retry 60 --retry-all-errors --retry-delay 1 http://127.0.0.1:8000/ready
           python scripts/http_acceptance.py
       - if: always()
         run: docker compose logs && docker compose down -v
