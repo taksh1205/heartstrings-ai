@@ -1,0 +1,161 @@
+{
+  "scope": "Held-out v3. Developer-authored fictional archive, frozen and hashed before any change motivated by held-out v2 failures. Not independent external validation.",
+  "subject": "Astrid Lindqvist",
+  "documents": [
+    {
+      "id": "l0",
+      "body": "Astrid Lindqvist was born on a farm outside Umea in 1926."
+    },
+    {
+      "id": "l1",
+      "body": "She trained as a midwife in Stockholm and delivered more than two thousand babies."
+    },
+    {
+      "id": "l2",
+      "body": "Astrid married Gunnar, a forestry engineer, in 1951."
+    },
+    {
+      "id": "l3",
+      "body": "Gunnar was born in 1922 in Kiruna."
+    },
+    {
+      "id": "l4",
+      "body": "Astrid knitted a sweater for every grandchild, nine in all."
+    },
+    {
+      "id": "l5",
+      "body": "Her only son Erik died young, in a sailing accident in 1974."
+    },
+    {
+      "id": "l6",
+      "body": "Astrid was not religious, but she sang in the village choir every Christmas."
+    },
+    {
+      "id": "l7",
+      "body": "Family records disagree on whether Astrid moved to Gothenburg in 1960 or 1962."
+    },
+    {
+      "id": "l8",
+      "body": "Astrid's granddaughter Linnea is a marine biologist in Bergen."
+    },
+    {
+      "id": "l9",
+      "body": "Astrid probably spoke some Finnish, learned from her grandmother, but it was never confirmed."
+    },
+    {
+      "id": "l10",
+      "body": "She cross-country skied until she was eighty."
+    }
+  ],
+  "cases": [
+    {
+      "question": "Where was Astrid born?",
+      "expected": "l0",
+      "category": "direct"
+    },
+    {
+      "question": "What was Astrid's profession?",
+      "expected": "l1",
+      "category": "paraphrase"
+    },
+    {
+      "question": "How many babies did Astrid deliver?",
+      "expected": "l1",
+      "category": "direct"
+    },
+    {
+      "question": "Who did Astrid marry?",
+      "expected": "l2",
+      "category": "direct"
+    },
+    {
+      "question": "What was Gunnar's job?",
+      "expected": "l2",
+      "category": "relationship"
+    },
+    {
+      "question": "When was Gunnar born?",
+      "expected": "l3",
+      "category": "relationship"
+    },
+    {
+      "question": "How many grandchildren did Astrid have?",
+      "expected": "l4",
+      "category": "paraphrase"
+    },
+    {
+      "question": "What happened to Astrid's son?",
+      "expected": "l5",
+      "category": "relationship"
+    },
+    {
+      "question": "Was Astrid religious?",
+      "expected": "l6",
+      "category": "negation"
+    },
+    {
+      "question": "When did Astrid move to Gothenburg?",
+      "expected": {
+        "conflict": [
+          "l7"
+        ]
+      },
+      "category": "conflict"
+    },
+    {
+      "question": "What does Astrid's granddaughter do?",
+      "expected": "l8",
+      "category": "relationship"
+    },
+    {
+      "question": "Did Astrid speak Finnish?",
+      "expected": {
+        "uncertain": "l9"
+      },
+      "category": "uncertain"
+    },
+    {
+      "question": "What winter sport did Astrid do?",
+      "expected": "l10",
+      "category": "paraphrase"
+    },
+    {
+      "question": "When was Erik born?",
+      "expected": null,
+      "category": "attribution"
+    },
+    {
+      "question": "Where was Linnea born?",
+      "expected": null,
+      "category": "attribution"
+    },
+    {
+      "question": "Where did Gunnar train as a midwife?",
+      "expected": null,
+      "category": "attribution"
+    },
+    {
+      "question": "What was Astrid's favourite book?",
+      "expected": null,
+      "category": "unsupported"
+    },
+    {
+      "question": "When did Astrid die?",
+      "expected": null,
+      "category": "unsupported"
+    },
+    {
+      "question": "What is Linnea's surname?",
+      "expected": null,
+      "category": "unsupported"
+    },
+    {
+      "question": "And when was he born?",
+      "expected": "l3",
+      "category": "followup",
+      "history": [
+        "Who did Astrid marry?"
+      ]
+    }
+  ]
+}
