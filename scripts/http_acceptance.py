@@ -21,13 +21,20 @@ def run(base_url):
         assert not call('POST',p+'/ask',owner,{'question':'sapphire'})['evidence']
         assert c.get(p+'/qr',headers=owner).content.startswith(b'\x89PNG')
         assert c.get(p+'/export',headers=owner).content.startswith(b'PK')
+        # Background jobs: a file whose model is not installed is refused clearly and nothing is queued.
+        m=c.post(p+'/media',headers=owner,files={'file':('letter.pdf',b'%PDF-1.4 fictional','application/pdf')}).json()['id']
+        r=c.post(p+'/media/'+m+'/extract',headers=owner)
+        assert r.status_code in (202,503), r.text
+        if r.status_code==503: assert call('GET',p+'/jobs',owner)==[]
+        # StoryGuide talks to the person themself when they answer.
+        assert call('PUT',p+'/interview/speaker',owner,{'speaker':'self'})['question'].endswith('you born?')
         assert c.get(p+'/memorial',headers=outsider).status_code==404
         call('POST',p+'/publish',owner,{'public':True})
         assert all(m['kind']!='letter' for m in call('GET',p)['memories'])
         memorial=call('GET',p+'/memorial')
         assert [m['body'] for m in memorial['memories']]==['She repaired antique clocks.']
         assert 'memorial.js' in c.get('/memorial/'+story).text
-        return {'status':'passed','transport':'HTTP over running server','scope':'fictional disposable data','checks':['readiness','homepage','workspace','registration','isolation','memory retrieval','private letter exclusion','QR','export','publication','memorial page (private 404, public approved-only)']}
+        return {'status':'passed','transport':'HTTP over running server','scope':'fictional disposable data','checks':['readiness','homepage','workspace','registration','isolation','memory retrieval','private letter exclusion','QR','export','publication','memorial page (private 404, public approved-only)','background jobs (refused clearly without a model)','StoryGuide speaker']}
 
 if __name__=='__main__':
     print(json.dumps(run(os.getenv('BASE_URL','http://127.0.0.1:8000')),indent=2))

@@ -1,4 +1,4 @@
-# Release audit: v0.20
+# Release audit: v0.21
 
 **PASS** means the check was executed on this release and succeeded. Nothing is marked PASS
 without a run. Evidence files are in [`evidence/`](evidence/), [`results/`](results/),
@@ -6,24 +6,38 @@ without a run. Evidence files are in [`evidence/`](evidence/), [`results/`](resu
 
 | # | Check | Verdict | Evidence |
 |---:|---|---|---|
-| 1 | Test suite, SQLite (Python 3.13) | **PASS**: 187 passed, 2 skipped (PostgreSQL-only) | `pytest -q`; CI job *Tests + frozen evaluation* |
-| 2 | Test suite on PostgreSQL 16 + pgvector 0.6, required database tests enforced | **PASS**: 189 passed, 0 skipped | [`evidence/postgres-pgvector-tests.xml`](evidence/postgres-pgvector-tests.xml); CI job *PostgreSQL 16 + pgvector* |
-| 3 | SQLite → PostgreSQL archive migration | **PASS** | `test_real_postgres_migration` in row 2 |
-| 4 | Docker Compose (app + pgvector): build, health, 11 HTTP acceptance checks including the memorial page | **PASS**: 11/11 | [`evidence/compose-http-acceptance.json`](evidence/compose-http-acceptance.json) |
+| 1 | Test suite, SQLite (Python 3.13) | **PASS**: 198 passed, 2 skipped (PostgreSQL-only) | `pytest -q`; CI job *Tests + frozen evaluation* |
+| 2 | Test suite on PostgreSQL 16 + pgvector 0.6, required database tests enforced | **PASS**: 200 passed, 0 skipped | [`evidence/postgres-pgvector-tests.xml`](evidence/postgres-pgvector-tests.xml); CI job *PostgreSQL 16 + pgvector* |
+| 3 | SQLite → PostgreSQL migration, now including narrators, recordings, photo index and StoryGuide readings | **PASS** | `test_release_v12`, `test_real_postgres_migration` in row 2 |
+| 4 | Docker Compose (app + pgvector): build, health, 13 HTTP acceptance checks | **PASS**: 13/13 | [`evidence/compose-http-acceptance.json`](evidence/compose-http-acceptance.json) |
 | 5 | Data, sessions and the public memorial page survive a container restart | **PASS** | [`evidence/compose-restart.json`](evidence/compose-restart.json) |
-| 6 | Real-model inference: embeddings, cross-encoder, QA, NLI, Whisper audio + MP4, neural companion, CLIP photo search (14/14 queries), local LLM | **PASS**: 8/8 with pinned revisions | [`results/model-verification.json`](results/model-verification.json), [MODELS.md](MODELS.md) |
-| 7 | Frozen held-out v4 (first-person narration), v0.19 and v0.20, run once per configuration | **Measured**: v0.20 lexical 47/72 (v0.19: 36), neural 46/72 (v0.19: 37), LLM 48/72; lexical abstention fell 16 → 12 of 18 | [`results/heldout-v4-*.json`](results/), [EVALUATION.md](EVALUATION.md) |
-| 8 | Earlier frozen sets as regression guards (v0.18, v2, v3, v4 lexical; v3 and v4 neural) | **PASS**: no regression below the guard values in CI | [`.github/workflows/test.yml`](../.github/workflows/test.yml) |
-| 9 | Browser journey (Chromium): homepage → account → StoryThread with relationship → first-person memories → StoryGuide (LLM) → voice + photos → fact review → graph → companion (titles, ▶ Hear it, photo search, conflict, abstention) → publish → QR → memorial page and public ask | **PASS**: 0 page errors | [`demo/capture-manifest.json`](demo/capture-manifest.json), [`demo/heartstrings-demo.mp4`](demo/heartstrings-demo.mp4) |
-| 10 | Mobile layout (390 px): memorial page, the page a QR code opens on a phone | **PASS**: no horizontal overflow | `capture-manifest.json` (`mobile_horizontal_overflow: false`), [`screenshots/`](screenshots/) |
-| 11 | Rate limits on login, registration, ask and companion | **PASS**: HTTP 429 after the limit | `test_rate_limit_v020` |
-| 12 | Original React site builds from source; served bundle and logo unchanged | **PASS** | CI job *Original React site builds*; `test_release_v16`, `test_release_v07` |
-| 13 | Secrets and personal data in the repository | **PASS**: no credentials, `.env` files, database files or real personal data; all people are fictional | Manual review; `git ls-files` |
-| 14 | Hosted GitHub Actions: tests + frozen evaluations, real pretrained models with CLIP, React build, Chromium, PostgreSQL + pgvector, Docker Compose with restart | **PASS**: 6/6 jobs; on GitHub's runner all 7 CPU model checks passed (photo search included), and the neural tier reproduced 69/82 on v3 and 67/72 on v4, identical to the local runs | [CI run 46750023273](https://github.com/taksh1205/heartstrings-ai/actions/runs/46750023273), [`.github/workflows/test.yml`](../.github/workflows/test.yml) |
-| 15 | Local LLM in CI | **Not run in CI**: a 2.5 GB model on hosted runners is impractical; verified locally (row 6) | — |
-| 16 | Background processing of large media | **Not implemented**: extraction runs inside the request | Limitation in the README |
+| 6 | Real-model inference, including a spoken StoryGuide answer end to end through the API | **PASS**: 9/9 with pinned revisions | [`results/model-verification.json`](results/model-verification.json), [MODELS.md](MODELS.md) |
+| 7 | Frozen held-out v5 (spoken self-narration, abstention traps), v0.20 and v0.21, run once per configuration | **Measured**: no models 43 → 59 of 79, neural 53 → 68, local LLM 55 → 71 | [`results/heldout-v5-*.json`](results/), [EVALUATION.md](EVALUATION.md) |
+| 8 | Earlier frozen sets as regression guards | **PASS**: v0.18 61, v2 94, v3 68, v4 54 without models; v3 69, v4 67 neural | [`.github/workflows/test.yml`](../.github/workflows/test.yml) |
+| 9 | Background jobs: 202 + progress, deduplication, permissions, readable failures, restart recovery, atomic claiming | **PASS** | `test_jobs_v021` |
+| 10 | Browser journey (Chromium) with a fake microphone: the grandmother answers StoryGuide out loud, background transcription, saved answer, companion answer from her recording with ▶ Hear it, publish, memorial page | **PASS**: 0 page errors | [`demo/capture-manifest.json`](demo/capture-manifest.json), [`demo/heartstrings-demo.mp4`](demo/heartstrings-demo.mp4) |
+| 11 | Mobile layout (390 px): memorial page | **PASS**: no horizontal overflow | `capture-manifest.json` |
+| 12 | Original React site builds from source; served bundle and logo unchanged | **PASS** | CI job *Original React site builds* |
+| 13 | Secrets and personal data in the repository | **PASS**: no credentials or real personal data; all people and voices are fictional or synthetic | Manual review; `git ls-files` |
+| 14 | Hosted GitHub Actions, 6 jobs | See the latest run on the [Actions page](https://github.com/taksh1205/heartstrings-ai/actions/workflows/test.yml) | [`.github/workflows/test.yml`](../.github/workflows/test.yml) |
+| 15 | Local LLM in CI | **Not run in CI**: verified locally (row 6) | — |
+
+## Defects found and fixed during v0.21
+
+| Defect | Found by | Fix |
+|---|---|---|
+| "We" (and "It", "You") learned as people's names, so "We married in 1962" attributed the event wrongly | Development archive of recorded answers | Pronouns are never names; "we" follows the memory's narrator |
+| Occupation pattern required a prefix, so "was a nurse" or "was a seamstress" never counted as a job | Development archive | Explicit occupation words matched |
+| Whisper omitted full stops, so a quote spanned two sentences and played the whole recording | `verify_models.py` spoken-interview check | Recognised pauses end passages |
+| "…in Mysuru He taught me" (no full stop) made "Mysuru" a person and hid the birthplace | Demo recording | A name followed by a pronoun is not a person |
+| "My father was a headmaster", answered to the education question, became Nani's education; "He taught me" became her legacy | Demo screenshot review | In the person's own words "he"/"she" is someone else; question context cannot attribute another person's sentence |
+| StoryGuide's instant reading took a relative's "I was born in 1991" as the grandparent's birth year | Unit test | Reading uses the StoryThread's subject and relationship |
+| Migration skipped photo index and StoryGuide readings (since v0.20) | Code review for v0.21 | Migrated, with older archives supported |
+| Documented llama-server command used the full 262k context (about 14 GB) and was killed | Held-out run set-up | Documentation sets `-c 8192` |
+| A hung apt mirror stalled CI indefinitely | CI | Each attempt is time-limited |
 
 ## Defects found and fixed during v0.20
+
 
 | Defect | Found by | Fix |
 |---|---|---|

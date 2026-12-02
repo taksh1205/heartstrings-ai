@@ -25,6 +25,9 @@ flowchart TB
     MC --> LLM
     MV --> W[Faster-Whisper · Tesseract OCR · OpenCV]
     MV --> P[CLIP photo embeddings<br/>photos.py]
+    API --> J[Background jobs<br/>jobs.py · worker threads]
+    J --> W
+    J --> P
     G --> N[Narrator model<br/>narration.py]
 ```
 
@@ -104,6 +107,34 @@ owner to the remembered person ("Grandmother"), and `narration.py` uses it:
 The same attribution gates are used by fact extraction, so narrator facts ("I was born in 1991")
 never become candidate facts about the subject.
 
+## Spoken answers and per-memory narrators (v0.21)
+
+StoryGuide records *who is answering*: a relative (`family`, the default) or the remembered person
+(`self`). For `self`, questions are asked to them ("Where were you born?"), and every answer is stored
+with `narrator: self` in `memory_sources`. The narrator is per memory, so one archive mixes a
+grandmother's own recordings with her grandchildren's memories:
+
+* `Archive.for_doc(doc)` gives the archive as seen from one memory. In a self-narrated memory "I", "we"
+  and "my father" resolve to the person and their father; "he"/"she" is somebody else.
+* Every per-passage check uses it: topic analysis, event attribution, fact extraction and the
+  coreference copy the models read (`narration.resolve_for_models`, which also drops "um", "uh" and
+  stammered repeats from that copy).
+
+A spoken answer flows: browser `MediaRecorder` → `POST /interview/voice` (original stored) →
+`voice_answer` job (Faster-Whisper, with per-segment character offsets) → the transcript returned as a
+draft → `POST /interview` with `voice_media`. If the words were kept as heard, the segment timings are
+stored; `passages()` cuts a memory at every recognised pause as well as at full stops, so a quote plays
+exactly its own sentence. A corrected transcript links to the whole recording instead.
+
+## Background jobs (v0.21)
+
+`jobs.py` keeps slow work out of requests. `POST …/extract`, a photo upload with CLIP configured, and a
+spoken answer each create a row in `jobs` and return at once (`202`). Worker threads in the API process
+claim jobs with a conditional `UPDATE … WHERE status='queued'` (safe on SQLite and PostgreSQL), report
+`progress` and a message, and store the result as JSON. On start-up, jobs left `running` by a crash are
+requeued; after three interruptions they fail with a message. A job is visible only to the person who
+started it and the StoryThread owner. Errors shown to families are short and never include internals.
+
 ## Photos (v0.20)
 
 `photos.py` embeds each uploaded photo once with a local CLIP model and stores the vector with
@@ -166,6 +197,7 @@ came from.
 | `narration.py` | Narrator model: kinship composition, titles, coreference copies for models |
 | `interview.py`, `intelligence.py` | StoryGuide planning, answer understanding, 15 topics, fact extraction |
 | `photos.py` | CLIP photo embeddings, scene suggestions, EXIF, photo search |
+| `jobs.py` | Durable background jobs: claiming, progress, restart recovery |
 | `retrieval.py`, `vector_store.py` | BM25 / TF-IDF / dense retrieval, pgvector cache |
 | `media_intelligence.py`, `video_index.py` | PDF/OCR, Faster-Whisper (audio and video), scene cuts |
 | `memory_graph.py`, `biography.py` | Evidence-linked graph and confirmed-fact biography in sections |

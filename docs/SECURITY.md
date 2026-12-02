@@ -18,6 +18,8 @@ system, not an audited production service; the remaining work column is the hone
 | Concurrent interview edits | Revision + field check before and after the model call, inside `BEGIN IMMEDIATE` | `test_release_v07`, `test_interview` | — |
 | Malicious uploads | MIME allowlist, 25 MB limit, per-file sandboxing CSP and `nosniff`, owner approval before extraction | `test_app` (type and size limits), `test_media_pipeline` | Content signature checks, malware scanning, quotas |
 | Accidental publication | Explicit owner action; the memorial page of a private story requires a member's sign-in; it shows approved material only and excludes memories with instructions to an AI | `test_memorial_v020`, browser demo | Public-preview review step |
+| Recordings exposed before the family decides | A spoken answer is private to its author until saved; retakes never appear on the memorial page; another member cannot submit someone else's recording as their answer; transcripts are drafts checked by a person | `test_voice_interview_v021` | Deleting abandoned retakes automatically |
+| Background work leaking data or internals | Jobs are visible only to their creator and the owner (404 otherwise); failure messages are fixed, family-readable strings, with details in the server log only | `test_jobs_v021` | Per-account job quotas |
 | Photos revealing more than intended | No face recognition; scene tags are suggestions, never stored as facts; GPS coordinates in EXIF are never read or shown | `test_photos_v020` | Strip EXIF from served originals |
 
 Response headers: `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`,

@@ -59,6 +59,12 @@ most of their words with a real memory. Baseline: v0.20 (`4d605cd`); v0.21 at `9
 | v0.20 neural + local LLM | 55/79 (69.6%) | 27/48 | 25/27 | 1/13 | 16/16 | 3.4 s |
 | **v0.21 neural + local LLM** | **71/79 (89.9%)** | **42/48** | 25/27 | **11/13** | 15/16 | 3.8 s |
 
+Three general fixes were made after this run, prompted by the demo rather than by v5: transcripts without
+full stops no longer turn place names into people ("in Mysuru He taught me"), "he"/"she" in a person's
+own recorded words is someone else, and StoryGuide's question no longer makes a sentence about another
+person into a fact. Re-running v5 afterwards gives the same totals (lexical 59, neural 68;
+[development results](results/heldout-v5-lexical-postfix.json)).
+
 Before v0.21, a recorded answer such as "I trained as a nurse" was read as the *grandchild* speaking
 and never used for the grandmother; with the per-memory narrator it is hers. Abstention did not fall
 while answer accuracy rose.
