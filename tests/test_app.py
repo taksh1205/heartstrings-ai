@@ -6,6 +6,22 @@ from fastapi.testclient import TestClient
 c=TestClient(app)
 def account(email):
     r=c.post('/api/register',json={'email':email,'password':'secure-password-123'}); assert r.status_code==200;return {'Authorization':'Bearer '+r.json()['token']}
+def finish(p,resp,headers,timeout=120):
+    """Wait for a background job (202 response) and return its final state."""
+    import time
+    if isinstance(resp,dict): job=resp
+    else:
+        assert resp.status_code==202,resp.text
+        job=resp.json()
+    end=time.time()+timeout
+    while job['status'] not in ('done','failed'):
+        assert time.time()<end,'job did not finish'
+        time.sleep(0.05); job=c.get(p+'/jobs/'+job['id'],headers=headers).json()
+    return job
+def extracted(p,m,headers):
+    job=finish(p,c.post(p+'/media/'+m+'/extract',headers=headers),headers)
+    assert job['status']=='done',job
+    return job['result']
 def test_workflow():
     a=account('owner@example.test'); b=account('relative@example.test'); outsider=account('other@example.test')
     s=c.post('/api/stories',headers=a,json={'name':'Example Person','relation':'Grandparent'}).json()['id']; p='/api/stories/'+s

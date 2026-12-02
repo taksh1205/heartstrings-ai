@@ -1,5 +1,5 @@
 from memory_graph import build_graph
-from test_app import account,c
+from test_app import account,c,extracted
 
 
 def test_graph_evidence_and_rejection():
@@ -26,5 +26,5 @@ def test_media_extraction_permissions(monkeypatch):
     m=c.post(p+'/media',headers=a,files={'file':('test.pdf',b'%PDF-test','application/pdf')}).json()['id']
     monkeypatch.setattr(media_intelligence,'process',lambda *args:[{'locator':'page 1','text':'Born in 1958.'}])
     assert c.post(p+'/media/'+m+'/extract',headers=b).status_code==404
-    assert c.post(p+'/media/'+m+'/extract',headers=a).json()['status']=='review_required'
+    assert extracted(p,m,a)['status']=='review_required'
     assert not c.get(p,headers=a).json()['memories']

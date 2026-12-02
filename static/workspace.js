@@ -183,7 +183,8 @@ function renderStory() {
         })), button('Record voice', record, 'secondary'), button('Stop recording', stopRecord, 'secondary'))),
       h('div', { class: 'upload' },
         h('label', {}, 'Add a photo, PDF, recording or video', h('input', { id: 'upload', type: 'file', accept: 'image/*,audio/*,video/*,application/pdf' })),
-        button('Upload to vault', upload, 'secondary')))) : null;
+        button('Upload to vault', upload, 'secondary'),
+        h('p', { id: 'uploadStatus', class: 'muted small', 'aria-live': 'polite' })))) : null;
   const guidePanel = s.can_contribute ? h('div', { class: 'panel', id: 'story-guide' },
     h('div', { class: 'panel-head' }, h('h2', {}, 'StoryGuide'), h('span', { class: 'muted' }, 'An interviewer that listens')),
     h('p', { class: 'muted' }, 'StoryGuide asks about what is still missing, reads your answers into reviewable facts and asks follow-up questions. Your words are always saved exactly as written.'),
@@ -206,6 +207,7 @@ function renderStory() {
   workspace.replaceChildren(header, nav, h('div', { class: 'grid two' }, memories, vault), share, guidePanel, companionPanel);
   renderThread();
   loadThumbnails(workspace);
+  if (s.can_contribute) resumeJobs(current).catch(() => {});
 }
 
 let player;
@@ -284,30 +286,73 @@ function sceneIndex(id) {
       v.scenes.map((cut) => h('p', {}, `Scene candidate at ${cut.timestamp_seconds}s · change ${cut.change_score}`))));
   });
 }
+/* ---------- background jobs: transcription, OCR and photo understanding ---------- */
+async function waitForJob(story, job, onProgress) {
+  while (job.status === 'queued' || job.status === 'running') {
+    onProgress?.(job);
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    if (current !== story) return null;
+    job = await api('/stories/' + story + '/jobs/' + job.id);
+  }
+  onProgress?.(job);
+  if (job.status === 'failed') throw Error(job.error || 'Processing failed');
+  return job;
+}
+function progressView(job, label) {
+  const pct = Math.round((job.progress || 0) * 100);
+  return h('div', { class: 'job-progress', role: 'status', 'aria-live': 'polite' },
+    h('div', { class: 'job-label' }, h('strong', {}, label), h('span', { class: 'muted' }, job.message || job.status)),
+    h('progress', { max: 100, value: pct, 'aria-label': label + ' ' + pct + '%' }),
+    h('p', { class: 'muted small' }, 'This runs in the background on this computer. You can keep working or reload the page.'));
+}
+function showCandidates(story, id, v) {
+  $('mediaView').replaceChildren(h('div', { class: 'media-view' },
+    h('h3', {}, 'Extracted candidates'),
+    h('p', { class: 'muted' }, 'Nothing is added to the archive until you accept it.'),
+    v.segments.length ? v.segments.map((seg) => h('div', { class: 'candidate' },
+      h('div', { class: 'memory-meta' }, badge(seg.locator, 'info')),
+      h('p', {}, seg.text),
+      button(seg.memory ? 'Already accepted' : 'Accept into archive', () => run(async () => {
+        await api('/stories/' + story + '/media/' + id + '/candidates/' + seg.id + '/accept', 'POST'); await openStory(story);
+      }), 'small'))) : h('p', {}, 'No text extracted.')));
+  $('mediaView').querySelectorAll('button').forEach((b) => { if (b.textContent === 'Already accepted') b.disabled = true; });
+}
+async function followExtraction(story, id, job) {
+  const done = await waitForJob(story, job, (j) => {
+    if (current === story && $('mediaView')) $('mediaView').replaceChildren(progressView(j, 'Extracting text and speech locally'));
+  });
+  if (done && current === story) showCandidates(story, id, done.result);
+}
 function extractMedia(id) {
   run(async () => {
     const story = current;
-    $('mediaView').replaceChildren(h('p', { class: 'muted' }, 'Extracting text and speech locally…'));
-    const v = await api('/stories/' + story + '/media/' + id + '/extract', 'POST');
-    if (current !== story) return;
-    $('mediaView').replaceChildren(h('div', { class: 'media-view' },
-      h('h3', {}, 'Extracted candidates'),
-      h('p', { class: 'muted' }, 'Nothing is added to the archive until you accept it.'),
-      v.segments.length ? v.segments.map((seg) => h('div', { class: 'candidate' },
-        h('div', { class: 'memory-meta' }, badge(seg.locator, 'info')),
-        h('p', {}, seg.text),
-        button(seg.memory ? 'Already accepted' : 'Accept into archive', () => run(async () => {
-          await api('/stories/' + story + '/media/' + id + '/candidates/' + seg.id + '/accept', 'POST'); await openStory(story);
-        }), 'small'))) : h('p', {}, 'No text extracted.')));
-    $('mediaView').querySelectorAll('button').forEach((b) => { if (b.textContent === 'Already accepted') b.disabled = true; });
+    const job = await api('/stories/' + story + '/media/' + id + '/extract', 'POST');
+    await followExtraction(story, id, job);
   });
+}
+async function followPhotos(story, jobs) {
+  if (!jobs.length) return;
+  const status = $('uploadStatus');
+  if (status) status.textContent = `Understanding ${jobs.length} photo${jobs.length > 1 ? 's' : ''} in the background…`;
+  await Promise.all(jobs.map((j) => waitForJob(story, j).catch(() => null)));
+  if (current === story) await openStory(story);
+}
+async function resumeJobs(story) {
+  // After a reload, pick up work that is still running on the server.
+  const jobs = (await api('/stories/' + story + '/jobs')).filter((j) => j.status === 'queued' || j.status === 'running');
+  const extraction = jobs.find((j) => j.kind === 'extract');
+  if (extraction) followExtraction(story, extraction.media, extraction).catch((e) => { $('notice').textContent = e.message; });
+  followPhotos(story, jobs.filter((j) => j.kind === 'photo')).catch(() => {});
 }
 function upload() {
   run(async () => {
     const f = $('upload').files[0];
     if (!f) throw Error('Choose a file');
     const d = new FormData(); d.append('file', f);
-    await api('/stories/' + current + '/media', 'POST', d); await openStory(current);
+    const story = current;
+    const v = await api('/stories/' + story + '/media', 'POST', d);
+    await openStory(story);
+    if (v.job) await followPhotos(story, [v.job]);
   });
 }
 let recorder;

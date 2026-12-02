@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from database import IndexedRow, indexed_rows, PostgresConnection
 from vector_store import vector_literal, passage_key, model_key
-from test_app import account, c
+from test_app import account, c, extracted
 
 
 def test_indexed_rows_keep_names_and_positions():
@@ -84,8 +84,7 @@ def test_long_media_candidate_deduplication(monkeypatch):
     mid=c.post(path+'/media',headers=owner,files={'file':('fictional.pdf',b'%PDF-test','application/pdf')}).json()['id']
     body=''.join(chr(65+(i*7)%26)+str(i) for i in range(3000))[:18000]
     monkeypatch.setattr(media_intelligence,'process',lambda *_:[{'locator':'page 1','text':body}])
-    first=c.post(path+'/media/'+mid+'/extract',headers=owner)
-    second=c.post(path+'/media/'+mid+'/extract',headers=owner)
-    assert first.status_code==second.status_code==200
-    assert len(first.json()['segments'])==1
-    assert first.json()['segments']==second.json()['segments']
+    first=extracted(path,mid,owner)
+    second=extracted(path,mid,owner)
+    assert len(first['segments'])==1
+    assert first['segments']==second['segments']

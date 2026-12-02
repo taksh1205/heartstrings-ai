@@ -1,7 +1,7 @@
 import io
 import shutil
 import pytest
-from test_app import c, account
+from test_app import c, account, extracted
 from intelligence import extract
 
 @pytest.mark.parametrize('body', [
@@ -52,8 +52,7 @@ def test_scanned_pdf_end_to_end():
     a=account('v17-scan@example.test');p='/api/stories/'+c.post('/api/stories',headers=a,json={'name':'Fictional'}).json()['id']
     m=c.post(p+'/media',headers=a,files={'file':('scan.pdf',buf.getvalue(),'application/pdf')}).json()['id']
     route=p+'/media/'+m
-    r=c.post(route+'/extract',headers=a);assert r.status_code==200,r.text
-    seg=r.json()['segments'][0];assert 'antique harps' in seg['text'].lower() and 'page 1 embedded image OCR' in seg['locator']
+    seg=extracted(p,m,a)['segments'][0];assert 'antique harps' in seg['text'].lower() and 'page 1 embedded image OCR' in seg['locator']
     assert not c.post(p+'/ask',headers=a,json={'question':'harps'}).json()['evidence']
     assert c.post(route+'/candidates/'+seg['id']+'/accept',headers=a).status_code==200
     e=c.post(p+'/ask',headers=a,json={'question':'harps'}).json()['evidence'][0]

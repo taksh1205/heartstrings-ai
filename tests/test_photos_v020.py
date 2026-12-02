@@ -3,7 +3,7 @@ import io
 import numpy as np
 import pytest
 from PIL import Image
-from test_app import c, account
+from test_app import c, account, finish
 import photos
 
 COLOURS = {'kitchen': (200, 30, 30), 'garden': (30, 200, 30), 'snow': (240, 240, 250)}
@@ -63,8 +63,11 @@ def test_photo_search_and_privacy(clip):
     p = '/api/stories/' + c.post('/api/stories', headers=owner, json={'name': 'Meera Anand'}).json()['id']
     invite = c.post(p + '/invite', headers=owner).json()['token']; c.post('/api/join/' + invite, headers=relative)
     kitchen = c.post(p + '/media', headers=owner, files={'file': ('kitchen.jpg', jpeg(COLOURS['kitchen'], '1985:12:25 09:00:00'), 'image/jpeg')}).json()
-    assert kitchen['photo']['taken'] == '1985-12-25' and 'embedding' not in kitchen['photo']
+    assert kitchen['photo'] is None and kitchen['job']['kind'] == 'photo'  # understood in the background
+    job = finish(p, kitchen['job'], owner)
+    assert job['result']['photo']['taken'] == '1985-12-25' and 'embedding' not in job['result']['photo']
     garden = c.post(p + '/media', headers=relative, files={'file': ('garden.jpg', jpeg(COLOURS['garden']), 'image/jpeg')}).json()
+    assert finish(p, garden['job'], relative)['status'] == 'done'
     v = c.post(p + '/companion', headers=owner, json={'question': 'Show me photos of her kitchen'}).json()
     assert v['answerability'] == 'photo_results' and [x['media_id'] for x in v['photos']] == [kitchen['id']]
     assert c.post(p + '/companion', headers=owner, json={'question': 'Any wedding pictures?'}).json()['photos'] == []

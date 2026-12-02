@@ -11,7 +11,7 @@ import qrcode
 ROOT=Path(__file__).parent
 DATA=Path(os.getenv('HEARTSTRINGS_DATA',str(ROOT/'data')))
 DATA.mkdir(parents=True,exist_ok=True)
-app=FastAPI(title='HeartStrings',version='0.20.0')
+app=FastAPI(title='HeartStrings',version='0.21.0')
 # Per-IP sliding-window limits for credential and public AI routes (HEARTSTRINGS_RATE_LIMIT=0 disables).
 from collections import deque
 from threading import Lock
@@ -80,6 +80,10 @@ with db() as c:
         c.execute("CREATE UNIQUE INDEX IF NOT EXISTS media_candidate_dedup ON media_candidates(media,locator,md5(body))")
     else:
         c.execute("CREATE TABLE IF NOT EXISTS media_candidates(id TEXT PRIMARY KEY, story TEXT, media TEXT, locator TEXT, body TEXT, memory TEXT, UNIQUE(media,locator,body))")
+import jobs as jobqueue
+with db() as c:
+    c.execute(jobqueue.SCHEMA)
+runner=jobqueue.Runner(db)
 if os.getenv('HEARTSTRINGS_PERSIST_VECTORS') == '1':
     if not os.getenv('HEARTSTRINGS_DATABASE_URL'):
         raise RuntimeError('Persistent vectors require HEARTSTRINGS_DATABASE_URL')
@@ -218,18 +222,24 @@ async def upload(s:str,r:Request,file:UploadFile=File(...)):
     except Exception:
         (DATA/m).unlink(missing_ok=True)
         raise
-    photo=index_photo(s,m,mime)
-    return {'id':m,'photo':photo}
-
-def index_photo(s,m,mime):
-    """Embed an image for semantic search (local CLIP). Optional; never blocks the upload."""
     import photos
-    if not mime.startswith('image/') or not photos.configured(): return None
-    try: info=photos.analyze(DATA/m)
-    except Exception: return None
+    job=None
+    if mime.startswith('image/') and photos.configured():
+        # Photo understanding (local CLIP) runs in the background; the upload returns at once.
+        job=jobqueue.view(runner.enqueue(s,u,'photo',media=m))
+    return {'id':m,'photo':None,'job':job}
+
+@jobqueue.handler('photo')
+def photo_job(job,progress):
+    """Embed an image for semantic search, with scene suggestions and EXIF date."""
+    import photos
+    s,m=job['story'],job['media']
+    progress(0.1,'Looking at the photo')
+    info=photos.analyze(DATA/m)
     with db() as c:
+        if not c.execute('SELECT 1 FROM media WHERE story=? AND id=?',(s,m)).fetchone(): raise jobqueue.JobError('The photo was removed.')
         c.execute('INSERT INTO photo_index VALUES(?,?,?) ON CONFLICT(media) DO UPDATE SET info=excluded.info',(m,s,json.dumps(info)))
-    return {k:v for k,v in info.items() if k!='embedding'}
+    return {'photo':{k:v for k,v in info.items() if k!='embedding'}}
 
 def photo_info(c,s):
     return {row['media']:{k:v for k,v in json.loads(row['info']).items() if k!='embedding'}
@@ -394,30 +404,56 @@ def video_scenes(s:str,m:str,r:Request):
     except Exception:
         raise HTTPException(422,'Video indexing failed')
 
-@app.post('/api/stories/{s}/media/{m}/extract')
+@app.post('/api/stories/{s}/media/{m}/extract',status_code=202)
 def extract_media(s:str,m:str,r:Request):
-    from media_intelligence import process
+    """Queue local text/speech extraction. Poll GET /api/stories/{s}/jobs/{job} for progress."""
+    import media_intelligence
     u=user(r)
     with db() as c:
         access(c,s,u,owner=True)
         f=c.execute('SELECT * FROM media WHERE story=? AND id=? AND approved=1',(s,m)).fetchone()
         if not f: raise HTTPException(404,'Approved media not found')
-    try:
-        segments=process(DATA/m,f['mime'])
-    except (ImportError,KeyError):
-        raise HTTPException(503,'Install optional media dependencies and configure a local model')
-    except Exception:
-        raise HTTPException(422,'Media extraction failed')
-    # Return candidates only: explicit human approval is required before indexing.
+    reason=media_intelligence.unavailable(f['mime'])
+    if reason: raise HTTPException(503,reason)
+    return jobqueue.view(runner.enqueue(s,u,'extract',media=m))
+
+@jobqueue.handler('extract')
+def extract_job(job,progress):
+    import media_intelligence
+    s,m=job['story'],job['media']
     with db() as c:
-        access(c,s,u,owner=True)
-        if not c.execute('SELECT 1 FROM media WHERE story=? AND id=? AND approved=1',(s,m)).fetchone(): raise HTTPException(404,'Approved media not found')
+        f=c.execute('SELECT * FROM media WHERE story=? AND id=? AND approved=1',(s,m)).fetchone()
+    if not f: raise jobqueue.JobError('The media is no longer available.')
+    try:
+        segments=media_intelligence.process(DATA/m,f['mime'],progress)
+    except (ImportError,KeyError): raise
+    except Exception as exc:
+        raise jobqueue.JobError('Media extraction failed.') from exc
+    # Candidates only: explicit human approval is required before indexing.
+    with db() as c:
+        if not c.execute('SELECT 1 FROM media WHERE story=? AND id=? AND approved=1',(s,m)).fetchone(): raise jobqueue.JobError('The media is no longer available.')
         for seg in segments:
             c.execute('INSERT INTO media_candidates VALUES(?,?,?,?,?,NULL) ON CONFLICT DO NOTHING',(uid(),s,m,seg['locator'],seg['text']))
-            if not c.execute('SELECT 1 FROM media_candidates WHERE media=? AND locator=? AND body=?',(m,seg['locator'],seg['text'])).fetchone():
-                raise HTTPException(409,'Media candidate deduplication conflict')
         candidates=[dict(x) for x in c.execute('SELECT id,locator,body AS text,memory FROM media_candidates WHERE story=? AND media=?',(s,m))]
     return {'media_id':m,'segments':candidates,'status':'review_required'}
+
+@app.get('/api/stories/{s}/jobs/{j}')
+def job_status(s:str,j:str,r:Request):
+    u=user(r)
+    with db() as c:
+        row=access(c,s,u)
+        job=runner.get(c,s,j)
+    if not job or (job['created_by']!=u and row['owner']!=u): raise HTTPException(404,'Job not found')
+    return jobqueue.view(job)
+
+@app.get('/api/stories/{s}/jobs')
+def job_list(s:str,r:Request):
+    """This person's recent jobs in the StoryThread, newest first (to resume progress after a reload)."""
+    u=user(r)
+    with db() as c:
+        access(c,s,u)
+        rows=[dict(x) for x in c.execute('SELECT * FROM jobs WHERE story=? AND created_by=? ORDER BY created DESC LIMIT 20',(s,u))]
+    return [jobqueue.view(x,include_result=False) for x in rows]
 
 @app.get('/api/stories/{s}/media/{m}/candidates')
 def media_candidates(s:str,m:str,r:Request):
@@ -552,3 +588,6 @@ def home(r:Request):
     if 'story' in r.query_params or 'invite' in r.query_params:
         return workspace()
     return FileResponse(ROOT/'marketing/index.html')
+
+# Jobs interrupted by a restart resume now.
+runner.recover()

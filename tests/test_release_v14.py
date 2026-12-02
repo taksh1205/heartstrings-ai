@@ -30,7 +30,7 @@ def test_untyped_search_remains_candidate_retrieval():
     assert filter_evidence('chess',entries) == (entries,'candidate_retrieval')
 
 def test_release_version_and_security_headers():
-    assert c.get('/openapi.json').json()['info']['version']=='0.20.0'
+    assert c.get('/openapi.json').json()['info']['version']=='0.21.0'
     for path in ('/', '/workspace', '/api/stories'):
         response=c.get(path)
         assert response.headers['referrer-policy']=='no-referrer'

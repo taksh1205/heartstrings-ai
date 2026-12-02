@@ -28,15 +28,57 @@ def whisper(model):
     return WhisperModel(model, device='cpu', compute_type='int8', local_files_only=True)
 
 
-def process(path: Path, mime: str):
+def unavailable(mime):
+    """Why this media type cannot be processed here, or None. Checked before a job is queued."""
+    import importlib.util
+    import os
+    import shutil
+    if mime.startswith(('audio/', 'video/')):
+        if not os.getenv('HEARTSTRINGS_WHISPER_MODEL') or not importlib.util.find_spec('faster_whisper'):
+            return 'Speech transcription is not configured (HEARTSTRINGS_WHISPER_MODEL).'
+    elif mime == 'application/pdf':
+        if not importlib.util.find_spec('pypdf'):
+            return 'PDF reading is not installed (requirements-test-media.txt).'
+    elif mime.startswith('image/'):
+        if not importlib.util.find_spec('pytesseract') or not shutil.which('tesseract'):
+            return 'Text recognition (Tesseract OCR) is not installed.'
+    return None
+
+
+def _clock(seconds):
+    seconds = int(seconds)
+    return f'{seconds // 60}:{seconds % 60:02d}'
+
+
+def transcribe(path, progress=None):
+    """Faster-Whisper segments [{'start', 'end', 'text'}] with progress through the recording."""
+    import os
+    model = whisper(os.environ['HEARTSTRINGS_WHISPER_MODEL'])
+    language = os.getenv('HEARTSTRINGS_WHISPER_LANGUAGE', 'en') or None
+    segments, info = model.transcribe(decode_audio(path), vad_filter=True, beam_size=5, language=language)
+    duration = getattr(info, 'duration', 0) or 0
+    out = []
+    for seg in islice(segments, 1000):
+        if seg.text.strip():
+            out.append({'start': round(seg.start, 2), 'end': round(seg.end, 2), 'text': seg.text.strip()[:20000]})
+        if progress and duration:
+            progress(min(seg.end / duration, 0.99), f'Transcribed {_clock(seg.end)} of {_clock(duration)}')
+    return out
+
+
+def process(path: Path, mime: str, progress=None):
+    """Candidate text segments with locators. ``progress(fraction, message)`` is optional."""
     if mime == 'application/pdf':
         from pypdf import PdfReader
         reader = PdfReader(path)
         results = []
+        pages = reader.pages[:100]
         # Text-first, then OCR embedded scan images on pages without text.
         # Bound expensive OCR operations across the entire document.
         remaining = 12
-        for i, page in enumerate(reader.pages[:100]):
+        for i, page in enumerate(pages):
+            if progress:
+                progress(i / max(1, len(pages)), f'Reading page {i + 1} of {len(pages)}')
             text = (page.extract_text() or '').strip()
             if text:
                 results.append({'locator': f'page {i+1}', 'text': text[:20000]})
@@ -64,9 +106,5 @@ def process(path: Path, mime: str):
             text = pytesseract.image_to_string(im, timeout=30).strip()
         return [{'locator': 'image OCR', 'text': text[:20000]}] if text else []
     if mime.startswith(('audio/', 'video/')):
-        import os
-        model = whisper(os.environ['HEARTSTRINGS_WHISPER_MODEL'])
-        language = os.getenv('HEARTSTRINGS_WHISPER_LANGUAGE', 'en') or None
-        segments, _ = model.transcribe(decode_audio(path), vad_filter=True, beam_size=5, language=language)
-        return [{'locator': f'{seg.start:.2f}–{seg.end:.2f}s', 'text': seg.text.strip()[:20000]} for seg in islice(segments, 1000) if seg.text.strip()]
+        return [{'locator': f"{s['start']:.2f}–{s['end']:.2f}s", 'text': s['text']} for s in transcribe(path, progress)]
     raise ValueError('Unsupported media')

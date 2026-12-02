@@ -1,6 +1,6 @@
 import io
 import pytest
-from test_app import account,c
+from test_app import account,c,extracted
 
 def test_real_pdf_pipeline():
     pytest.importorskip('pypdf')
@@ -9,14 +9,13 @@ def test_real_pdf_pipeline():
     a=account('pdf-real@example.test'); other=account('pdf-other@example.test')
     s=c.post('/api/stories',headers=a,json={'name':'Synthetic archive'}).json()['id'];p='/api/stories/'+s
     m=c.post(p+'/media',headers=a,files={'file':('memory.pdf',b.getvalue(),'application/pdf')}).json()['id']; route=p+'/media/'+m
-    v=c.post(route+'/extract',headers=a);assert v.status_code==200,v.text
-    seg=v.json()['segments'][0];assert 'antique violins' in seg['text']
+    seg=extracted(p,m,a)['segments'][0];assert 'antique violins' in seg['text']
     assert not c.post(p+'/ask',headers=a,json={'question':'violins'}).json()['sources']
     accept=route+'/candidates/'+seg['id']+'/accept'
     assert c.post(accept,headers=other).status_code==404
     first=c.post(accept,headers=a).json();assert first==c.post(accept,headers=a).json()
     hits=c.post(p+'/ask',headers=a,json={'question':'violins'}).json()['sources'];assert hits[0]['media_id']==m and hits[0]['locator']=='page 1'
-    assert len(c.post(route+'/extract',headers=a).json()['segments'])==1
+    assert len(extracted(p,m,a)['segments'])==1
 
 def test_real_ocr():
     import shutil
