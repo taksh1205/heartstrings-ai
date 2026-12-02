@@ -566,6 +566,9 @@ def _clause_topic(clause, archive):
             name = None
         return Topic('relation', (name,) if name else (), m.group('rel').casefold(),
                      m.group('owner'), reported)
+    if archive.narrator == narration.SELF and re.match(r"(?:she|he|they)\b", s, re.I):
+        # In the person's own words "I" is them; "he" or "she" is somebody else ("He taught me…").
+        return Topic('other', reported=reported)
     if re.match(r"(?:she|he|they|we)\b", s, re.I):
         return Topic('pronoun', reported=reported)  # includes "She and Walter raised ..."
     m = re.match(rf"(?P<names>{NAME}(?:\s+{NAME})?(?:\s*(?:,|and|&)\s*{NAME}(?:\s+{NAME})?)*)", s)

@@ -1,8 +1,8 @@
 {
   "source": "Real browser session against the running HeartStrings server; fictional archive.",
-  "raw_seconds": 131.2,
+  "raw_seconds": 190.6,
   "speedup": 1.0,
-  "video_seconds": 132.7,
+  "video_seconds": 191.5,
   "scenes": [
     {
       "scene": "1 Original homepage",
@@ -10,7 +10,7 @@
     },
     {
       "scene": "2 Create a StoryThread",
-      "seconds": 11.1
+      "seconds": 11.2
     },
     {
       "scene": "3 Add family memories",
@@ -18,40 +18,46 @@
     },
     {
       "scene": "4 StoryGuide interview",
-      "seconds": 16.1
+      "seconds": 16.0
+    },
+    {
+      "scene": "4b Nani answers in her own voice",
+      "seconds": 38.0
     },
     {
       "scene": "5 Upload and process memories",
-      "seconds": 37.9
+      "seconds": 82.3
     },
     {
       "scene": "6 Review extracted facts",
-      "seconds": 46.5
+      "seconds": 97.3
     },
     {
       "scene": "7 Ask the Memory Companion",
-      "seconds": 61.1
+      "seconds": 111.9
     },
     {
       "scene": "8 Original evidence: a voice moment and photos",
-      "seconds": 70.7
+      "seconds": 120.8
     },
     {
       "scene": "9 Conflicts and unsupported questions",
-      "seconds": 87.4
+      "seconds": 148.1
     },
     {
       "scene": "10 Memorial page and QR",
-      "seconds": 105.9
+      "seconds": 165.2
     },
     {
       "scene": "end",
-      "seconds": 131.2
+      "seconds": 190.6
     }
   ],
   "page_errors": [],
   "mobile_horizontal_overflow": false,
   "voice_memory_text": "Every Sunday she baked fresh bread for the whole street, and she always hummed old songs while she cooked.",
   "voice_memory_source": "espeak-ng synthetic voice",
+  "spoken_answer_text": "My father was a school headmaster in Mysuru. He taught me to love the stars.",
+  "spoken_answer_source": "espeak-ng synthetic voice played through Chromium's fake microphone",
   "photos": "Stock images (Unsplash License; COCO val2017 CC BY 4.0) standing in for family photos"
 }

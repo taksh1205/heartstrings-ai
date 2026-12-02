@@ -140,7 +140,8 @@ def _references(text, archive):
         if (name in archive.people or name in archive.subject) and not text[m.end():m.end() + 2] in {"'s", "’s"}:
             refs.append((m.start(), 'name', name, None))
     for m in re.finditer(r"\b(?:she|he|they)\b", text, re.I):
-        refs.append((m.start(), 'pronoun', None, None))
+        # In the person's own recorded words, "he"/"she" is someone else.
+        refs.append((m.start(), 'other' if archive.narrator == narration.SELF else 'pronoun', None, None))
     for m in re.finditer(rf"\b(?:a|an|the|one|younger|older|elder|baby|little)\s+(?P<rel>{g._RELATION_ALT})\b", text, re.I):
         refs.append((m.start(), 'relation', m.group('rel').casefold(), None))
     for m in re.finditer(r"\btwins\b", text, re.I):

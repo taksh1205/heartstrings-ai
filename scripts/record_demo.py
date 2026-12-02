@@ -168,7 +168,7 @@ def record(output, speed, photo_dir):
             expect(answer).to_be_visible()
         slow_type(answer, 'She loved restoring old violins, and she married Ravi Anand in 1964.')
         page.get_by_role('button', name='Save answer').click()
-        expect(page.locator('#interview .understood')).to_be_visible(timeout=120000)
+        expect(page.locator('#interview .understood')).to_be_visible(timeout=240000)
         page.locator('#interview').scroll_into_view_if_needed(); page.wait_for_timeout(4000)
         shot('05-storyguide', page.locator('#story-guide'))
 

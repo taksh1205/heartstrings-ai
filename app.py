@@ -165,7 +165,8 @@ def get(s:str,r:Request):
         contributor=bool(own or (u and c.execute('SELECT 1 FROM members WHERE story=? AND user_id=?',(s,u)).fetchone()))
         viewer=u if contributor else None
         pinfo=photo_info(c,s)
-        return {'id':s,'name':row['name'],'relation':row['relation'],'public':bool(row['public']),'owner':own,'can_contribute':contributor,'memories':[dict(x) for x in c.execute('SELECT id,kind,body,approved FROM memories WHERE story=? AND (author=? OR (kind!=\'letter\' AND (approved=1 OR ?)))',(s,viewer,own))],'media':[dict(dict(x),photo=pinfo.get(x['id'])) for x in c.execute('SELECT id,name,mime,approved FROM media WHERE story=? AND (approved=1 OR author=? OR ?)',(s,viewer,own))]}
+        answers={x[0] for x in c.execute("SELECT media FROM jobs WHERE story=? AND kind='voice_answer'",(s,))}
+        return {'id':s,'name':row['name'],'relation':row['relation'],'public':bool(row['public']),'owner':own,'can_contribute':contributor,'memories':[dict(x) for x in c.execute('SELECT id,kind,body,approved FROM memories WHERE story=? AND (author=? OR (kind!=\'letter\' AND (approved=1 OR ?)))',(s,viewer,own))],'media':[dict(dict(x),photo=pinfo.get(x['id']),storyguide_answer=x['id'] in answers) for x in c.execute('SELECT id,name,mime,approved FROM media WHERE story=? AND (approved=1 OR author=? OR ?)',(s,viewer,own))]}
 @app.post('/api/stories/{s}/memories')
 def add(s:str,v:Memory,r:Request):
     u=user(r); m=uid()

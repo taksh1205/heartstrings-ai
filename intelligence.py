@@ -120,6 +120,10 @@ def extract(docs, extra_facts=(), subject=None, relation=None):
                 # Oral-history answers are sentences; the first sentence is kept verbatim.
                 value = re.split(r'(?<=[.!?])\s', text, maxsplit=1)[0].rstrip('.').strip()
                 valid = 3 <= len(value) <= 200 and bool(re.search(r'[^\W\d_]', value, re.UNICODE))
+                # The question gives context, not a subject: "My father was a headmaster" answering
+                # the education question is about the father.
+                if valid and archive is not None:
+                    valid = _about_subject(value, field, archive.for_doc(d))
             if uncertain(text) or value.casefold() in EMPTY:
                 valid = False
             if valid:

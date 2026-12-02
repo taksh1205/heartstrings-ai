@@ -121,3 +121,16 @@ def test_unpunctuated_transcript_does_not_invent_people():
     assert r['answerability'] == 'answered' and r['evidence'][0]['source_id'] == 'a'
     r = answer("What did Meera's father do?", docs, subject='Meera Anand', relation='Grandmother')
     assert r['evidence'][0]['source_id'] == 'b'
+
+
+def test_in_their_own_words_he_and_she_are_someone_else():
+    """'My father was a headmaster. He taught me to love the stars.' recorded by Meera is about her father."""
+    from intelligence import extract
+    from memory_assistant import answer
+    docs = [{'id': 'a', 'body': "Whenever we rushed, Nani would say, 'Slow hands make the best bread.'"},
+            {'id': 'b', 'body': 'My father was a school headmaster in Mysuru. He taught me to love the stars.',
+             'narrator': 'self', 'interview_field': 'education'}]
+    facts = extract(docs, subject='Meera Anand', relation='Grandmother')['facts']
+    assert not [f for f in facts if f['source_id'] == 'b']  # neither "education" nor "legacy" for Meera
+    said = answer('What did Nani always say?', docs, subject='Meera Anand', relation='Grandmother')
+    assert [e['source_id'] for e in said['evidence']] == ['a']

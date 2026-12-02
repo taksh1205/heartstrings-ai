@@ -161,14 +161,14 @@ function renderStory() {
     h('p', { class: 'muted' }, 'Photos, letters, recordings and videos. Text and speech are extracted locally and need your approval before they join the archive.'),
     s.media.length ? s.media.map((m) => h('div', { class: 'media-row' },
       m.mime.startsWith('image/') ? h('img', { class: 'thumb', 'data-media': m.id, alt: m.name }) : null,
-      h('div', { class: 'media-info' }, h('strong', {}, m.name), ' ', badge(m.mime.split('/')[0], 'info'),
+      h('div', { class: 'media-info' }, h('strong', {}, m.name), ' ', badge(m.storyguide_answer ? 'StoryGuide answer' : m.mime.split('/')[0], 'info'),
         m.approved ? null : badge('Pending', 'warn'),
         m.photo?.taken ? h('small', { class: 'muted' }, ' · taken ' + m.photo.taken) : null,
         m.photo?.suggested_tags?.length ? h('div', { class: 'chips small' }, m.photo.suggested_tags.map((t) =>
           h('span', { class: 'chip suggestion', title: 'Suggested by the vision model, not a fact' }, t.label))) : null),
       h('div', { class: 'actions' },
         button('Open', () => showMedia(m.id, m.mime), 'secondary small'),
-        s.owner && m.approved ? button('Extract memories', () => extractMedia(m.id), 'small') : null,
+        s.owner && m.approved && !m.storyguide_answer ? button('Extract memories', () => extractMedia(m.id), 'small') : null,
         s.owner && m.approved && m.mime.startsWith('video/') ? button('Index scenes', () => sceneIndex(m.id), 'secondary small') : null,
         s.owner && !m.approved ? button('Approve', () => approve(m.id), 'small') : null)))
       : h('p', { class: 'muted' }, 'The vault is empty.'),
