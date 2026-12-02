@@ -99,7 +99,7 @@ def extract(docs, extra_facts=(), subject=None, relation=None):
             for pattern in patterns:
                 for match in re.finditer(pattern, body, re.I):
                     sentence = _sentence(body, match.start(), match.end())
-                    if uncertain(sentence) or not _about_subject(sentence, field, archive):
+                    if uncertain(sentence) or not _about_subject(sentence, field, archive.for_doc(d) if archive else None):
                         continue
                     value = match.group(1).strip().rstrip(',;')
                     if not any(f['source_id'] == d['id'] and f['field'] == field and f['value'] == value for f in facts):

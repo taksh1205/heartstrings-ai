@@ -1,0 +1,147 @@
+{
+  "scope": "Development archive (not held out): the remembered person answering StoryGuide by voice, mixed with relatives' memories. Fictional.",
+  "subject": "Tomasz Nowak",
+  "relation": "Grandfather",
+  "documents": [
+    {
+      "id": "t0",
+      "body": "Okay so, I was born in Gdansk in 1938, in the, uh, in the old town.",
+      "narrator": "self"
+    },
+    {
+      "id": "t1",
+      "body": "Um, I worked in the shipyard as a welder. Thirty years, thirty-one maybe.",
+      "narrator": "self"
+    },
+    {
+      "id": "t2",
+      "body": "My wife Halina, she was a seamstress. We married in 1962 in Saint Mary's.",
+      "narrator": "self"
+    },
+    {
+      "id": "t3",
+      "body": "My brother Jan went to Chicago in 1965 and, you know, he never came back.",
+      "narrator": "self"
+    },
+    {
+      "id": "t4",
+      "body": "Dziadek always said, 'A full table is a happy house.'"
+    },
+    {
+      "id": "t5",
+      "body": "Grandpa Tomasz carved little wooden birds for every grandchild."
+    },
+    {
+      "id": "t6",
+      "body": "My father was born in 1966 and he is an engineer in Warsaw."
+    },
+    {
+      "id": "t7",
+      "body": "I think I shook hands with Lech Walesa once, but, well, maybe it was someone else.",
+      "narrator": "self"
+    },
+    {
+      "id": "t8",
+      "body": "Every Christmas Eve he set an extra plate at the table for a stranger."
+    },
+    {
+      "id": "t9",
+      "body": "What mattered most to me, honestly, was that my children could study.",
+      "narrator": "self"
+    }
+  ],
+  "cases": [
+    {
+      "question": "Where was Tomasz born?",
+      "expected": "t0",
+      "category": "self_narration"
+    },
+    {
+      "question": "When was Tomasz born?",
+      "expected": "t0",
+      "category": "self_narration"
+    },
+    {
+      "question": "What did Tomasz do for work?",
+      "expected": "t1",
+      "category": "self_narration"
+    },
+    {
+      "question": "What was Tomasz's wife's job?",
+      "expected": "t2",
+      "category": "self_narration"
+    },
+    {
+      "question": "When did Tomasz get married?",
+      "expected": "t2",
+      "category": "self_narration"
+    },
+    {
+      "question": "Where did Tomasz's brother go?",
+      "expected": "t3",
+      "category": "relationship"
+    },
+    {
+      "question": "What did Tomasz always say?",
+      "expected": "t4",
+      "category": "first_person"
+    },
+    {
+      "question": "What did Tomasz carve?",
+      "expected": "t5",
+      "category": "first_person"
+    },
+    {
+      "question": "When was Tomasz's son born?",
+      "expected": "t6",
+      "category": "relationship"
+    },
+    {
+      "question": "Did Tomasz meet Lech Walesa?",
+      "expected": {
+        "uncertain": "t7"
+      },
+      "category": "uncertain"
+    },
+    {
+      "question": "What did Tomasz do on Christmas Eve?",
+      "expected": "t8",
+      "category": "oral_history"
+    },
+    {
+      "question": "What mattered most to Tomasz?",
+      "expected": "t9",
+      "category": "spoken"
+    },
+    {
+      "question": "When was Halina born?",
+      "expected": null,
+      "category": "abstention_trap"
+    },
+    {
+      "question": "When was Jan born?",
+      "expected": null,
+      "category": "attribution"
+    },
+    {
+      "question": "What was the name of the shipyard?",
+      "expected": null,
+      "category": "abstention_trap"
+    },
+    {
+      "question": "Where did Tomasz go to school?",
+      "expected": null,
+      "category": "unsupported"
+    },
+    {
+      "question": "When did Jan come back from Chicago?",
+      "expected": "t3",
+      "category": "negation"
+    },
+    {
+      "question": "Did Tomasz serve in the navy?",
+      "expected": null,
+      "category": "unsupported"
+    }
+  ]
+}

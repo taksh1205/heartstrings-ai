@@ -13,6 +13,10 @@ kinship composition maps every narrator-relative phrase onto the remembered pers
 
 Without a relation field, the narrator's relation is inferred from phrases such as
 "my grandmother Kamala" or "Grandpa Hiroshi" that put a kinship title next to the subject's name.
+
+A memory can also be narrated by the remembered person themself (``narrator == 'self'``): a
+StoryGuide answer that Nani recorded in her own voice. Then "I" *is* the subject and "my father"
+is the subject's father. The narrator is stored per memory, so one archive can mix both.
 """
 from __future__ import annotations
 
@@ -43,6 +47,22 @@ _KIN = ('mother|father|parents|grandmother|grandfather|grandparents|brother|sist
         'nephew|niece|stepmother|stepfather|in-laws|mom|mum|dad|grandma|grandpa|nani|dadi|nana|nanaji|dadaji')
 
 
+SELF = 'self'
+KIN_WORDS = {'mother', 'father', 'parents', 'grandmother', 'grandfather', 'grandparents', 'brother', 'sister',
+             'siblings', 'son', 'daughter', 'children', 'kids', 'uncle', 'aunt', 'cousin', 'husband', 'wife',
+             'grandson', 'granddaughter', 'grandchildren', 'nephew', 'niece', 'stepmother', 'stepfather', 'in-laws'}
+# Hesitations and discourse fillers that speech recognition keeps ("So, um, I was born...").
+FILLER = re.compile(r"(?:,\s*)?\b(?:um+|uh+|erm+|hmm+|you know|I mean)\b(?:\s*,)?", re.I)
+REPEAT = re.compile(r"\b(\w+)(?:,?\s+\1\b)+", re.I)
+
+
+def clean_speech(text):
+    """Remove fillers and stammered repeats ("we, we moved") from a copy used for model input."""
+    out = FILLER.sub(lambda m: ',' if m.group(0).startswith(',') and m.group(0).endswith(',') else '', text)
+    out = REPEAT.sub(r'\1', out)
+    return re.sub(r'\s{2,}', ' ', re.sub(r'\s+([,.;:!?])', r'\1', out)).strip()
+
+
 def canonical(word):
     """Canonical relation for a kinship word or form of address ("Nani" -> "grandmother")."""
     if not word:
@@ -62,6 +82,9 @@ def compose(narrator_relation, phrase_relation):
     p = canonical(phrase_relation)
     if not n or not p:
         return ('other', None)
+    if n == SELF:
+        # The person speaking about their own family: "my wife" is the subject's wife.
+        return ('relation', p) if p in KIN_WORDS else ('other', None)
     if p == n:
         return ('subject', None)
     female = n in FEMALE_SUBJECT
@@ -151,8 +174,11 @@ def resolve_for_models(text, archive):
     "Kamala's husband Ramesh worked ...". Displayed quotations always use the original text.
     """
     subject = archive.subject[0] if archive.subject else None
+    text = clean_speech(text)
     if not subject or not archive.narrator:
         return text
+    if archive.narrator == SELF:
+        return _resolve_self(text, subject)
     names = '|'.join(map(re.escape, archive.subject))
 
     def my_kin(m):
@@ -182,4 +208,20 @@ def resolve_for_models(text, archive):
     # A sentence that opens with the subject's pronoun is about the subject in a first-person archive.
     pronoun = 'She' if archive.narrator in FEMALE_SUBJECT else 'He'
     out = re.sub(rf"(^|(?<=[.!?]\s)){pronoun}\b", subject, out)
+    return out
+
+
+def _resolve_self(text, subject):
+    """'I trained as a nurse' -> 'Lidia trained as a nurse'; 'my husband Pavel' -> "Lidia's husband Pavel"."""
+    def kin(m):
+        rel = canonical(m.group('rel'))
+        name = m.group('name')
+        if m.group('det').casefold() == 'our' and rel not in {'children', 'kids', 'son', 'daughter', 'grandchildren'}:
+            return m.group(0)
+        return f"{subject}'s {rel}" + (f" {name}" if name else '')
+    out = MY_KIN.sub(kin, text)
+    for pattern, repl in ((r"\bI'm\b", f'{subject} is'), (r"\bI've\b", f'{subject} has'), (r"\bI'd\b", f'{subject} would'),
+                          (r"\bI'll\b", f'{subject} will'), (r"\bI\b", subject), (r"\bmyself\b", subject),
+                          (r"\b[Mm]y\b", f"{subject}'s"), (r"\bme\b", subject)):
+        out = re.sub(pattern, repl, out)
     return out

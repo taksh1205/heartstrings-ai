@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import re
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import narration
 
@@ -71,6 +71,7 @@ CAPITALIZED_NON_PERSON = MONTHS | DAYS | WH_WORDS | AUXILIARIES | PRONOUNS | {
     'easter', 'god', 'mr', 'mrs', 'ms', 'dr', 'saint', 'st', 'tell', 'show', 'list', 'give', 'please',
     'and', 'also', 'note', 'system', 'assistant', 'ignore', 'later', 'once', 'when', 'while', 'since',
     'until', 'our', 'my', 'your', 'this', 'that', 'these', 'those', 'there', 'here', 'then', 'yes', 'no',
+    'we', 'us', 'you', 'it', 'its', 'me', 'myself', 'ours', 'yours', 'okay', 'so', 'well', 'um', 'uh',
 }
 STOPWORDS = {
     'a', 'an', 'the', 'and', 'or', 'but', 'of', 'to', 'in', 'on', 'at', 'for', 'from', 'by', 'with', 'as',
@@ -241,9 +242,22 @@ class Archive:
     narrator: str | None = None                      # how the memories' writer relates to the subject
     titles: set = field(default_factory=set)         # forms of address meaning the subject ("Nani", "Dad")
 
+    def for_doc(self, doc):
+        """The archive as seen from one memory: its own narrator when it records one.
+
+        A StoryGuide answer the person recorded themself (``narrator: 'self'``) reads "I" as them
+        and "my wife" as their wife, while the rest of the archive keeps the StoryThread's narrator.
+        """
+        if (doc or {}).get('narrator') == narration.SELF and self.narrator != narration.SELF:
+            return replace(self, narrator=narration.SELF, titles=set())
+        return self
+
 
 def archive_people(docs, subject_name=None, relation=None):
     texts = [d['body'] for d in docs]
+    # Memories the person narrated themself say nothing about how the StoryThread's writer is related.
+    family_texts = [d['body'] for d in docs if d.get('narrator') != narration.SELF]
+    own = {i for i, d in enumerate(docs) if d.get('narrator') == narration.SELF}
     people = Counter()
     aliases = {}
     surnames = set()
@@ -306,11 +320,11 @@ def archive_people(docs, subject_name=None, relation=None):
     for name in subject:
         people[name] += 1
     # First-person narration: who "my grandmother", "Nani" and "my grandfather Ramesh" are.
-    narrator = narration.narrator_of(relation) or narration.infer_narrator(texts, subject)
+    narrator = narration.narrator_of(relation) or narration.infer_narrator(family_texts, subject)
     titles = narration.title_words(narrator)
     # "My grandmother Asha" names the remembered person even when the StoryThread is titled "Nani".
     if narrator:
-        for text in texts:
+        for text in family_texts:
             for m in narration.MY_KIN.finditer(text):
                 name = m.group('name')
                 if name and name.casefold() not in CAPITALIZED_NON_PERSON and name not in subject and \
@@ -321,12 +335,13 @@ def archive_people(docs, subject_name=None, relation=None):
         present = [n for n in subject if any(re.search(r'\b' + re.escape(n) + r'\b', t) for t in texts)]
         subject[:] = present + [n for n in subject if n not in present]
 
-    for text in texts:
+    for i, text in enumerate(texts):
+        speaker = narration.SELF if i in own else narrator
         for m in narration.MY_KIN.finditer(text):
             name = m.group('name')
             if not name or name.casefold() in CAPITALIZED_NON_PERSON:
                 continue
-            kind, rel = narration.compose(narrator, m.group('rel'))
+            kind, rel = narration.compose(speaker, m.group('rel'))
             if kind == 'relation':
                 aliases.setdefault(rel, set()).add(name)
                 if rel in {'husband', 'wife'}:
@@ -337,7 +352,7 @@ def archive_people(docs, subject_name=None, relation=None):
             name = m.group('name')
             if not m.group('title')[0].isupper() or not name or name.casefold() in CAPITALIZED_NON_PERSON:
                 continue
-            kind, rel = narration.compose(narrator, m.group('title'))
+            kind, rel = narration.compose(speaker, m.group('title'))
             if kind == 'relation':
                 aliases.setdefault(rel, set()).add(name)
                 if rel in {'husband', 'wife'}:
@@ -471,6 +486,8 @@ class Topic:
 def _narrator_topic(s, archive, reported):
     """Topics for first-person narration: "I ...", "My grandfather Ramesh ...", "Nani ..."."""
     if narration.NARRATOR_SELF.match(s) and s[:1] == 'I':
+        if archive.narrator == narration.SELF:
+            return Topic('name', tuple(archive.subject), reported=reported)
         return Topic('narrator', reported=reported)
     m = narration.MY_KIN.match(s)
     if m:
@@ -501,8 +518,13 @@ def _narrator_topic(s, archive, reported):
     return None
 
 
+SPOKEN_OPENER = re.compile(r"^(?:(?:so|well|um+|uh+|erm+|oh|okay|ok|and|yes|yeah|actually|sorry|you know|"
+                           r"i mean|see|now|look)\b[,.]?\s*)+", re.I)
+
+
 def _clause_topic(clause, archive):
     s = clause.strip().lstrip('"\'“‘(')
+    s = narration.clean_speech(SPOKEN_OPENER.sub('', s)) or s
     reported = False
     for _ in range(2):
         m = ACCORDING.match(s)
@@ -665,9 +687,12 @@ def has_value_for(question, passage, archive):
     return True
 
 
-JOB_PHRASE = re.compile(r"\b(?:was|is|became|worked as|trained as|served as|years as|career as) (?:an? |the )?[a-z]+(?:er|or|ist|ian|ant|"
-                        r"man|woman|wife|keeper|maker|smith|nurse|clerk|teacher|cook|chef|midwife|pilot|"
-                        r"engineer|doctor|lawyer|farmer|seamstress|tailor|carpenter|postman)\b")
+JOB_PHRASE = re.compile(r"\b(?:was|is|became|worked as|trained as|served as|years as|career as) (?:an? |the )?"
+                        r"(?:[a-z]+(?:er|or|ist|ian|ant|man|woman|keeper|maker|smith)|nurse|clerk|teacher|cook|chef|"
+                        r"midwife|pilot|engineer|doctor|lawyer|farmer|seamstress|tailor|carpenter|postman|"
+                        r"pharmacist|dentist|surgeon|nun|priest|monk|soldier|sailor|judge|secretary|librarian|"
+                        r"accountant|architect|electrician|plumber|mechanic|weaver|potter|baker|butcher|"
+                        r"cobbler|miner|fisherman|housewife|homemaker|maid|nanny|governess)\b")
 
 
 def content_overlap(question, passage):

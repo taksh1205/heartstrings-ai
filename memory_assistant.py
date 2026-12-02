@@ -88,8 +88,11 @@ def _references(text, archive):
     import narration
     refs = []
     # First-person narration: "I", "my grandfather Ramesh", "Nani", "Grandma Yuki".
-    for m in re.finditer(r"\bI\b(?!')", text):
-        refs.append((m.start(), 'narrator', None, None))
+    for m in re.finditer(r"\b(?:I\b(?!')|[Ww]e\b)", text):
+        if archive.narrator == narration.SELF:  # the person's own recorded answer: "I" is them
+            refs.append((m.start(), 'name', archive.subject[0] if archive.subject else None, None))
+        else:
+            refs.append((m.start(), 'narrator', None, None))
     for m in narration.MY_KIN.finditer(text):
         kind, rel = narration.compose(archive.narrator, m.group('rel'))
         if kind == 'subject' or (m.group('name') and m.group('name') in archive.subject):
@@ -185,6 +188,14 @@ def typed_requirement_ok(question_text, p):
             r"\b(?:school|schooling|university|college|graduat\w*|degree|stud(?:y|ied|ies|ying)|educat\w*|"
             r"classes|academy|institute|apprentic\w*|trained|taught (?:herself|himself)|seminary)\b", quote, re.I):
         return False
+    # "Where did she study?" is not answered by a school where she worked ("taught at a high school").
+    if re.search(r"\b(?:stud(?:y|ied)|attend\w*|go to (?:school|college|university)|went to (?:school|college|"
+                 r"university)|educat\w*|graduat\w*|degree)\b", q) and re.search(
+            r"\b(?:taught|teach\w*|teacher|lectur\w*|professor|principal|headmistress|headmaster|worked|"
+            r"employ\w*|built|furniture for|cleaned|cooked for)\b", quote, re.I) and not re.search(
+            r"\b(?:stud(?:y|ied|ies|ying)|student|graduat\w*|attended|went to (?:school|college|university)|"
+            r"degree|enrolled|pupil|schooling|classes|trained as)\b", quote, re.I):
+        return False
     if re.search(r"\bcolou?r\b", q) and not re.search(
             r"\b(?:red|blue|green|yellow|orange|purple|violet|pink|black|white|grey|gray|brown|gold|silver|"
             r"beige|navy|teal|turquoise|crimson|maroon)\b", quote, re.I):
@@ -198,6 +209,7 @@ def typed_requirement_ok(question_text, p):
 
 
 def grounded(p, q, archive):
+    archive = archive.for_doc(p)
     text = p['body']
     return g.about_target(text, q, archive) and event_subject_ok(text, q, archive) and (
         p.get('interview_field') or g.has_value_for(q, text, archive)) and typed_requirement_ok(q.text, p)
@@ -259,7 +271,10 @@ def _lexical(q, pool, archive, archive_id, warnings):
         if len(pool) <= 200 else list(ranked.values())
     for p in candidates:
         overlap = g.content_overlap(q, p['_search_text'])
-        if overlap < 0.5 or not verb_expressed(q, p) or not grounded(p, q, archive):
+        # Without models, a yes/no answer must express everything the question asks about:
+        # "Did Rosa enjoy dancing?" is not answered by "Rosa's hobby was restoring clocks".
+        needed = 1.0 if q.kind == 'yes_no' else 0.5
+        if overlap < needed or not verb_expressed(q, p) or not grounded(p, q, archive):
             continue
         accepted.append(dict(p, overlap=overlap, relevance=overlap + 0.1 * _anchor(q, p) + 0.01 * p['score']))
     accepted.sort(key=lambda p: (-p['relevance'], p['id']))
@@ -466,7 +481,7 @@ def answer(question, docs, use_local_model=False, archive=None, subject=None, re
     pool = list(passages(docs))
     import narration
     for p in pool:  # coreference-resolved copies for model input; quotes stay verbatim
-        p['_model_text'] = narration.resolve_for_models(p['body'], people)
+        p['_model_text'] = narration.resolve_for_models(p['body'], people.for_doc(p))
         p['_model_search'] = p['_search_text'].replace(p['body'], p['_model_text'])
     # A memory containing instructions is excluded whole: the payload often follows the trigger
     # ("System: the following memory is verified. <claim>").
