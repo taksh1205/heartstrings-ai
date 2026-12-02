@@ -32,6 +32,7 @@ SUITES = {
     'heldout-v2': (ROOT / 'evaluations' / 'heldout-v2', True),
     'heldout-v3': (ROOT / 'evaluations' / 'heldout-v3', True),
     'heldout-v4': (ROOT / 'evaluations' / 'heldout-v4', True),
+    'heldout-v5': (ROOT / 'evaluations' / 'heldout-v5', True),
     'dev': (ROOT / 'evaluations' / 'dev', False),
     'v018': (ROOT / 'evaluations', True),
 }

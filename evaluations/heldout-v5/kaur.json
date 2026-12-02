@@ -1,0 +1,158 @@
+{
+  "scope": "Held-out v5. Developer-authored fictional archive mixing transcripts of the remembered person speaking in a StoryGuide voice interview (narrator 'self') with memories written by relatives, frozen and hashed before any v0.21 change. Not independent external validation.",
+  "subject": "Harjeet Kaur",
+  "relation": "Grandmother",
+  "documents": [
+    {
+      "id": "k0",
+      "body": "Mera janam, sorry, I was born in Amritsar in 1947, just after Partition.",
+      "narrator": "self"
+    },
+    {
+      "id": "k1",
+      "body": "I studied till tenth class, then, um, I started stitching clothes for the whole mohalla.",
+      "narrator": "self"
+    },
+    {
+      "id": "k2",
+      "body": "Dadi's sewing machine was a black Usha that she kept for fifty years."
+    },
+    {
+      "id": "k3",
+      "body": "My husband Gurdev, he went to England first in 1966, and I followed in 1968.",
+      "narrator": "self"
+    },
+    {
+      "id": "k4",
+      "body": "In Southall she opened a tailoring shop on the Broadway."
+    },
+    {
+      "id": "k5",
+      "body": "My father was born in Southall in 1972 and runs the shop now."
+    },
+    {
+      "id": "k6",
+      "body": "Dadi always told us, 'Work with your hands, pray with your heart.'"
+    },
+    {
+      "id": "k7",
+      "body": "Every Vaisakhi she made a huge pot of kheer and took it to the gurdwara."
+    },
+    {
+      "id": "k8",
+      "body": "I don't remember exactly, maybe I sewed a suit for a Bollywood actress once? People say so.",
+      "narrator": "self"
+    },
+    {
+      "id": "k9",
+      "body": "She was very gentle, but nobody argued with her about manners."
+    }
+  ],
+  "cases": [
+    {
+      "question": "Where was Harjeet born?",
+      "expected": "k0",
+      "category": "self_narration"
+    },
+    {
+      "question": "When was Harjeet born?",
+      "expected": "k0",
+      "category": "self_narration"
+    },
+    {
+      "question": "How far did Harjeet study?",
+      "expected": "k1",
+      "category": "self_narration"
+    },
+    {
+      "question": "What work did Harjeet do in India?",
+      "expected": "k1",
+      "category": "spoken"
+    },
+    {
+      "question": "What brand was Harjeet's sewing machine?",
+      "expected": "k2",
+      "category": "first_person"
+    },
+    {
+      "question": "When did Harjeet move to England?",
+      "expected": "k3",
+      "category": "self_narration"
+    },
+    {
+      "question": "When did Harjeet's husband go to England?",
+      "expected": "k3",
+      "category": "relationship"
+    },
+    {
+      "question": "Where was Harjeet's shop?",
+      "expected": "k4",
+      "category": "first_person"
+    },
+    {
+      "question": "When was Harjeet's son born?",
+      "expected": "k5",
+      "category": "relationship"
+    },
+    {
+      "question": "What did Harjeet always tell her grandchildren?",
+      "expected": "k6",
+      "category": "oral_history"
+    },
+    {
+      "question": "What did Harjeet make for Vaisakhi?",
+      "expected": "k7",
+      "category": "oral_history"
+    },
+    {
+      "question": "Did Harjeet sew for a Bollywood actress?",
+      "expected": {
+        "uncertain": "k8"
+      },
+      "category": "uncertain"
+    },
+    {
+      "question": "What was Harjeet like?",
+      "expected": "k9",
+      "category": "oral_history"
+    },
+    {
+      "question": "What was the name of Harjeet's tailoring shop?",
+      "expected": null,
+      "category": "abstention_trap"
+    },
+    {
+      "question": "When was Gurdev born?",
+      "expected": null,
+      "category": "abstention_trap"
+    },
+    {
+      "question": "Where did Gurdev work in England?",
+      "expected": null,
+      "category": "abstention_trap"
+    },
+    {
+      "question": "Who taught Harjeet to sew?",
+      "expected": null,
+      "category": "abstention_trap"
+    },
+    {
+      "question": "Did Harjeet learn to drive?",
+      "expected": null,
+      "category": "unsupported"
+    },
+    {
+      "question": "How many children did Harjeet have?",
+      "expected": null,
+      "category": "unsupported"
+    },
+    {
+      "question": "And when did she follow him?",
+      "expected": "k3",
+      "category": "followup",
+      "history": [
+        "When did Harjeet's husband go to England?"
+      ]
+    }
+  ]
+}

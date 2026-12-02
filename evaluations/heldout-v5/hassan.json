@@ -1,0 +1,164 @@
+{
+  "scope": "Held-out v5. Developer-authored fictional archive mixing transcripts of the remembered person speaking in a StoryGuide voice interview (narrator 'self') with memories written by relatives, frozen and hashed before any v0.21 change. Not independent external validation.",
+  "subject": "Yusuf Hassan",
+  "relation": "Grandfather",
+  "documents": [
+    {
+      "id": "h0",
+      "body": "So, um, I was born in Alexandria. That was in 1944, near the old harbour.",
+      "narrator": "self"
+    },
+    {
+      "id": "h1",
+      "body": "I worked as a ship's radio officer for, uh, twenty-two years. Mostly on cargo ships to Genoa.",
+      "narrator": "self"
+    },
+    {
+      "id": "h2",
+      "body": "My wife Samira, she was a pharmacist. We married in 1969.",
+      "narrator": "self"
+    },
+    {
+      "id": "h3",
+      "body": "My father always told me, you know, 'A man who listens learns twice.'",
+      "narrator": "self"
+    },
+    {
+      "id": "h4",
+      "body": "Grandpa Yusuf taught all of us to play backgammon on the balcony."
+    },
+    {
+      "id": "h5",
+      "body": "My grandfather moved to Marseille in 1981 and opened a small electronics repair shop."
+    },
+    {
+      "id": "h6",
+      "body": "I think, maybe, I met Umm Kulthum once at a concert, but I was very young. I'm not sure it was her.",
+      "narrator": "self"
+    },
+    {
+      "id": "h7",
+      "body": "Every Ramadan he made qatayef for the whole building."
+    },
+    {
+      "id": "h8",
+      "body": "My mother, his daughter Nadia, was born in Cairo in 1970 and became a teacher."
+    },
+    {
+      "id": "h9",
+      "body": "Our neighbour Karim says Grandpa fixed radios for free during the war."
+    },
+    {
+      "id": "h10",
+      "body": "The most important thing, the most important, is to be honest with your family.",
+      "narrator": "self"
+    }
+  ],
+  "cases": [
+    {
+      "question": "Where was Yusuf born?",
+      "expected": "h0",
+      "category": "self_narration"
+    },
+    {
+      "question": "When was Yusuf born?",
+      "expected": "h0",
+      "category": "self_narration"
+    },
+    {
+      "question": "What did Yusuf do for work?",
+      "expected": "h1",
+      "category": "self_narration"
+    },
+    {
+      "question": "Where did Yusuf's ships sail to?",
+      "expected": "h1",
+      "category": "spoken"
+    },
+    {
+      "question": "What was Yusuf's wife's job?",
+      "expected": "h2",
+      "category": "self_narration"
+    },
+    {
+      "question": "When did Yusuf get married?",
+      "expected": "h2",
+      "category": "self_narration"
+    },
+    {
+      "question": "What did Yusuf's father tell him?",
+      "expected": "h3",
+      "category": "spoken"
+    },
+    {
+      "question": "What game did Yusuf teach his grandchildren?",
+      "expected": "h4",
+      "category": "first_person"
+    },
+    {
+      "question": "When did Yusuf move to Marseille?",
+      "expected": "h5",
+      "category": "first_person"
+    },
+    {
+      "question": "Did Yusuf meet Umm Kulthum?",
+      "expected": {
+        "uncertain": "h6"
+      },
+      "category": "uncertain"
+    },
+    {
+      "question": "What did Yusuf cook during Ramadan?",
+      "expected": "h7",
+      "category": "oral_history"
+    },
+    {
+      "question": "What advice did Yusuf give?",
+      "expected": "h10",
+      "category": "spoken"
+    },
+    {
+      "question": "When was Yusuf's daughter born?",
+      "expected": "h8",
+      "category": "relationship"
+    },
+    {
+      "question": "When was Samira born?",
+      "expected": null,
+      "category": "abstention_trap"
+    },
+    {
+      "question": "Where was Yusuf's father born?",
+      "expected": null,
+      "category": "abstention_trap"
+    },
+    {
+      "question": "What was the name of Yusuf's electronics shop?",
+      "expected": null,
+      "category": "abstention_trap"
+    },
+    {
+      "question": "Did Yusuf serve in the army?",
+      "expected": null,
+      "category": "unsupported"
+    },
+    {
+      "question": "What did Yusuf study at university?",
+      "expected": null,
+      "category": "unsupported"
+    },
+    {
+      "question": "When did Yusuf die?",
+      "expected": null,
+      "category": "unsupported"
+    },
+    {
+      "question": "And where did she work?",
+      "expected": "h2",
+      "category": "followup",
+      "history": [
+        "Who was Yusuf's wife?"
+      ]
+    }
+  ]
+}

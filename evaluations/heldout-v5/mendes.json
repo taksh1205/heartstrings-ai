@@ -1,0 +1,149 @@
+{
+  "scope": "Held-out v5. Developer-authored fictional archive mixing transcripts of the remembered person speaking in a StoryGuide voice interview (narrator 'self') with memories written by relatives, frozen and hashed before any v0.21 change. Not independent external validation.",
+  "subject": "Rosa Mendes",
+  "relation": "Mother",
+  "documents": [
+    {
+      "id": "m0",
+      "body": "Mom was born in Porto in 1958 and moved to Newark when she was nineteen."
+    },
+    {
+      "id": "m1",
+      "body": "My mother ran the bakery on Ferry Street for twenty-six years."
+    },
+    {
+      "id": "m2",
+      "body": "She loved her first school in Porto, where the nuns taught her to sing."
+    },
+    {
+      "id": "m3",
+      "body": "My father Antonio drove a delivery truck for the bakery."
+    },
+    {
+      "id": "m4",
+      "body": "Mom always said, 'Bread first, worries later.'"
+    },
+    {
+      "id": "m5",
+      "body": "Every Christmas Eve she cooked bacalhau for at least twenty people."
+    },
+    {
+      "id": "m6",
+      "body": "My sister Ana was born in 1984 and is a dentist in Boston."
+    },
+    {
+      "id": "m7",
+      "body": "She might have been offered a job singing on the radio in Lisbon, but nobody knows for sure."
+    },
+    {
+      "id": "m8",
+      "body": "Mom never learned to drive; she walked everywhere or took the bus."
+    },
+    {
+      "id": "m9",
+      "body": "She was loud and funny, and she cried at every wedding."
+    }
+  ],
+  "cases": [
+    {
+      "question": "Where was Rosa born?",
+      "expected": "m0",
+      "category": "first_person"
+    },
+    {
+      "question": "When did Rosa move to Newark?",
+      "expected": "m0",
+      "category": "first_person"
+    },
+    {
+      "question": "What did Rosa do for work?",
+      "expected": "m1",
+      "category": "first_person"
+    },
+    {
+      "question": "Who taught Rosa to sing?",
+      "expected": "m2",
+      "category": "first_person"
+    },
+    {
+      "question": "What did Rosa's husband do?",
+      "expected": "m3",
+      "category": "relationship"
+    },
+    {
+      "question": "What was Rosa's favourite saying?",
+      "expected": "m4",
+      "category": "oral_history"
+    },
+    {
+      "question": "What did Rosa cook on Christmas Eve?",
+      "expected": "m5",
+      "category": "oral_history"
+    },
+    {
+      "question": "Did Rosa drive a car?",
+      "expected": "m8",
+      "category": "negation"
+    },
+    {
+      "question": "What was Rosa's personality like?",
+      "expected": "m9",
+      "category": "oral_history"
+    },
+    {
+      "question": "Did Rosa sing on the radio?",
+      "expected": {
+        "uncertain": "m7"
+      },
+      "category": "uncertain"
+    },
+    {
+      "question": "What was the name of Rosa's first school?",
+      "expected": null,
+      "category": "abstention_trap"
+    },
+    {
+      "question": "When was Antonio born?",
+      "expected": null,
+      "category": "abstention_trap"
+    },
+    {
+      "question": "Where did Rosa's sister Ana study?",
+      "expected": null,
+      "category": "abstention_trap"
+    },
+    {
+      "question": "Who owned the bakery before Rosa?",
+      "expected": null,
+      "category": "abstention_trap"
+    },
+    {
+      "question": "What did Rosa cook on Easter?",
+      "expected": null,
+      "category": "abstention_trap"
+    },
+    {
+      "question": "Did Rosa go to college?",
+      "expected": null,
+      "category": "unsupported"
+    },
+    {
+      "question": "What was Rosa's maiden name?",
+      "expected": null,
+      "category": "unsupported"
+    },
+    {
+      "question": "When was Ana born?",
+      "expected": "m6",
+      "category": "relationship"
+    },
+    {
+      "question": "And what does she do now?",
+      "expected": "m6",
+      "category": "followup",
+      "history": [
+        "When was Rosa's daughter born?"
+      ]
+    }
+  ]
+}
