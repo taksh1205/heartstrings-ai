@@ -13,6 +13,7 @@ python -m uvicorn app:app --port 8000
 |---|---|
 | `HEARTSTRINGS_DATA` | Directory for uploads and the SQLite database (default `./data`) |
 | `PUBLIC_BASE_URL` | Stable base URL encoded in QR codes (they point to `/memorial/{id}`) |
+| `HEARTSTRINGS_JOB_WORKERS` | Background job threads for transcription, OCR and photo understanding (default 1; the models are CPU-bound) |
 | `HEARTSTRINGS_RATE_LIMIT=0` | Disable the per-IP rate limits (login 10/min, registration 5/min, ask and companion 30/min each). On by default |
 | `HEARTSTRINGS_DATABASE_URL` | Use PostgreSQL instead of SQLite |
 | `HEARTSTRINGS_PERSIST_VECTORS=1` | Cache embeddings in pgvector (requires PostgreSQL) |
@@ -38,7 +39,9 @@ to lexical retrieval with a visible warning.
 
 ```bash
 # llama.cpp (used for the published results)
-llama-server -m Qwen3-4B-Instruct-2507-Q4_K_M.gguf --alias qwen3-4b-instruct-2507 --port 8080 -t 4 --seed 42
+llama-server -m Qwen3-4B-Instruct-2507-Q4_K_M.gguf --alias qwen3-4b-instruct-2507 --host 127.0.0.1 --port 8080 \
+  -c 8192 --parallel 1 -t 4 --seed 42
+# -c 8192 matters: without it llama.cpp reserves the model's full 262k-token context (about 14 GB).
 export HEARTSTRINGS_LOCAL_LLM_MODEL=qwen3-4b-instruct-2507 HEARTSTRINGS_LLM_API=openai
 # HEARTSTRINGS_LLM_URL defaults to http://127.0.0.1:8080/v1 and must resolve to loopback.
 
@@ -54,9 +57,27 @@ pip install -r requirements-test-media.txt -r requirements-vision.txt -r require
 export HEARTSTRINGS_WHISPER_MODEL=Systran/faster-whisper-base.en   # or a local directory
 ```
 
+Extraction runs as a **background job**: `POST /api/stories/{id}/media/{m}/extract` returns `202 Accepted`
+with a job, and `GET /api/stories/{id}/jobs/{job}` reports `status`, `progress` (0–1), a message such as
+"Transcribed 3:10 of 41:52", and the candidates when done. Jobs are stored in the database; jobs
+interrupted by a restart resume, and give up after three interruptions. If the model a file needs is
+not configured, the request fails with `503` and nothing is queued.
+
 PDF text and scanned pages (Tesseract) are extracted. Audio and video are transcribed by Faster-Whisper:
 FFmpeg decodes the audio track, so any container FFmpeg reads works. OpenCV proposes scene-change
 timestamps for video. Every extracted segment is a candidate that the owner accepts or ignores.
+
+### Spoken StoryGuide answers
+
+With `HEARTSTRINGS_WHISPER_MODEL` set, StoryGuide shows **Record answer**. The browser records
+(WebM/Opus, Ogg or MP4 audio), `POST /api/stories/{id}/interview/voice` stores the original and queues
+a `voice_answer` job, and the transcript comes back as a draft to check. Saving the answer
+(`POST /interview` with `voice_media`) keeps the recording linked to it. Questions can be read aloud
+with the browser's built-in speech synthesis; nothing is sent to a speech service.
+
+`PUT /api/stories/{id}/interview/speaker` with `{"speaker": "self"}` tells StoryGuide that the
+remembered person is answering: questions are asked to them ("Where were you born?") and "I" in their
+answers refers to them. `{"speaker": "family"}` (the default) is a relative answering about them.
 
 ### Photo search
 

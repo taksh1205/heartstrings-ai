@@ -12,7 +12,8 @@ measure specific failure modes; they are **not** an estimate of accuracy on real
 | `evaluations/dev/` | 37 | Development and calibration | no |
 | `evaluations/heldout-v2/` | 100 | Held out for v0.19-rc, then development | commit `6f84bb1`, before any AI change |
 | `evaluations/heldout-v3/` | 82 | Held out for v0.19, then development | commit `8b2c374`, before any change motivated by v2 failures |
-| `evaluations/heldout-v4/` | 72 | **Held out for v0.20**: first-person narration, oral-history questions | commit `5279bff`, before any v0.20 change |
+| `evaluations/heldout-v4/` | 72 | Held out for v0.20, then development | commit `5279bff`, before any v0.20 change |
+| `evaluations/heldout-v5/` | 79 | **Held out for v0.21**: spoken answers by the person themself, abstention traps | commit `4d605cd`, before any v0.21 change |
 
 1. Held-out v2 (5 archives) was committed and pushed before any v0.19 code change.
 2. v0.19-rc was developed on the dev set and the v0.18 archives, then run on v2 **once**
@@ -28,6 +29,9 @@ measure specific failure modes; they are **not** an estimate of accuracy on real
 5. v3 was run **once** per configuration. Its failures are listed below and were not fixed in v0.19.
 6. For v0.20, held-out v4 (first-person narration) was committed and pushed before any v0.20 change,
    then run **once** per configuration against both v0.19 and v0.20.
+7. For v0.21, held-out v5 was committed and pushed first (`4d605cd`), and v0.20 was run on it once per
+   configuration as the baseline (`d9a173d`). Its individual failures were not opened until the v0.21
+   run. Development used v4, the earlier sets and a new development archive of recorded answers.
 
 The evaluator answers each question through the same path as `POST /api/stories/{id}/companion`
 (follow-up resolution, then the answer pipeline). Labels:
@@ -38,6 +42,52 @@ The evaluator answers each question through the same path as `POST /api/stories/
 | unsupported (`null`) | No evidence is presented (abstention) |
 | uncertain (`{"uncertain": id}`) | Not asserted as fact: flagged `uncertain` citing that memory, or withheld |
 | conflict (`{"conflict": [ids]}`) | Flagged `conflict` and every listed memory cited |
+
+## Results: held-out v5 (v0.21, run once)
+
+v5 mixes two kinds of memory: **transcripts of the remembered person answering StoryGuide out loud**
+("So, um, I was born in Alexandria…", marked `narrator: self`, as the application records it) and
+memories written by relatives. 16 of its 27 unanswerable questions are **abstention traps** that share
+most of their words with a real memory. Baseline: v0.20 (`4d605cd`); v0.21 at `949751a`.
+
+| Configuration | Overall | Answerable top-1 | Unsupported abstention | Self-narrated | Abstention traps | Median latency |
+|---|---:|---:|---:|---:|---:|---:|
+| v0.20 lexical | 43/79 (54.4%) | 18/48 | 22/27 | 0/13 | 13/16 | 4 ms |
+| **v0.21 lexical** | **59/79 (74.7%)** | **32/48** | **23/27** | **10/13** | 13/16 | 5 ms |
+| v0.20 neural | 53/79 (67.1%) | 25/48 | 25/27 | 1/13 | 16/16 | 0.15 s |
+| **v0.21 neural** | **68/79 (86.1%)** | **38/48** | **26/27** | **11/13** | 16/16 | 0.13 s |
+| v0.20 neural + local LLM | 55/79 (69.6%) | 27/48 | 25/27 | 1/13 | 16/16 | 3.4 s |
+| **v0.21 neural + local LLM** | **71/79 (89.9%)** | **42/48** | 25/27 | **11/13** | 15/16 | 3.8 s |
+
+Before v0.21, a recorded answer such as "I trained as a nurse" was read as the *grandchild* speaking
+and never used for the grandmother; with the per-memory narrator it is hers. Abstention did not fall
+while answer accuracy rose.
+
+### Every held-out v5 failure (v0.21)
+
+Failures in every configuration:
+
+* **The answer is in the next sentence.** "So, um, I was born in Alexandria. That was in 1944…":
+  "When was Yusuf born?" needs "That was in 1944" linked to the birth. Sentence-level evidence cannot.
+* **A different verb for the same event.** "My husband Gurdev, he went to England first in 1966, and I
+  followed in 1968" does not answer "When did Harjeet move to England?" for any tier, nor the
+  follow-up "And when did she follow him?".
+* **Brand questions require the word "brand".** "Dadi's sewing machine was a black Usha" is
+  withheld for "What brand was…?"; the rule is deliberately conservative.
+* **Follow-up resolution.** "And where did she work?" after "Who was Yusuf's wife?" is not answered by
+  "she was a pharmacist" (a job, not a workplace).
+
+Configuration-specific:
+
+* Lexical: oral-history paraphrases ("What did Yusuf cook during Ramadan?" for "he made qatayef"),
+  "What was Lidia like?" ranked a different memory first, and four unsupported questions were answered
+  by concept overlap ("Did Yusuf serve in the army?" by "fixed radios … during the war"; "What did Rosa
+  cook on Easter?" by her Christmas Eve bacalhau).
+* Neural: "What advice did Yusuf give?" ranked "taught all of us to play backgammon" first;
+  "Where did Yusuf's ships sail to?" was withheld; "What did Rosa do for work?" was flagged uncertain
+  because a hedged radio-singing memory ranked first.
+* Local LLM: two unanswerable questions were flagged *uncertain* instead of withheld ("Did Yusuf
+  serve in the army?", "Where did Pavel work?").
 
 ## Results: held-out v4 (v0.20, run once)
 
@@ -99,13 +149,18 @@ paraphrase 10/12, negation 3/4, injection 2/3, unsupported 10/11, uncertain 4/4,
 
 ## Development sets (not held out)
 
-| Set | v0.18 | v0.20 lexical | v0.20 neural |
-|---|---:|---:|---:|
-| v0.18 archives (64) | 50 (28/32 top-1, 22/32 abstention) | 61 (32/32, 29/32) | 60 |
-| dev (37) | 13 | 36 | 37 |
-| v2 (100) | 36 | 92 | 93 |
-| v3 (82) | 31 | 68 | 69 |
-| v4 after its held-out run (72) | — | 52 | 67 |
+| Set | v0.18 | v0.20 lexical | v0.20 neural | v0.21 lexical | v0.21 neural |
+|---|---:|---:|---:|---:|---:|
+| v0.18 archives (64) | 50 (28/32 top-1, 22/32 abstention) | 61 (32/32, 29/32) | 60 | 61 | 60 |
+| dev (37 until v0.20; 55 with the recorded-answers archive) | 13 | 36 | 37 | 54/55 | 51/55 |
+| v2 (100) | 36 | 92 | 93 | 94 | 93 |
+| v3 (82) | 31 | 68 | 69 | 68 | 69 |
+| v4 after its held-out run (72) | — | 52 | 67 | 54 (abstention 16/18) | 67 |
+
+v0.21's development changes were general: pronouns such as "We" are never learned as names, a
+school where someone *worked* does not answer where they *studied*, and without models a yes/no
+answer must express everything the question asks. On v4 these raised lexical abstention from 12/18
+to 16/18 without losing answers.
 
 Three of the remaining v0.18 "failures" are a policy change. Memories such as "Perhaps her salary
 was 300 dirhams" are now shown flagged as *uncertain*, while the frozen v0.18 labels expect
@@ -159,20 +214,21 @@ What these show:
 ## Reproduce
 
 ```bash
-python scripts/evaluate_suite.py --suite heldout-v4                       # lexical (default)
+python scripts/evaluate_suite.py --suite heldout-v5                       # lexical (default)
 
 export HEARTSTRINGS_EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2 \
        HEARTSTRINGS_RERANK_MODEL=cross-encoder/ms-marco-MiniLM-L-6-v2 \
        HEARTSTRINGS_QA_MODEL=deepset/roberta-base-squad2 \
        HEARTSTRINGS_NLI_MODEL=cross-encoder/nli-deberta-v3-small
-python scripts/evaluate_suite.py --suite heldout-v4 --require-neural      # neural
+python scripts/evaluate_suite.py --suite heldout-v5 --require-neural      # neural
 
-llama-server -m Qwen3-4B-Instruct-2507-Q4_K_M.gguf --alias qwen3-4b-instruct-2507 --port 8080 -t 4 --seed 42 &
+llama-server -m Qwen3-4B-Instruct-2507-Q4_K_M.gguf --alias qwen3-4b-instruct-2507 --host 127.0.0.1 --port 8080 \
+  -c 8192 --parallel 1 -t 4 --seed 42 &   # -c 8192: the default context needs ~14 GB
 HEARTSTRINGS_LOCAL_LLM_MODEL=qwen3-4b-instruct-2507 HEARTSTRINGS_LLM_API=openai \
-  python scripts/evaluate_suite.py --suite heldout-v4 --require-neural    # neural + local LLM
+  python scripts/evaluate_suite.py --suite heldout-v5 --require-neural    # neural + local LLM
 ```
 
-CI runs the lexical tier on v0.18, v2, v3 and v4 and the neural tier on v3 and v4 on every push,
+CI runs the lexical tier on v0.18, v2, v3, v4 and v5 and the neural tier on v3, v4 and v5 on every push,
 failing if a result drops below this release's measurement.
 
 To evaluate your own fictional archive in the same format, use `scripts/evaluate_external.py`

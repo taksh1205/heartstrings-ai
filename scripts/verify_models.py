@@ -148,6 +148,67 @@ def check_speech():
     return out
 
 
+SELF_SPOKEN = 'I was born in Lisbon in nineteen forty one. Later I worked as a nurse for thirty years.'
+
+
+def check_spoken_interview():
+    """A recorded StoryGuide answer through the real API: background Whisper job, the person's own
+    narration ("I" is her), and an answer whose quote plays its own seconds of the recording."""
+    import time as _time
+    engine = shutil.which('espeak-ng') or shutil.which('espeak')
+    if not engine:
+        raise RuntimeError('espeak-ng is required to synthesise test speech')
+    with tempfile.TemporaryDirectory() as folder:
+        os.environ['HEARTSTRINGS_DATA'] = folder
+        os.environ['HEARTSTRINGS_RATE_LIMIT'] = '0'
+        os.environ.pop('HEARTSTRINGS_DATABASE_URL', None)
+        wav = Path(folder) / 'answer.wav'
+        parts = []
+        for i, sentence in enumerate(re.split(r'(?<=\.)\s+', SELF_SPOKEN)):
+            parts.append(Path(folder) / f'part{i}.wav')
+            subprocess.run([engine, '-v', 'en-us+f3', '-s', '140', '-w', str(parts[-1]), sentence], check=True, capture_output=True)
+        # A natural pause between sentences, as when someone stops to remember.
+        inputs = sum((['-i', str(x)] for x in parts), [])
+        chain = ''.join(f'[{i}:a]apad=pad_dur=1.2[a{i}];' for i in range(len(parts)))
+        chain += ''.join(f'[a{i}]' for i in range(len(parts))) + f'concat=n={len(parts)}:v=0:a=1[out]'
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *inputs, '-filter_complex', chain, '-map', '[out]', str(wav)],
+                       check=True, capture_output=True)
+        from fastapi.testclient import TestClient
+        from app import app
+        c = TestClient(app)
+        token = c.post('/api/register', json={'email': 'verify-voice@example.test', 'password': 'fictional-pass-123'}).json()['token']
+        h = {'Authorization': 'Bearer ' + token}
+        p = '/api/stories/' + c.post('/api/stories', headers=h, json={'name': 'Ines Calloway', 'relation': 'Grandmother'}).json()['id']
+        state = c.put(p + '/interview/speaker', headers=h, json={'speaker': 'self'}).json()
+        started = _time.perf_counter()
+        job = c.post(p + '/interview/voice', headers=h, files={'file': ('answer.wav', wav.read_bytes(), 'audio/wav')}).json()
+        while job['status'] in ('queued', 'running'):
+            _time.sleep(0.2)
+            job = c.get(p + '/jobs/' + job['id'], headers=h).json()
+        transcribe_s = round(_time.perf_counter() - started, 2)
+        if job['status'] != 'done':
+            return {'passed': False, 'job': job}
+        voice = job['result']
+        c.post(p + '/interview', headers=h, json={'revision': state['revision'], 'answer': voice['transcript'],
+                                                  'voice_media': voice['media_id']})
+        rows = []
+        for question, needle in [('Where was Ines born?', 'Lisbon'), ('What did Ines do for work?', 'nurse')]:
+            v = c.post(p + '/companion', headers=h, json={'question': question}).json()
+            e = (v['evidence'] or [{}])[0]
+            segment = next((s for s in voice['segments'] if needle.casefold() in
+                            voice['transcript'][s['char_start']:s['char_end']].casefold()), None)
+            expected = f"{segment['start']:.2f}–{segment['end']:.2f}s" if segment else None
+            rows.append({'question': question, 'answerability': v['answerability'], 'quote': e.get('quote'),
+                         'locator': e.get('locator'), 'expected_locator': expected,
+                         'passed': v['answerability'] == 'answered' and e.get('media_id') == voice['media_id']
+                         and expected is not None and e.get('locator') == expected})
+    return {'reference': SELF_SPOKEN, 'transcript': voice['transcript'], 'wer': wer(SELF_SPOKEN, voice['transcript']),
+            'segments': voice['segments'], 'transcription_seconds': transcribe_s, 'cases': rows,
+            'audio_source': 'espeak-ng synthetic voice (fictional text)',
+            # Each answer plays its own sentence, not the whole recording.
+            'passed': all(r['passed'] for r in rows) and rows[0]['locator'] != rows[1]['locator']}
+
+
 def check_companion():
     """The full neural answer pipeline on a small fictional archive."""
     from memory_assistant import answer
@@ -254,7 +315,8 @@ def check_photos():
 
 CHECKS = {'sentence_embeddings': check_embeddings, 'cross_encoder_reranking': check_reranker,
           'extractive_qa': check_qa, 'nli_entailment': check_nli, 'whisper_audio_and_video': check_speech,
-          'companion_neural_pipeline': check_companion, 'photo_search': check_photos, 'local_llm': check_llm}
+          'companion_neural_pipeline': check_companion, 'photo_search': check_photos,
+          'spoken_interview': check_spoken_interview, 'local_llm': check_llm}
 
 
 def main():

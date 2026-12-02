@@ -97,3 +97,16 @@ def test_recordings_are_private_until_answered_and_unfinished_ones_wait(whisper,
     assert c.post(p + '/interview/voice', headers=owner, files={'file': ('a.txt', b'hi', 'text/plain')}).status_code == 415
     monkeypatch.setattr(media_intelligence, 'unavailable', lambda mime: 'Speech transcription is not configured.')
     assert c.post(p + '/interview/voice', headers=owner, files={'file': ('a.webm', b'x', 'audio/webm')}).status_code == 503
+
+
+def test_pauses_split_unpunctuated_transcripts():
+    """Speech recognition often omits full stops; each heard pause still ends a quotable passage."""
+    from memory_assistant import answer
+    doc = {'id': 'v', 'body': 'I was born in Lisbon in 1941 Later I worked as a nurse for 30 years', 'narrator': 'self',
+           'media_id': 'rec', 'segments': [{'start': 0.0, 'end': 3.0, 'char_start': 0, 'char_end': 28},
+                                           {'start': 4.0, 'end': 7.0, 'char_start': 29, 'char_end': 67}]}
+    born = answer('Where was Ines born?', [doc], subject='Ines Calloway', relation='Grandmother')['evidence'][0]
+    work = answer('What did Ines do for work?', [doc], subject='Ines Calloway', relation='Grandmother')['evidence'][0]
+    assert (born['quote'], born['locator']) == ('I was born in Lisbon in 1941', '0.00–3.00s')
+    assert (work['quote'], work['locator']) == ('Later I worked as a nurse for 30 years', '4.00–7.00s')
+    assert doc['body'][work['start']:work['end']] == work['quote']

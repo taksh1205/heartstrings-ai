@@ -43,12 +43,27 @@ EVENT_QUESTION = re.compile(r"\b(?:born|birth\w*|die[ds]?|death|pass(?:ed)? away
                             r"emigrat\w*)\b", re.I)
 
 
+def _sentence_spans(doc):
+    """Sentence spans; in a spoken transcript, each pause the recogniser heard also ends a passage
+    (speech recognition often omits the full stop between sentences)."""
+    body = doc['body']
+    spans = [m.span() for m in re.finditer(r'[^.!?\n]+(?:[.!?]+|$)|[^\w\s]+', body)]
+    cuts = sorted({s['char_start'] for s in doc.get('segments') or () if 0 < s['char_start'] < len(body)})
+    if not cuts:
+        return spans
+    out = []
+    for start, end in spans:
+        inner = [c for c in cuts if start < c < end]
+        for a, b in zip([start, *inner], [*inner, end]):
+            out.append((a, b))
+    return out
+
+
 def passages(docs):
     """Bounded exact slices with character offsets into the original memory text."""
     for doc in docs:
         body = doc['body']
-        for match in re.finditer(r'[^.!?\n]+(?:[.!?]+|$)|[^\w\s]+', body):
-            start, end = match.span()
+        for start, end in _sentence_spans(doc):
             while start < end and body[start].isspace():
                 start += 1
             while end > start and body[end - 1].isspace():

@@ -15,6 +15,7 @@ def rev(k):
 emb, rr, qa, nl, sp, cp, ph, ll = (c[k] for k in ('sentence_embeddings', 'cross_encoder_reranking', 'extractive_qa',
                                                    'nli_entailment', 'whisper_audio_and_video',
                                                    'companion_neural_pipeline', 'photo_search', 'local_llm'))
+vo = c['spoken_interview']
 photo_s = sum(i['seconds'] for i in ph['images']) / len(ph['images'])
 passed_q = sum(q['passed'] for q in ph['queries'])
 sims = list(emb['cosine_similarity'].values())
@@ -34,6 +35,7 @@ CI runs every check except the local LLM on each push.
 | NLI | {rev('nli_entailment')} | Yes/no answers, contradictions | {nl['inference_seconds_for_3']*1000:.0f} ms / 3 pairs | PASS |
 | Speech recognition | {rev('whisper_audio_and_video')} (int8) | Audio and video transcription | {sp['audio']['seconds']:.1f} s WAV, {sp['video_mp4']['seconds']:.1f} s MP4 (8 s of speech) | PASS, WER {sp['audio']['wer']:.1%} |
 | Vision-language (CLIP) | {rev('photo_search')} | Photo search, suggested scene tags | {photo_s:.2f} s / photo to index | PASS, {passed_q}/{len(ph['queries'])} queries |
+| Spoken StoryGuide answer | {rev('whisper_audio_and_video')} + the neural tier | Recorded answer, background job, quote with its own seconds | {vo['transcription_seconds']:.1f} s to transcribe | PASS, {sum(r['passed'] for r in vo['cases'])}/{len(vo['cases'])} answers |
 | Local LLM | Qwen3-4B-Instruct-2507 Q4_K_M (GGUF SHA-256 `{ll['weights_sha256'][:16]}…`), llama.cpp `c74c71a` | StoryGuide reading, companion judge | {ll['storyguide']['seconds']:.1f} s answer reading, {ll['companion'][0]['seconds']:.1f} s judge | PASS |
 
 ## What each check showed
@@ -64,6 +66,14 @@ the audio track). Reference: "{sp['reference']}"
 The errors are on the synthetic voice ("Ines kept bees" heard as "in these kept me"), a reminder that
 transcripts are candidates the family approves before they join the archive. In an earlier demo take,
 Whisper turned a synthetic "coconut barfi" into "coke a photography"; that failure is reported, not hidden.
+
+**Spoken StoryGuide answer.** A synthetic grandmother answers in her own voice (narrator *self*):
+"{vo['reference']}" It goes through the real API: upload, background Whisper job, saved answer,
+then the companion. Transcript: "{vo['transcript']}".
+
+""" + ''.join(f"* \"{r['question']}\" → \"{r['quote']}\", plays {r['locator']} ({'PASS' if r['passed'] else 'FAIL'})\n"
+              for r in vo['cases']) + f"""
+Each answer points to its own sentence of the recording, although the recogniser left out the full stops.
 
 **Photo search (CLIP).** {len(ph['images'])} COCO val2017 photos (CC BY 4.0), labelled by hand before the run,
 indexed through the application's own `photos.analyze`. This is a functional check of the pipeline on

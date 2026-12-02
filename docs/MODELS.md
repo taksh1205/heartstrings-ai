@@ -8,13 +8,14 @@ CI runs every check except the local LLM on each push.
 
 | Component | Model and revision | Role | Warm latency | Result |
 |---|---|---|---:|---|
-| Sentence embeddings | `sentence-transformers/all-MiniLM-L6-v2` @ `1110a243fdf4` | Dense retrieval, pgvector cache | 15 ms / 3 texts | PASS |
-| Cross-encoder | `cross-encoder/ms-marco-MiniLM-L-6-v2` @ `233902d25c44` | Reranks candidate passages | 13 ms / 3 pairs | PASS |
-| Extractive QA | `deepset/roberta-base-squad2` @ `adc3b06f79f7` | Answer span + no-answer margin | 40 ms | PASS |
-| NLI | `cross-encoder/nli-deberta-v3-small` @ `fa2804872c3b` | Yes/no answers, contradictions | 110 ms / 3 pairs | PASS |
-| Speech recognition | `Systran/faster-whisper-base.en` @ `3d3d5dee2648` (int8) | Audio and video transcription | 1.5 s WAV, 1.0 s MP4 (8 s of speech) | PASS, WER 13.6% |
-| Vision-language (CLIP) | `sentence-transformers/clip-ViT-B-32` @ `327ab6726d33` | Photo search, suggested scene tags | 0.10 s / photo to index | PASS, 14/14 queries |
-| Local LLM | Qwen3-4B-Instruct-2507 Q4_K_M (GGUF SHA-256 `3605803b982cb64a…`), llama.cpp `c74c71a` | StoryGuide reading, companion judge | 19.8 s answer reading, 3.4 s judge | PASS |
+| Sentence embeddings | `sentence-transformers/all-MiniLM-L6-v2` @ `1110a243fdf4` | Dense retrieval, pgvector cache | 14 ms / 3 texts | PASS |
+| Cross-encoder | `cross-encoder/ms-marco-MiniLM-L-6-v2` @ `233902d25c44` | Reranks candidate passages | 14 ms / 3 pairs | PASS |
+| Extractive QA | `deepset/roberta-base-squad2` @ `adc3b06f79f7` | Answer span + no-answer margin | 31 ms | PASS |
+| NLI | `cross-encoder/nli-deberta-v3-small` @ `fa2804872c3b` | Yes/no answers, contradictions | 106 ms / 3 pairs | PASS |
+| Speech recognition | `Systran/faster-whisper-base.en` @ `3d3d5dee2648` (int8) | Audio and video transcription | 1.4 s WAV, 1.1 s MP4 (8 s of speech) | PASS, WER 13.6% |
+| Vision-language (CLIP) | `sentence-transformers/clip-ViT-B-32` @ `327ab6726d33` | Photo search, suggested scene tags | 2.59 s / photo to index | PASS, 14/14 queries |
+| Spoken StoryGuide answer | `Systran/faster-whisper-base.en` @ `3d3d5dee2648` + the neural tier | Recorded answer, background job, quote with its own seconds | 0.8 s to transcribe | PASS, 2/2 answers |
+| Local LLM | Qwen3-4B-Instruct-2507 Q4_K_M (GGUF SHA-256 `3605803b982cb64a…`), llama.cpp `c74c71a` | StoryGuide reading, companion judge | 18.2 s answer reading, 3.0 s judge | PASS |
 
 ## What each check showed
 
@@ -43,6 +44,15 @@ the audio track). Reference: "My grandmother Ines kept bees on the hillside behi
 The errors are on the synthetic voice ("Ines kept bees" heard as "in these kept me"), a reminder that
 transcripts are candidates the family approves before they join the archive. In an earlier demo take,
 Whisper turned a synthetic "coconut barfi" into "coke a photography"; that failure is reported, not hidden.
+
+**Spoken StoryGuide answer.** A synthetic grandmother answers in her own voice (narrator *self*):
+"I was born in Lisbon in nineteen forty one. Later I worked as a nurse for thirty years." It goes through the real API: upload, background Whisper job, saved answer,
+then the companion. Transcript: "I was born in Lisbon in 1941 Later I worked as a nurse for 30 years".
+
+* "Where was Ines born?" → "I was born in Lisbon in 1941", plays 0.00–3.00s (PASS)
+* "What did Ines do for work?" → "Later I worked as a nurse for 30 years", plays 4.00–7.00s (PASS)
+
+Each answer points to its own sentence of the recording, although the recogniser left out the full stops.
 
 **Photo search (CLIP).** 12 COCO val2017 photos (CC BY 4.0), labelled by hand before the run,
 indexed through the application's own `photos.analyze`. This is a functional check of the pipeline on
@@ -83,19 +93,19 @@ Suggested scene tags (shown to families as suggestions, never stored as facts):
 The tags are useful but imperfect (a stop sign is suggested as a "famous landmark"), which is why they are labelled as suggestions.
 
 **Companion, neural tier, end to end.**
-* "Where was Ines born?" → `answered`, source `a`, short answer "Coimbra" (130 ms)
-* "What did Ines's brother do for work?" → `answered`, source `b`, short answer "ship's engineer" (85 ms)
-* "Did Ines work as a nurse?" → `insufficient_evidence` (225 ms)
-* "Was Ines a film star?" → `insufficient_evidence` (207 ms)
-* "When did Ines retire?" → `insufficient_evidence` (79 ms)
+* "Where was Ines born?" → `answered`, source `a`, short answer "Coimbra" (91 ms)
+* "What did Ines's brother do for work?" → `answered`, source `b`, short answer "ship's engineer" (83 ms)
+* "Did Ines work as a nurse?" → `insufficient_evidence` (210 ms)
+* "Was Ines a film star?" → `insufficient_evidence` (223 ms)
+* "When did Ines retire?" → `insufficient_evidence` (71 ms)
 
 **Local LLM: StoryGuide.** Answer: "She was born in 1948 in a village near Pune, and later trained as a nurse in Bombay."
 Facts kept (each value is a verbatim span): birth_year = "1948" (rules), birthplace = "a village near Pune" (rules), career = "nurse" (rules), career = "a nurse" (local LLM), education = "trained as a nurse in Bombay" (local LLM).
 Follow-up: "What was a favorite part of her time training as a nurse in Bombay?"
 
 **Local LLM: companion judge.**
-* "Where was Mira born?" → model status `answered`, indices [0], final `answered` (3.4 s)
-* "Did Mira play the sitar?" → model status `uncertain`, indices [0], final `uncertain` (3.5 s)
+* "Where was Mira born?" → model status `answered`, indices [0], final `answered` (3.0 s)
+* "Did Mira play the sitar?" → model status `uncertain`, indices [0], final `uncertain` (3.2 s)
 
 ## Configuration
 

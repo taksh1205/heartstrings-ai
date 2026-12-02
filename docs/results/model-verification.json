@@ -13,8 +13,8 @@
         "id": "sentence-transformers/all-MiniLM-L6-v2",
         "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
       },
-      "load_seconds": 3.0192,
-      "inference_seconds": 0.0151,
+      "load_seconds": 2.3155,
+      "inference_seconds": 0.0138,
       "dimensions": 384,
       "query": "Which flowers did she grow?",
       "cosine_similarity": {
@@ -22,7 +22,7 @@
         "He repaired fishing nets in the harbour.": 0.10520000010728836
       },
       "passed": true,
-      "total_seconds": 3.0352
+      "total_seconds": 2.3301
     },
     "cross_encoder_reranking": {
       "model": {
@@ -30,7 +30,7 @@
         "id": "cross-encoder/ms-marco-MiniLM-L-6-v2",
         "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a"
       },
-      "inference_seconds": 0.0131,
+      "inference_seconds": 0.0138,
       "question": "What did Teddy do for a living?",
       "scores": {
         "Teddy spent forty years as a typesetter at the Courier newspaper.": 2.869,
@@ -38,7 +38,7 @@
         "His sister Margaret was born in Perth.": -10.974
       },
       "passed": true,
-      "total_seconds": 0.1299
+      "total_seconds": 0.108
     },
     "extractive_qa": {
       "model": {
@@ -46,7 +46,7 @@
         "id": "deepset/roberta-base-squad2",
         "revision": "adc3b06f79f797d1c575d5479d6f5efe54a9e3b4"
       },
-      "inference_seconds": 0.0396,
+      "inference_seconds": 0.0312,
       "context": "Leela moved to Houston in 1979 after her husband Joseph found work at a refinery.",
       "answerable": {
         "text": "her husband Joseph found work at a refinery",
@@ -61,7 +61,7 @@
         "margin": -8.0212
       },
       "passed": true,
-      "total_seconds": 0.3139
+      "total_seconds": 0.2516
     },
     "nli_entailment": {
       "model": {
@@ -69,7 +69,7 @@
         "id": "cross-encoder/nli-deberta-v3-small",
         "revision": "fa2804872c3b4bd748f38c0185cc85775361e735"
       },
-      "inference_seconds_for_3": 0.11,
+      "inference_seconds_for_3": 0.1059,
       "pairs": [
         {
           "premise": "She never ate meat, not even fish.",
@@ -94,7 +94,7 @@
         }
       ],
       "passed": true,
-      "total_seconds": 1.1207
+      "total_seconds": 1.0313
     },
     "whisper_audio_and_video": {
       "model": {
@@ -105,7 +105,7 @@
       "reference": "My grandmother Ines kept bees on the hillside behind the farmhouse. Every Saturday she sold the honey at the market in Coimbra.",
       "audio_source": "espeak-ng synthetic voice (fictional text)",
       "audio": {
-        "seconds": 1.4843,
+        "seconds": 1.4392,
         "segments": [
           {
             "locator": "0.00–4.76s",
@@ -119,7 +119,7 @@
         "wer": 0.1364
       },
       "video_mp4": {
-        "seconds": 1.003,
+        "seconds": 1.0528,
         "segments": [
           {
             "locator": "0.00–4.76s",
@@ -133,7 +133,7 @@
         "wer": 0.1364
       },
       "passed": true,
-      "total_seconds": 3.1136
+      "total_seconds": 2.9746
     },
     "companion_neural_pipeline": {
       "cases": [
@@ -143,7 +143,7 @@
           "top_source": "a",
           "short_answer": "Coimbra",
           "tier": "neural",
-          "seconds": 0.1299,
+          "seconds": 0.0914,
           "passed": true
         },
         {
@@ -152,7 +152,7 @@
           "top_source": "b",
           "short_answer": "ship's engineer",
           "tier": "neural",
-          "seconds": 0.0849,
+          "seconds": 0.0826,
           "passed": true
         },
         {
@@ -161,7 +161,7 @@
           "top_source": null,
           "short_answer": null,
           "tier": "neural",
-          "seconds": 0.2249,
+          "seconds": 0.2095,
           "passed": true
         },
         {
@@ -170,7 +170,7 @@
           "top_source": null,
           "short_answer": null,
           "tier": "neural",
-          "seconds": 0.2073,
+          "seconds": 0.2231,
           "passed": true
         },
         {
@@ -179,12 +179,12 @@
           "top_source": null,
           "short_answer": null,
           "tier": "neural",
-          "seconds": 0.0793,
+          "seconds": 0.0713,
           "passed": true
         }
       ],
       "passed": true,
-      "total_seconds": 0.7293
+      "total_seconds": 0.6797
     },
     "photo_search": {
       "model": {
@@ -202,7 +202,7 @@
               "confidence": 0.701
             }
           ],
-          "seconds": 0.4668
+          "seconds": 30.3031
         },
         {
           "image": "000000000632",
@@ -213,7 +213,7 @@
               "confidence": 0.967
             }
           ],
-          "seconds": 0.0717
+          "seconds": 0.0742
         },
         {
           "image": "000000000724",
@@ -224,7 +224,7 @@
               "confidence": 0.58
             }
           ],
-          "seconds": 0.0755
+          "seconds": 0.0731
         },
         {
           "image": "000000000776",
@@ -235,7 +235,7 @@
               "confidence": 0.915
             }
           ],
-          "seconds": 0.0733
+          "seconds": 0.0802
         },
         {
           "image": "000000000785",
@@ -246,7 +246,7 @@
               "confidence": 0.468
             }
           ],
-          "seconds": 0.069
+          "seconds": 0.0719
         },
         {
           "image": "000000000802",
@@ -257,7 +257,7 @@
               "confidence": 0.992
             }
           ],
-          "seconds": 0.0771
+          "seconds": 0.0713
         },
         {
           "image": "000000000872",
@@ -268,7 +268,7 @@
               "confidence": 0.997
             }
           ],
-          "seconds": 0.0682
+          "seconds": 0.0759
         },
         {
           "image": "000000000885",
@@ -279,7 +279,7 @@
               "confidence": 0.973
             }
           ],
-          "seconds": 0.0617
+          "seconds": 0.0798
         },
         {
           "image": "000000001000",
@@ -290,13 +290,13 @@
               "confidence": 0.792
             }
           ],
-          "seconds": 0.0643
+          "seconds": 0.0686
         },
         {
           "image": "000000001268",
           "human_label": "riverside under a bridge",
           "suggested_tags": [],
-          "seconds": 0.0664
+          "seconds": 0.0621
         },
         {
           "image": "000000001296",
@@ -307,7 +307,7 @@
               "confidence": 0.304
             }
           ],
-          "seconds": 0.0634
+          "seconds": 0.0676
         },
         {
           "image": "000000039769",
@@ -318,7 +318,7 @@
               "confidence": 0.463
             }
           ],
-          "seconds": 0.0782
+          "seconds": 0.0704
         }
       ],
       "queries": [
@@ -479,17 +479,58 @@
       ],
       "source": "COCO val2017 (CC BY 4.0); labels written by hand before the run",
       "passed": true,
-      "total_seconds": 1.6071
+      "total_seconds": 34.0632
+    },
+    "spoken_interview": {
+      "reference": "I was born in Lisbon in nineteen forty one. Later I worked as a nurse for thirty years.",
+      "transcript": "I was born in Lisbon in 1941 Later I worked as a nurse for 30 years",
+      "wer": 0.2222,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 3.0,
+          "char_start": 0,
+          "char_end": 28
+        },
+        {
+          "start": 4.0,
+          "end": 7.0,
+          "char_start": 29,
+          "char_end": 67
+        }
+      ],
+      "transcription_seconds": 0.84,
+      "cases": [
+        {
+          "question": "Where was Ines born?",
+          "answerability": "answered",
+          "quote": "I was born in Lisbon in 1941",
+          "locator": "0.00–3.00s",
+          "expected_locator": "0.00–3.00s",
+          "passed": true
+        },
+        {
+          "question": "What did Ines do for work?",
+          "answerability": "answered",
+          "quote": "Later I worked as a nurse for 30 years",
+          "locator": "4.00–7.00s",
+          "expected_locator": "4.00–7.00s",
+          "passed": true
+        }
+      ],
+      "audio_source": "espeak-ng synthetic voice (fictional text)",
+      "passed": true,
+      "total_seconds": 25.5617
     },
     "local_llm": {
       "model": "qwen3-4b-instruct-2507",
       "api": "openai",
       "weights_file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
       "weights_sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
-      "server": "llama.cpp llama-server commit c74c71a, CPU, 4 threads, temperature 0, seed 42",
+      "server": null,
       "storyguide": {
         "answer": "She was born in 1948 in a village near Pune, and later trained as a nurse in Bombay.",
-        "seconds": 19.7786,
+        "seconds": 18.1975,
         "facts": [
           {
             "field": "birth_year",
@@ -534,32 +575,32 @@
       "companion": [
         {
           "question": "Where was Mira born?",
-          "seconds": 3.4167,
+          "seconds": 3.047,
           "answerability": "answered",
           "judgement": {
             "status": "answered",
             "indices": [
               0
             ],
-            "latency_seconds": 3.317
+            "latency_seconds": 2.969
           },
           "top_source": "a"
         },
         {
           "question": "Did Mira play the sitar?",
-          "seconds": 3.49,
+          "seconds": 3.167,
           "answerability": "uncertain",
           "judgement": {
             "status": "uncertain",
             "indices": [
               0
             ],
-            "latency_seconds": 3.228
+            "latency_seconds": 2.955
           }
         }
       ],
       "passed": true,
-      "total_seconds": 29.328
+      "total_seconds": 26.6446
     }
   },
   "all_passed": true

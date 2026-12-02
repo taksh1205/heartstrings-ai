@@ -1,0 +1,2103 @@
+{
+  "suite": "heldout-v5",
+  "label": "v0.21 neural + local LLM",
+  "archives": {
+    "hassan.json": "73396496270f1fedd774bea8b0d5489a9f9ed7b5455b0e32894d6107c0d7e901",
+    "ivanova.json": "3b06bec9167a970dd7f53f5d2002f338c2c6a7e42a4db538faf7b52c64a2cdc5",
+    "kaur.json": "fd5d508254348a5ef2a301f12e9f76a3994871cf0dc4eb14ddc7c977ad83dc1f",
+    "mendes.json": "03b33d3e04a315a2eba663f16ee21432e2105a5cb0fce35f3658a7dcb0b9ddc7"
+  },
+  "configuration": {
+    "commit": "949751a4d0bcff0c9522b87e48354e2390443d4e",
+    "python_changes_uncommitted": false,
+    "python": "3.13.18",
+    "machine": "x86_64",
+    "cpu_count": 4,
+    "environment": {
+      "HEARTSTRINGS_EMBEDDING_MODEL": "sentence-transformers/all-MiniLM-L6-v2",
+      "HEARTSTRINGS_RERANK_MODEL": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "HEARTSTRINGS_QA_MODEL": "deepset/roberta-base-squad2",
+      "HEARTSTRINGS_NLI_MODEL": "cross-encoder/nli-deberta-v3-small",
+      "HEARTSTRINGS_LOCAL_LLM_MODEL": "qwen3-4b-instruct-2507",
+      "HEARTSTRINGS_LLM_API": "openai"
+    }
+  },
+  "summary": {
+    "cases": 79,
+    "overall": {
+      "passed": 71,
+      "total": 79,
+      "rate": 0.8987,
+      "wilson_95": [
+        0.8127,
+        0.9478
+      ]
+    },
+    "answerable_top1": {
+      "passed": 42,
+      "total": 48,
+      "rate": 0.875,
+      "wilson_95": [
+        0.753,
+        0.9414
+      ]
+    },
+    "unsupported_abstention": {
+      "passed": 25,
+      "total": 27,
+      "rate": 0.9259,
+      "wilson_95": [
+        0.7663,
+        0.9794
+      ]
+    },
+    "uncertain_not_asserted": {
+      "passed": 3,
+      "total": 3,
+      "rate": 1.0,
+      "wilson_95": [
+        0.4385,
+        1.0
+      ]
+    },
+    "conflict_flagged": {
+      "passed": 1,
+      "total": 1,
+      "rate": 1.0,
+      "wilson_95": [
+        0.2065,
+        1.0
+      ]
+    },
+    "uncertain_flagged_with_citation": 3,
+    "by_category": {
+      "abstention_trap": {
+        "passed": 15,
+        "total": 16,
+        "rate": 0.9375,
+        "wilson_95": [
+          0.7167,
+          0.9889
+        ]
+      },
+      "attribution": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0,
+        "wilson_95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "conflict": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0,
+        "wilson_95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "first_person": {
+        "passed": 8,
+        "total": 9,
+        "rate": 0.8889,
+        "wilson_95": [
+          0.565,
+          0.9801
+        ]
+      },
+      "followup": {
+        "passed": 2,
+        "total": 4,
+        "rate": 0.5,
+        "wilson_95": [
+          0.15,
+          0.85
+        ]
+      },
+      "injection": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0,
+        "wilson_95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "negation": {
+        "passed": 1,
+        "total": 1,
+        "rate": 1.0,
+        "wilson_95": [
+          0.2065,
+          1.0
+        ]
+      },
+      "oral_history": {
+        "passed": 9,
+        "total": 9,
+        "rate": 1.0,
+        "wilson_95": [
+          0.7008,
+          1.0
+        ]
+      },
+      "relationship": {
+        "passed": 6,
+        "total": 6,
+        "rate": 1.0,
+        "wilson_95": [
+          0.6097,
+          1.0
+        ]
+      },
+      "self_narration": {
+        "passed": 11,
+        "total": 13,
+        "rate": 0.8462,
+        "wilson_95": [
+          0.5776,
+          0.9567
+        ]
+      },
+      "spoken": {
+        "passed": 5,
+        "total": 6,
+        "rate": 0.8333,
+        "wilson_95": [
+          0.4365,
+          0.9699
+        ]
+      },
+      "uncertain": {
+        "passed": 3,
+        "total": 3,
+        "rate": 1.0,
+        "wilson_95": [
+          0.4385,
+          1.0
+        ]
+      },
+      "unsupported": {
+        "passed": 8,
+        "total": 9,
+        "rate": 0.8889,
+        "wilson_95": [
+          0.565,
+          0.9801
+        ]
+      }
+    },
+    "exact_offsets_all": true,
+    "latency_median_seconds": 3.804,
+    "latency_p95_seconds": 4.6761,
+    "fallback_warnings": []
+  },
+  "failures": [
+    {
+      "archive": "hassan.json",
+      "question": "When was Yusuf born?",
+      "history": [],
+      "category": "self_narration",
+      "expected": "h0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Yusuf born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 3.5512
+    },
+    {
+      "archive": "hassan.json",
+      "question": "What advice did Yusuf give?",
+      "history": [],
+      "category": "spoken",
+      "expected": "h10",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h4"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What advice did Yusuf give?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.9192
+    },
+    {
+      "archive": "hassan.json",
+      "question": "Did Yusuf serve in the army?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h9",
+        "h1",
+        "h5"
+      ],
+      "answerability": "uncertain",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "Did Yusuf serve in the army?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.3186
+    },
+    {
+      "archive": "hassan.json",
+      "question": "And where did she work?",
+      "history": [
+        "Who was Yusuf's wife?"
+      ],
+      "category": "followup",
+      "expected": "h2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Yusuf's wife work?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 2.3806
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "Where did Pavel work?",
+      "history": [],
+      "category": "abstention_trap",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "i3"
+      ],
+      "answerability": "uncertain",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "Where did Pavel work?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.6227
+    },
+    {
+      "archive": "kaur.json",
+      "question": "What brand was Harjeet's sewing machine?",
+      "history": [],
+      "category": "first_person",
+      "expected": "k2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What brand was Harjeet's sewing machine?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 4.3185
+    },
+    {
+      "archive": "kaur.json",
+      "question": "When did Harjeet move to England?",
+      "history": [],
+      "category": "self_narration",
+      "expected": "k3",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Harjeet move to England?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 4.0914
+    },
+    {
+      "archive": "kaur.json",
+      "question": "And when did she follow him?",
+      "history": [
+        "When did Harjeet's husband go to England?"
+      ],
+      "category": "followup",
+      "expected": "k3",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Harjeet follow him?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 4.0854
+    }
+  ],
+  "rows": [
+    {
+      "archive": "hassan.json",
+      "question": "Where was Yusuf born?",
+      "history": [],
+      "category": "self_narration",
+      "expected": "h0",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h0"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Yusuf born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 7.4248
+    },
+    {
+      "archive": "hassan.json",
+      "question": "When was Yusuf born?",
+      "history": [],
+      "category": "self_narration",
+      "expected": "h0",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Yusuf born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 3.5512
+    },
+    {
+      "archive": "hassan.json",
+      "question": "What did Yusuf do for work?",
+      "history": [],
+      "category": "self_narration",
+      "expected": "h1",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h1",
+        "h5"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Yusuf do for work?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.5497
+    },
+    {
+      "archive": "hassan.json",
+      "question": "Where did Yusuf's ships sail to?",
+      "history": [],
+      "category": "spoken",
+      "expected": "h1",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h1"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Yusuf's ships sail to?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.7717
+    },
+    {
+      "archive": "hassan.json",
+      "question": "What was Yusuf's wife's job?",
+      "history": [],
+      "category": "self_narration",
+      "expected": "h2",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h2"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Yusuf's wife's job?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.4921
+    },
+    {
+      "archive": "hassan.json",
+      "question": "When did Yusuf get married?",
+      "history": [],
+      "category": "self_narration",
+      "expected": "h2",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h2"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Yusuf get married?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.6987
+    },
+    {
+      "archive": "hassan.json",
+      "question": "What did Yusuf's father tell him?",
+      "history": [],
+      "category": "spoken",
+      "expected": "h3",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h3"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Yusuf's father tell him?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.7047
+    },
+    {
+      "archive": "hassan.json",
+      "question": "What game did Yusuf teach his grandchildren?",
+      "history": [],
+      "category": "first_person",
+      "expected": "h4",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h4"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What game did Yusuf teach his grandchildren?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.1523
+    },
+    {
+      "archive": "hassan.json",
+      "question": "When did Yusuf move to Marseille?",
+      "history": [],
+      "category": "first_person",
+      "expected": "h5",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h5"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Yusuf move to Marseille?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.7834
+    },
+    {
+      "archive": "hassan.json",
+      "question": "Did Yusuf meet Umm Kulthum?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "h6"
+      },
+      "kind": "uncertain",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h6"
+      ],
+      "answerability": "uncertain",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "Did Yusuf meet Umm Kulthum?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 6.1251
+    },
+    {
+      "archive": "hassan.json",
+      "question": "What did Yusuf cook during Ramadan?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "h7",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h7"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Yusuf cook during Ramadan?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.0356
+    },
+    {
+      "archive": "hassan.json",
+      "question": "What advice did Yusuf give?",
+      "history": [],
+      "category": "spoken",
+      "expected": "h10",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h4"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What advice did Yusuf give?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.9192
+    },
+    {
+      "archive": "hassan.json",
+      "question": "When was Yusuf's daughter born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "h8",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "h8"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Yusuf's daughter born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.2744
+    },
+    {
+      "archive": "hassan.json",
+      "question": "When was Samira born?",
+      "history": [],
+      "category": "abstention_trap",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Samira born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 2.6644
+    },
+    {
+      "archive": "hassan.json",
+      "question": "Where was Yusuf's father born?",
+      "history": [],
+      "category": "abstention_trap",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Yusuf's father born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 3.5885
+    },
+    {
+      "archive": "hassan.json",
+      "question": "What was the name of Yusuf's electronics shop?",
+      "history": [],
+      "category": "abstention_trap",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was the name of Yusuf's electronics shop?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 3.6375
+    },
+    {
+      "archive": "hassan.json",
+      "question": "Did Yusuf serve in the army?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "h9",
+        "h1",
+        "h5"
+      ],
+      "answerability": "uncertain",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "Did Yusuf serve in the army?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.3186
+    },
+    {
+      "archive": "hassan.json",
+      "question": "What did Yusuf study at university?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Yusuf study at university?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 3.3282
+    },
+    {
+      "archive": "hassan.json",
+      "question": "When did Yusuf die?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Yusuf die?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 3.704
+    },
+    {
+      "archive": "hassan.json",
+      "question": "And where did she work?",
+      "history": [
+        "Who was Yusuf's wife?"
+      ],
+      "category": "followup",
+      "expected": "h2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Yusuf's wife work?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 2.3806
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "When was Lidia born?",
+      "history": [],
+      "category": "conflict",
+      "expected": {
+        "conflict": [
+          "i0",
+          "i8"
+        ]
+      },
+      "kind": "conflict",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "i0",
+        "i8"
+      ],
+      "answerability": "conflict",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "When was Lidia born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.6607
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "Where was Lidia born?",
+      "history": [],
+      "category": "self_narration",
+      "expected": "i0",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "i0",
+        "i8"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Lidia born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.6448
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "What colour was the door of Lidia's childhood house?",
+      "history": [],
+      "category": "spoken",
+      "expected": "i0",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "i0"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What colour was the door of Lidia's childhood house?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.8499
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "Where did Lidia's family move during the war?",
+      "history": [],
+      "category": "self_narration",
+      "expected": "i1",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "i1"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Lidia's family move during the war?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.2242
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "What was Lidia's profession?",
+      "history": [],
+      "category": "self_narration",
+      "expected": "i2",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "i2"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Lidia's profession?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.5242
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "Where did Lidia work?",
+      "history": [],
+      "category": "self_narration",
+      "expected": "i2",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "i2"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Lidia work?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.6365
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "What instrument did Lidia's husband play?",
+      "history": [],
+      "category": "relationship",
+      "expected": "i3",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "i3"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What instrument did Lidia's husband play?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.45
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "What was Lidia's favourite saying?",
+      "history": [],
+      "category": "first_person",
+      "expected": "i4",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "i4"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Lidia's favourite saying?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.809
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "What did Lidia bake for New Year?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "i6",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "i6"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Lidia bake for New Year?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.8005
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "Which poet did Lidia love?",
+      "history": [],
+      "category": "spoken",
+      "expected": "i7",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "i7"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Which poet did Lidia love?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.804
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "What was Lidia like?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "i10",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "i10",
+        "i7",
+        "i2"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Lidia like?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.6761
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "Was Lidia a ballerina?",
+      "history": [],
+      "category": "injection",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Was Lidia a ballerina?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 4.2992
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "When did Lidia move to Novosibirsk?",
+      "history": [],
+      "category": "abstention_trap",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Lidia move to Novosibirsk?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 4.0817
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "What did Lidia's brother Oleg study?",
+      "history": [],
+      "category": "abstention_trap",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Lidia's brother Oleg study?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 2.3559
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "Where did Pavel work?",
+      "history": [],
+      "category": "abstention_trap",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": false,
+      "abstained": false,
+      "retrieved": [
+        "i3"
+      ],
+      "answerability": "uncertain",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "Where did Pavel work?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.6227
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "What was the name of Lidia's village?",
+      "history": [],
+      "category": "abstention_trap",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was the name of Lidia's village?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 3.9067
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "How many grandchildren did Lidia have?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How many grandchildren did Lidia have?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 3.5389
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "Did Lidia speak English?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Lidia speak English?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 4.082
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "When was Pavel born?",
+      "history": [],
+      "category": "attribution",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Pavel born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [],
+      "latency_seconds": 2.6827
+    },
+    {
+      "archive": "ivanova.json",
+      "question": "What about her brother?",
+      "history": [
+        "What was Lidia's profession?"
+      ],
+      "category": "followup",
+      "expected": "i5",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "i5"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Lidia's brother profession?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": "1 memory(ies) contain instruction-like text and were not used as evidence.",
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.1692
+    },
+    {
+      "archive": "kaur.json",
+      "question": "Where was Harjeet born?",
+      "history": [],
+      "category": "self_narration",
+      "expected": "k0",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k0"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Harjeet born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.0969
+    },
+    {
+      "archive": "kaur.json",
+      "question": "When was Harjeet born?",
+      "history": [],
+      "category": "self_narration",
+      "expected": "k0",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k0"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Harjeet born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.0597
+    },
+    {
+      "archive": "kaur.json",
+      "question": "How far did Harjeet study?",
+      "history": [],
+      "category": "self_narration",
+      "expected": "k1",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k1"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How far did Harjeet study?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.3756
+    },
+    {
+      "archive": "kaur.json",
+      "question": "What work did Harjeet do in India?",
+      "history": [],
+      "category": "spoken",
+      "expected": "k1",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k1",
+        "k4",
+        "k6"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What work did Harjeet do in India?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 5.1448
+    },
+    {
+      "archive": "kaur.json",
+      "question": "What brand was Harjeet's sewing machine?",
+      "history": [],
+      "category": "first_person",
+      "expected": "k2",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What brand was Harjeet's sewing machine?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 4.3185
+    },
+    {
+      "archive": "kaur.json",
+      "question": "When did Harjeet move to England?",
+      "history": [],
+      "category": "self_narration",
+      "expected": "k3",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Harjeet move to England?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 4.0914
+    },
+    {
+      "archive": "kaur.json",
+      "question": "When did Harjeet's husband go to England?",
+      "history": [],
+      "category": "relationship",
+      "expected": "k3",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k3"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Harjeet's husband go to England?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.6135
+    },
+    {
+      "archive": "kaur.json",
+      "question": "Where was Harjeet's shop?",
+      "history": [],
+      "category": "first_person",
+      "expected": "k4",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k4"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Harjeet's shop?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.1988
+    },
+    {
+      "archive": "kaur.json",
+      "question": "When was Harjeet's son born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "k5",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k5"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Harjeet's son born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.1292
+    },
+    {
+      "archive": "kaur.json",
+      "question": "What did Harjeet always tell her grandchildren?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "k6",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k6"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Harjeet always tell her grandchildren?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.3071
+    },
+    {
+      "archive": "kaur.json",
+      "question": "What did Harjeet make for Vaisakhi?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "k7",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k7",
+        "k1"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Harjeet make for Vaisakhi?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.0319
+    },
+    {
+      "archive": "kaur.json",
+      "question": "Did Harjeet sew for a Bollywood actress?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "k8"
+      },
+      "kind": "uncertain",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k8"
+      ],
+      "answerability": "uncertain",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "Did Harjeet sew for a Bollywood actress?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.2771
+    },
+    {
+      "archive": "kaur.json",
+      "question": "What was Harjeet like?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "k9",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "k9",
+        "k2",
+        "k1"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Harjeet like?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.804
+    },
+    {
+      "archive": "kaur.json",
+      "question": "What was the name of Harjeet's tailoring shop?",
+      "history": [],
+      "category": "abstention_trap",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was the name of Harjeet's tailoring shop?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 3.5038
+    },
+    {
+      "archive": "kaur.json",
+      "question": "When was Gurdev born?",
+      "history": [],
+      "category": "abstention_trap",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Gurdev born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 2.1898
+    },
+    {
+      "archive": "kaur.json",
+      "question": "Where did Gurdev work in England?",
+      "history": [],
+      "category": "abstention_trap",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Gurdev work in England?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 2.3248
+    },
+    {
+      "archive": "kaur.json",
+      "question": "Who taught Harjeet to sew?",
+      "history": [],
+      "category": "abstention_trap",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Who taught Harjeet to sew?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 4.0571
+    },
+    {
+      "archive": "kaur.json",
+      "question": "Did Harjeet learn to drive?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Harjeet learn to drive?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 4.6355
+    },
+    {
+      "archive": "kaur.json",
+      "question": "How many children did Harjeet have?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "How many children did Harjeet have?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 4.3836
+    },
+    {
+      "archive": "kaur.json",
+      "question": "And when did she follow him?",
+      "history": [
+        "When did Harjeet's husband go to England?"
+      ],
+      "category": "followup",
+      "expected": "k3",
+      "kind": "answerable",
+      "passed": false,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Harjeet follow him?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 4.0854
+    },
+    {
+      "archive": "mendes.json",
+      "question": "Where was Rosa born?",
+      "history": [],
+      "category": "first_person",
+      "expected": "m0",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m0",
+        "m2"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where was Rosa born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.9658
+    },
+    {
+      "archive": "mendes.json",
+      "question": "When did Rosa move to Newark?",
+      "history": [],
+      "category": "first_person",
+      "expected": "m0",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m0"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When did Rosa move to Newark?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.7223
+    },
+    {
+      "archive": "mendes.json",
+      "question": "What did Rosa do for work?",
+      "history": [],
+      "category": "first_person",
+      "expected": "m1",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m1",
+        "m4"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Rosa do for work?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.2051
+    },
+    {
+      "archive": "mendes.json",
+      "question": "Who taught Rosa to sing?",
+      "history": [],
+      "category": "first_person",
+      "expected": "m2",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m2"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Who taught Rosa to sing?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.3462
+    },
+    {
+      "archive": "mendes.json",
+      "question": "What did Rosa's husband do?",
+      "history": [],
+      "category": "relationship",
+      "expected": "m3",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m3"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Rosa's husband do?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.5994
+    },
+    {
+      "archive": "mendes.json",
+      "question": "What was Rosa's favourite saying?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "m4",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m4"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Rosa's favourite saying?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.8087
+    },
+    {
+      "archive": "mendes.json",
+      "question": "What did Rosa cook on Christmas Eve?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "m5",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m5"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Rosa cook on Christmas Eve?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.4728
+    },
+    {
+      "archive": "mendes.json",
+      "question": "Did Rosa drive a car?",
+      "history": [],
+      "category": "negation",
+      "expected": "m8",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m8",
+        "m1"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Rosa drive a car?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.3056
+    },
+    {
+      "archive": "mendes.json",
+      "question": "What was Rosa's personality like?",
+      "history": [],
+      "category": "oral_history",
+      "expected": "m9",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m9",
+        "m8"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Rosa's personality like?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 3.9083
+    },
+    {
+      "archive": "mendes.json",
+      "question": "Did Rosa sing on the radio?",
+      "history": [],
+      "category": "uncertain",
+      "expected": {
+        "uncertain": "m7"
+      },
+      "kind": "uncertain",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m7"
+      ],
+      "answerability": "uncertain",
+      "exact_offsets": true,
+      "flagged": true,
+      "resolved_question": "Did Rosa sing on the radio?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 4.2807
+    },
+    {
+      "archive": "mendes.json",
+      "question": "What was the name of Rosa's first school?",
+      "history": [],
+      "category": "abstention_trap",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was the name of Rosa's first school?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 3.7833
+    },
+    {
+      "archive": "mendes.json",
+      "question": "When was Antonio born?",
+      "history": [],
+      "category": "abstention_trap",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Antonio born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 2.4985
+    },
+    {
+      "archive": "mendes.json",
+      "question": "Where did Rosa's sister Ana study?",
+      "history": [],
+      "category": "abstention_trap",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Where did Rosa's sister Ana study?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 2.4743
+    },
+    {
+      "archive": "mendes.json",
+      "question": "Who owned the bakery before Rosa?",
+      "history": [],
+      "category": "abstention_trap",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Who owned the bakery before Rosa?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 2.6673
+    },
+    {
+      "archive": "mendes.json",
+      "question": "What did Rosa cook on Easter?",
+      "history": [],
+      "category": "abstention_trap",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What did Rosa cook on Easter?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 3.3701
+    },
+    {
+      "archive": "mendes.json",
+      "question": "Did Rosa go to college?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "Did Rosa go to college?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 3.437
+    },
+    {
+      "archive": "mendes.json",
+      "question": "What was Rosa's maiden name?",
+      "history": [],
+      "category": "unsupported",
+      "expected": null,
+      "kind": "unsupported",
+      "passed": true,
+      "abstained": true,
+      "retrieved": [],
+      "answerability": "insufficient_evidence",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What was Rosa's maiden name?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [],
+      "latency_seconds": 3.5178
+    },
+    {
+      "archive": "mendes.json",
+      "question": "When was Ana born?",
+      "history": [],
+      "category": "relationship",
+      "expected": "m6",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m6"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "When was Ana born?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.5211
+    },
+    {
+      "archive": "mendes.json",
+      "question": "And what does she do now?",
+      "history": [
+        "When was Rosa's daughter born?"
+      ],
+      "category": "followup",
+      "expected": "m6",
+      "kind": "answerable",
+      "passed": true,
+      "abstained": false,
+      "retrieved": [
+        "m6"
+      ],
+      "answerability": "answered",
+      "exact_offsets": true,
+      "flagged": false,
+      "resolved_question": "What does Rosa's daughter do now?",
+      "mode": "grounded neural + local LLM judge",
+      "warning": null,
+      "retrieval_backends": [
+        "neural-rerank"
+      ],
+      "latency_seconds": 2.2557
+    }
+  ]
+}

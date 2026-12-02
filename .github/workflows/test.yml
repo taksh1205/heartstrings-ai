@@ -19,9 +19,10 @@ jobs:
       - run: python scripts/demo.py > demo-results.json
       # Regression guards on frozen fictional sets (values = this release's measured results).
       - run: python scripts/evaluate_suite.py --suite v018 --output eval-v018.json --expect-at-least 61
-      - run: python scripts/evaluate_suite.py --suite heldout-v2 --output eval-heldout-v2.json --expect-at-least 92
+      - run: python scripts/evaluate_suite.py --suite heldout-v2 --output eval-heldout-v2.json --expect-at-least 94
       - run: python scripts/evaluate_suite.py --suite heldout-v3 --output eval-heldout-v3.json --expect-at-least 68
-      - run: python scripts/evaluate_suite.py --suite heldout-v4 --output eval-heldout-v4.json --expect-at-least 52
+      - run: python scripts/evaluate_suite.py --suite heldout-v4 --output eval-heldout-v4.json --expect-at-least 54
+      - run: python scripts/evaluate_suite.py --suite heldout-v5 --output eval-heldout-v5.json --expect-at-least 59
       - uses: actions/upload-artifact@v4
         with:
           name: evaluation-lexical
@@ -76,13 +77,14 @@ jobs:
       - name: Real inference checks (no mocks, no fallback)
         env:
           HF_HUB_OFFLINE: '1'
-        run: python scripts/verify_models.py --only sentence_embeddings cross_encoder_reranking extractive_qa nli_entailment whisper_audio_and_video companion_neural_pipeline photo_search --output model-verification.json
-      - name: Frozen held-out v3 and v4 with the neural tier
+        run: python scripts/verify_models.py --only sentence_embeddings cross_encoder_reranking extractive_qa nli_entailment whisper_audio_and_video companion_neural_pipeline photo_search spoken_interview --output model-verification.json
+      - name: Frozen held-out v3, v4 and v5 with the neural tier
         env:
           HF_HUB_OFFLINE: '1'
         run: |
           python scripts/evaluate_suite.py --suite heldout-v3 --require-neural --output eval-heldout-v3-neural.json --expect-at-least 69
           python scripts/evaluate_suite.py --suite heldout-v4 --require-neural --output eval-heldout-v4-neural.json --expect-at-least 67
+          python scripts/evaluate_suite.py --suite heldout-v5 --require-neural --output eval-heldout-v5-neural.json --expect-at-least 68
       - uses: actions/upload-artifact@v4
         if: always()
         with:
