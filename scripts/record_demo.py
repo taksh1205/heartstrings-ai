@@ -4,8 +4,9 @@
 
 Everything shown is produced by the running server with a fictional archive: no mocked
 responses, overlays or edited screenshots. Requires Playwright Chromium, FFmpeg and espeak-ng.
-The voice memory is synthesised from fictional text and transcribed by the server. Photos are
-stock images (Unsplash License; COCO val2017, CC BY 4.0) standing in for family photos.
+The voice memory and Nani's spoken StoryGuide answer are synthesised from fictional text (Chromium's
+fake microphone plays the answer) and transcribed by the server. Photos are stock images (Unsplash
+License; COCO val2017, CC BY 4.0) standing in for family photos.
 """
 import argparse
 import json
@@ -21,6 +22,8 @@ from playwright.sync_api import expect, sync_playwright
 
 VOICE = ('Every Sunday she baked fresh bread for the whole street, '
          'and she always hummed old songs while she cooked.')
+# Nani answering StoryGuide herself: "my father" is *her* father.
+SPOKEN = ['My father was a school headmaster in Mysuru.', 'He taught me to love the stars.']
 MEMORIES = [
     'My grandmother Meera was born in Mysuru in 1942.',
     'Nani taught physics at a girls’ school in Mysuru for thirty years.',
@@ -42,7 +45,19 @@ def synthesize(folder):
         raise RuntimeError('espeak-ng is required to create the fictional voice memory')
     wav = Path(folder) / 'nani-sundays.wav'
     subprocess.run([engine, '-v', 'en-us', '-s', '145', '-w', str(wav), VOICE], check=True, capture_output=True)
-    return wav
+    # Nani's spoken answer, with a pause between sentences and silence after it.
+    parts = []
+    for i, sentence in enumerate(SPOKEN):
+        parts.append(Path(folder) / f'spoken-{i}.wav')
+        subprocess.run([engine, '-v', 'en-us+f2', '-s', '135', '-w', str(parts[-1]), sentence], check=True,
+                       capture_output=True)
+    answer = Path(folder) / 'nani-answer.wav'
+    inputs = sum((['-i', str(x)] for x in parts), [])
+    chain = ''.join(f'[{i}:a]apad=pad_dur=1.3[a{i}];' for i in range(len(parts)))
+    chain += ''.join(f'[a{i}]' for i in range(len(parts))) + f'concat=n={len(parts)}:v=0:a=1,apad=pad_dur=2,aresample=48000[out]'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', *inputs, '-filter_complex', chain, '-map', '[out]', str(answer)],
+                   check=True, capture_output=True)
+    return wav, answer
 
 
 def record(output, speed, photo_dir):
@@ -53,13 +68,16 @@ def record(output, speed, photo_dir):
     base = os.getenv('BASE_URL', 'http://127.0.0.1:8000').rstrip('/')
     scenes, errors = [], []
     with tempfile.TemporaryDirectory() as scratch, sync_playwright() as p:
-        voice = synthesize(scratch)
+        voice, spoken = synthesize(scratch)
         uploads = []
         for source, name in PHOTOS.items():
             target = Path(scratch) / name
             shutil.copy(Path(photo_dir) / source, target)
             uploads.append(target)
-        browser = p.chromium.launch(args=['--no-sandbox'])
+        # A fake microphone that "speaks" Nani's answer when StoryGuide starts recording.
+        browser = p.chromium.launch(args=['--no-sandbox', '--use-fake-ui-for-media-stream',
+                                          '--use-fake-device-for-media-stream',
+                                          f'--use-file-for-fake-audio-capture={spoken}%noloop'])
         context = browser.new_context(viewport={'width': 1440, 'height': 900}, device_scale_factor=1,
                                       record_video_dir=scratch, record_video_size={'width': 1440, 'height': 900})
         page = context.new_page()
@@ -154,6 +172,25 @@ def record(output, speed, photo_dir):
         page.locator('#interview').scroll_into_view_if_needed(); page.wait_for_timeout(4000)
         shot('05-storyguide', page.locator('#story-guide'))
 
+        # 4b. Nani answers for herself, out loud. StoryGuide asks her directly.
+        mark('4b Nani answers in her own voice')
+        page.get_by_role('button', name='Meera is answering').click()
+        expect(page.locator('#interview .bubble.current')).to_contain_text('you', timeout=30000)
+        page.wait_for_timeout(2500)
+        before = page.locator('#interview .bubble.current').inner_text()
+        page.get_by_role('button', name='● Record answer').click()
+        page.wait_for_timeout(int(1000 * (len(' '.join(SPOKEN)) / 11 + 3.5)))
+        page.locator('button.record').click()
+        expect(page.locator('#interview .job-progress, #interview .voice-ready').first).to_be_visible(timeout=30000)
+        expect(page.locator('#interview .voice-ready')).to_be_visible(timeout=120000)
+        page.locator('#interview .voice-ready').scroll_into_view_if_needed(); page.wait_for_timeout(3500)
+        shot('17-spoken-answer', page.locator('#interview'))
+        page.get_by_role('button', name='Save answer').click()
+        expect(page.locator('#interview .bubble.current')).not_to_have_text(before, timeout=120000)
+        page.wait_for_timeout(2500)
+        page.get_by_role('button', name='I am, about Meera').click()
+        page.wait_for_timeout(1000)
+
         # 5. Memory Vault: a voice memory (transcribed locally) and photos (indexed by CLIP).
         mark('5 Upload and process memories')
         page.locator('#share-memory').scroll_into_view_if_needed()
@@ -164,6 +201,9 @@ def record(output, speed, photo_dir):
             page.locator('#upload').set_input_files(str(photo))
             page.get_by_role('button', name='Upload to vault').click()
             expect(page.get_by_text(photo.name)).to_be_visible(timeout=60000)
+            # Photo understanding runs in the background; the vault refreshes when it is done.
+            expect(page.locator('#uploadStatus')).to_contain_text('background', timeout=30000)
+            expect(page.locator('#uploadStatus')).to_have_text('', timeout=120000)
         page.locator('#memory-vault').scroll_into_view_if_needed()
         page.locator('.media-row', has_text='nani-sundays.wav').get_by_role('button', name='Extract memories').click()
         expect(page.get_by_role('button', name='Accept into archive').first).to_be_visible(timeout=120000)
@@ -209,11 +249,16 @@ def record(output, speed, photo_dir):
         hear = page.locator('#answer .exchange').last.get_by_role('button', name='▶ Hear it')
         if hear.count():
             hear.first.click(); page.wait_for_timeout(3500)
-        ask('Show me photos of the family at the beach', 'Photos from the archive', 3, pause=4500)
+        ask("What did Meera's father do?", 'headmaster', 3, pause=1500)
+        hear = page.locator('#answer .exchange').last.get_by_role('button', name='▶ Hear it')
+        if hear.count():
+            hear.first.click(); page.wait_for_timeout(3500)
+        shot('18-her-own-voice', page.locator('#answer .exchange').last)
+        ask('Show me photos of the family at the beach', 'Photos from the archive', 4, pause=4500)
         shot('15-photo-search', page.locator('#answer .exchange').last)
         mark('9 Conflicts and unsupported questions')
-        ask('When was she born?', 'Family accounts differ', 4)
-        ask('Was Meera a film star?', 'Not in the archive', 5, pause=3000)
+        ask('When was she born?', 'Family accounts differ', 5)
+        ask('Was Meera a film star?', 'Not in the archive', 6, pause=3000)
         shot('09-memory-companion', page.locator('#ask-memories'))
 
         # 10. Publish, the memorial page the QR keepsake opens, and the QR code.
@@ -268,6 +313,8 @@ def record(output, speed, photo_dir):
         'raw_seconds': scenes[-1]['seconds'], 'speedup': speed, 'video_seconds': round(duration, 1),
         'scenes': scenes, 'page_errors': errors, 'mobile_horizontal_overflow': overflow,
         'voice_memory_text': VOICE, 'voice_memory_source': 'espeak-ng synthetic voice',
+        'spoken_answer_text': ' '.join(SPOKEN),
+        'spoken_answer_source': "espeak-ng synthetic voice played through Chromium's fake microphone",
         'photos': 'Stock images (Unsplash License; COCO val2017 CC BY 4.0) standing in for family photos',
     }
     (output / 'capture-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')

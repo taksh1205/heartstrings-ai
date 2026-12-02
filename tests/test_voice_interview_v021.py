@@ -110,3 +110,14 @@ def test_pauses_split_unpunctuated_transcripts():
     assert (born['quote'], born['locator']) == ('I was born in Lisbon in 1941', '0.00–3.00s')
     assert (work['quote'], work['locator']) == ('Later I worked as a nurse for 30 years', '4.00–7.00s')
     assert doc['body'][work['start']:work['end']] == work['quote']
+
+
+def test_unpunctuated_transcript_does_not_invent_people():
+    """'…in Mysuru He taught me' (no full stop) must not make 'Mysuru' a person, which would hide the birthplace."""
+    from memory_assistant import answer
+    docs = [{'id': 'a', 'body': 'My grandmother Meera was born in Mysuru in 1942.'},
+            {'id': 'b', 'body': 'My father was a school headmaster in Mysuru He taught me to love the stars', 'narrator': 'self'}]
+    r = answer('Where was Nani born?', docs, subject='Meera Anand', relation='Grandmother')
+    assert r['answerability'] == 'answered' and r['evidence'][0]['source_id'] == 'a'
+    r = answer("What did Meera's father do?", docs, subject='Meera Anand', relation='Grandmother')
+    assert r['evidence'][0]['source_id'] == 'b'

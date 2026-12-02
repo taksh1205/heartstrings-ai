@@ -266,6 +266,9 @@ def archive_people(docs, subject_name=None, relation=None):
             first = m.group(1)
             if first.casefold() in CAPITALIZED_NON_PERSON:
                 continue
+            if m.group(2) and m.group(2).casefold() in CAPITALIZED_NON_PERSON:
+                # "…in Mysuru He taught me": the verb belongs to the pronoun (a transcript without full stops).
+                continue
             if first.casefold() in narration.TITLES and m.group(2):
                 people[m.group(2)] += 1  # "Grandpa Hiroshi": a form of address, then the name
                 continue
