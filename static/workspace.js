@@ -187,7 +187,7 @@ function renderStory() {
         h('p', { id: 'uploadStatus', class: 'muted small', 'aria-live': 'polite' })))) : null;
   const guidePanel = s.can_contribute ? h('div', { class: 'panel', id: 'story-guide' },
     h('div', { class: 'panel-head' }, h('h2', {}, 'StoryGuide'), h('span', { class: 'muted' }, 'An interviewer that listens')),
-    h('p', { class: 'muted' }, 'StoryGuide asks about what is still missing, reads your answers into reviewable facts and asks follow-up questions. Your words are always saved exactly as written.'),
+    h('p', { class: 'muted' }, 'StoryGuide asks about what is still missing, reads your answers into reviewable facts and asks follow-up questions. Answers can be typed or spoken, by you or by them; the words are always saved exactly as given.'),
     h('div', { class: 'actions' }, button('Start / resume interview', guide), button('Review extracted facts', facts, 'secondary'),
       button('Explore memory graph', graphView, 'secondary'), button('Draft biography', bio, 'secondary')),
     h('div', { id: 'interview' }), h('div', { id: 'facts' }), h('div', { id: 'graph' }), h('div', { id: 'guide' })) : null;
@@ -428,19 +428,87 @@ function renderInterview(v, id) {
     box.replaceChildren(...content.filter(Boolean));
     return;
   }
-  const input = h('textarea', { rows: 3, placeholder: 'Answer in your own words. Full sentences are welcome.', 'aria-label': 'Interview answer' });
+  const input = h('textarea', { rows: 3, placeholder: v.speaker === 'self' ? 'Speak your answer, or type it here.' : 'Answer in your own words. Full sentences are welcome.', 'aria-label': 'Interview answer' });
+  const voice = { media: null };
+  const voiceBox = h('div', { class: 'voice-answer', 'aria-live': 'polite' });
   const buttons = [false, true].map((skip) => button(skip ? 'Skip question' : 'Save answer', () => run(async () => {
     if (!skip && !input.value.trim()) throw Error('Enter a memory or skip the question');
     buttons.forEach((b) => { b.disabled = true; });
     if (!skip) box.append(h('p', { class: 'muted thinking' }, 'StoryGuide is reading your answer…'));
     try {
-      const next = await api('/stories/' + id + '/interview', 'POST', { revision: v.revision, field: v.field, answer: skip ? '' : input.value, skip });
+      const next = await api('/stories/' + id + '/interview', 'POST', { revision: v.revision, field: v.field, answer: skip ? '' : input.value, skip,
+        voice_media: skip ? null : voice.media });
       if (current !== id) return;
       await openStory(id); renderInterview(next, id);
     } finally { buttons.forEach((b) => { b.disabled = false; }); }
   }), skip ? 'secondary' : ''));
-  content.push(input, h('div', { class: 'actions' }, buttons));
+  const recordButton = button('● Record answer', () => recordAnswer(id, v, input, voice, voiceBox, recordButton), 'record');
+  content.splice(content.length - 1, 0, speakerSwitch(v, id));
+  content.push(h('div', { class: 'actions' }, button('🔊 Read question aloud', () => speak(v.question), 'secondary small'), recordButton),
+    voiceBox, input, h('div', { class: 'actions' }, buttons));
   box.replaceChildren(...content.filter(Boolean));
+  if (v.speaker === 'self' && autoRead) speak(v.question);
+}
+
+/* ---------- spoken interviews ---------- */
+let autoRead = false;
+function speak(text) {
+  // The browser's own speech synthesis: nothing is sent anywhere.
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate = 0.9;
+  speechSynthesis.speak(u);
+}
+function speakerSwitch(v, id) {
+  const name = (state?.name || 'them').split(' ')[0];
+  const choice = (speaker, label) => h('button', { type: 'button', class: 'seg' + (v.speaker === speaker ? ' on' : ''),
+    'aria-pressed': String(v.speaker === speaker),
+    onclick: () => run(async () => {
+      if (v.speaker === speaker) return;
+      autoRead = speaker === 'self';
+      renderInterview(await api('/stories/' + id + '/interview/speaker', 'PUT', { speaker }), id);
+    }) }, label);
+  return h('div', { class: 'speaker-switch', role: 'group', 'aria-label': 'Who is answering?' },
+    h('small', { class: 'muted' }, 'Who is answering?'),
+    choice('family', 'I am, about ' + name), choice('self', name + ' is answering'));
+}
+let answerRecorder;
+function recordAnswer(id, v, input, voice, voiceBox, btn) {
+  run(async () => {
+    if (answerRecorder && answerRecorder.state === 'recording') { answerRecorder.stop(); return; }
+    if (!navigator.mediaDevices?.getUserMedia) throw Error('This browser cannot record audio.');
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const chunks = [];
+    const type = ['audio/webm;codecs=opus', 'audio/webm', 'audio/ogg', 'audio/mp4'].find((t) => window.MediaRecorder?.isTypeSupported?.(t)) || '';
+    answerRecorder = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+    const started = Date.now();
+    const timer = setInterval(() => {
+      const s = Math.round((Date.now() - started) / 1000);
+      btn.textContent = `■ Stop recording (${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')})`;
+    }, 500);
+    btn.classList.add('recording'); btn.textContent = '■ Stop recording (0:00)';
+    voiceBox.replaceChildren(h('p', { class: 'muted small' }, 'Recording… take your time. Press stop when you have finished.'));
+    answerRecorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+    answerRecorder.onstop = () => run(async () => {
+      clearInterval(timer); stream.getTracks().forEach((t) => t.stop());
+      btn.classList.remove('recording'); btn.textContent = '● Record again';
+      const blobType = (answerRecorder.mimeType || 'audio/webm').split(';')[0];
+      const audio = new Blob(chunks, { type: blobType });
+      const form = new FormData();
+      form.append('file', audio, 'answer.' + (blobType.split('/')[1] || 'webm'));
+      const playback = h('audio', { controls: true, src: URL.createObjectURL(audio) });
+      const job = await api('/stories/' + id + '/interview/voice', 'POST', form);
+      const done = await waitForJob(id, job, (j) => voiceBox.replaceChildren(progressView(j, 'Transcribing your answer on this computer')));
+      if (!done || current !== id) return;
+      voice.media = done.result.media_id;
+      input.value = done.result.transcript;
+      voiceBox.replaceChildren(h('div', { class: 'voice-ready' }, playback,
+        h('p', { class: 'small' }, 'Check the words below, then save. The recording is kept exactly as spoken, and quotes from it can be played back.')));
+      input.focus();
+    });
+    answerRecorder.start();
+  });
 }
 function facts() {
   run(async () => {

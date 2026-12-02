@@ -7,9 +7,32 @@ moments, hard times, legacy). Conflicting accounts are always asked about first.
 from intelligence import CORE, TOPICS, extract
 
 QUESTIONS = {field: spec[2] for field, spec in TOPICS.items()}
+# When the remembered person answers for themself (speaker 'self'), StoryGuide talks to them.
+SELF_QUESTIONS = {
+    'birth_year': 'What year were you born?',
+    'birthplace': 'Where were you born?',
+    'career': 'What did you do for work or study?',
+    'interest': 'What do you love doing?',
+    'family': 'Who have you shared your life with: a partner, children, close family?',
+    'education': 'Where did you go to school, and what did you learn?',
+    'places': 'Where have you lived over the years? Which place felt most like home?',
+    'personality': 'How would your family describe you to someone who never met you?',
+    'saying': 'Is there something you always say, or that your parents always said?',
+    'tradition': 'Is there a tradition or ritual you keep every week, season or year?',
+    'values': 'What do you believe in most? What matters to you?',
+    'favorites': 'What are your favourite foods, songs or places?',
+    'milestone': 'What moments in your life are you proudest of?',
+    'challenges': 'Were there hard times you lived through? How did you face them?',
+    'legacy': 'What do you hope your grandchildren and great-grandchildren remember?',
+}
+SPEAKERS = ('family', 'self')
 
 
-def plan(documents, skipped, result=None):
+def question_for(field, speaker='family'):
+    return (SELF_QUESTIONS if speaker == 'self' else QUESTIONS).get(field)
+
+
+def plan(documents, skipped, result=None, speaker='family'):
     result = extract(documents) if result is None else result
     covered = {fact['field'] for fact in result['facts'] if fact['status'] != 'rejected'}
     # A topic someone already answered in the interview is covered even if no fact was extracted.
@@ -20,10 +43,13 @@ def plan(documents, skipped, result=None):
     for conflict in result['conflicts']:
         field = conflict['field']
         if field not in skipped:
-            return {'field': field, 'question': 'Family accounts differ about their '+field.replace('_',' ')+'. What can you confirm?', 'evidence': [f['source_id'] for f in conflict['candidates']], 'complete': False}
-    for field, question in QUESTIONS.items():
+            topic = field.replace('_', ' ')
+            question = (f'The family remembers your {topic} differently. What is right?' if speaker == 'self'
+                        else f'Family accounts differ about their {topic}. What can you confirm?')
+            return {'field': field, 'question': question, 'evidence': [f['source_id'] for f in conflict['candidates']], 'complete': False}
+    for field in QUESTIONS:
         if field not in covered and field not in skipped:
-            return {'field': field, 'question': question, 'evidence': [], 'complete': False,
+            return {'field': field, 'question': question_for(field, speaker), 'evidence': [], 'complete': False,
                     'phase': 'core' if field in CORE else 'oral history'}
     return {'field': None, 'question': 'You can finish now or add another memory in the vault.', 'evidence': [], 'complete': True}
 
@@ -73,7 +99,8 @@ def model_plan(state):
     from local_models import chat_json
     if not os.getenv('HEARTSTRINGS_LOCAL_LLM_MODEL') or state['complete']:
         return state
-    if state['evidence'] or state['question'] != QUESTIONS.get(state['field']) or state['field'] not in PROMPTS:
+    if state['evidence'] or state['question'] != QUESTIONS.get(state['field']) or state['field'] not in PROMPTS \
+            or state.get('speaker') == 'self':
         return state
     choices = [state['question'], *PROMPTS[state['field']]]
     try:
@@ -130,6 +157,19 @@ FOLLOW_UPS = {
     'career': 'What is one moment from their time as {value} that they liked to tell?',
     'interest': 'Do you remember a particular day they spent on {value}?',
 }
+SELF_FOLLOW_UPS = {
+    'family': 'What is a moment with your family that you remember most clearly?',
+    'tradition': 'Who joined in, and how did it start?',
+    'saying': 'Who taught you that? Do you remember when you first heard it?',
+    'personality': 'Is there a story that shows that side of you?',
+    'places': 'What was daily life like there?',
+    'birthplace': 'What do you remember about growing up in {value}?',
+    'career': 'What is one day from your time as {value} that you still think about?',
+    'interest': 'When did you first start {value}?',
+}
+SELF_CONTEXT = (' The answer is spoken by the remembered person themself, so "I", "me" and "my" refer to them '
+                'and "my mother" is their mother. Spoken transcripts contain hesitations; copy values exactly '
+                'as they appear. Write the follow-up question to them directly, using "you".')
 
 
 def _names(text):
@@ -138,15 +178,20 @@ def _names(text):
     return {w.removesuffix("'s") for w in words if w.casefold() not in CAPITALIZED_NON_PERSON}
 
 
-def _deterministic(answer, field):
+def _deterministic(answer, field, speaker='family', subject_names=(), relation=None):
     from grounding import is_instruction
     from intelligence import extract
     if is_instruction(answer):
         return [], None
+    doc = {'id': 'answer', 'body': answer, 'interview_field': field}
+    if speaker == 'self':
+        doc['narrator'] = 'self'
+    subject = ' '.join(subject_names[:1]) or None
     facts = [{'field': f['field'], 'value': f['value'], 'certainty': 'stated', 'extractor': 'rules'}
-             for f in extract([{'id': 'answer', 'body': answer, 'interview_field': field}])['facts']]
-    first = next((f for f in facts if f['field'] in FOLLOW_UPS and f['field'] != 'birth_year'), None)
-    follow = FOLLOW_UPS[first['field']].format(value=first['value']) if first else None
+             for f in extract([doc], subject=subject, relation=relation)['facts']]
+    table = SELF_FOLLOW_UPS if speaker == 'self' else FOLLOW_UPS
+    first = next((f for f in facts if f['field'] in table and f['field'] != 'birth_year'), None)
+    follow = table[first['field']].format(value=first['value']) if first else None
     return facts, follow
 
 
@@ -178,10 +223,10 @@ def validate_understanding(value, answer, context_names):
     return facts, follow
 
 
-def understand(answer, field, history=(), subject_names=()):
+def understand(answer, field, history=(), subject_names=(), speaker='family', relation=None):
     """Structured reading of one interview answer. Returns facts with verbatim values and a follow-up."""
     import os
-    facts, follow = _deterministic(answer, field)
+    facts, follow = _deterministic(answer, field, speaker, tuple(subject_names), relation)
     result = {'facts': facts, 'follow_up': follow, 'mode': 'deterministic'}
     from grounding import is_instruction
     if not os.getenv('HEARTSTRINGS_LOCAL_LLM_MODEL') or is_instruction(answer):
@@ -189,8 +234,8 @@ def understand(answer, field, history=(), subject_names=()):
     from local_models import chat_json
     context = _names(answer) | set(subject_names) | {n for h in history for n in _names(h.get('answer'))}
     try:
-        value = chat_json(UNDERSTAND_SYSTEM, {
-            'question': QUESTIONS.get(field, 'Tell us about them.'), 'answer': answer[:2000],
+        value = chat_json(UNDERSTAND_SYSTEM + (SELF_CONTEXT if speaker == 'self' else ''), {
+            'question': question_for(field, speaker) or 'Tell us about them.', 'answer': answer[:2000],
             'earlier_answers': [h['answer'][:300] for h in history[-4:] if h.get('answer')]},
             UNDERSTAND_SCHEMA, max_tokens=160)
         model_facts, model_follow = validate_understanding(value, answer, context)

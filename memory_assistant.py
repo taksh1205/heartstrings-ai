@@ -59,7 +59,12 @@ def passages(docs):
                 if not quote.strip() or not re.search(r'\w', quote):
                     continue
                 context = CONTEXT.get(doc.get('interview_field'), '')
-                yield {**doc, 'id': f"{doc['id']}:{offset}", 'source_id': doc['id'],
+                extra = {}
+                # A spoken answer keeps its transcript timings: the quote plays its own seconds.
+                spoken = [s for s in doc.get('segments') or () if s['char_start'] < stop and s['char_end'] > offset]
+                if spoken:
+                    extra['locator'] = f"{spoken[0]['start']:.2f}–{spoken[-1]['end']:.2f}s"
+                yield {**doc, **extra, 'id': f"{doc['id']}:{offset}", 'source_id': doc['id'],
                        'body': quote, 'start': offset, 'end': stop,
                        '_search_text': f'{context} {quote}'.strip()}
 

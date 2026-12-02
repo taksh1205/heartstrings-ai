@@ -83,6 +83,14 @@ with db() as c:
 import jobs as jobqueue
 with db() as c:
     c.execute(jobqueue.SCHEMA)
+    # Who narrated a memory ('self' = the remembered person, in their own voice) and, for spoken
+    # StoryGuide answers, the recording and transcript timings that let "Hear it" play the exact words.
+    c.execute("CREATE TABLE IF NOT EXISTS memory_sources(memory TEXT PRIMARY KEY, story TEXT, narrator TEXT, media TEXT, "
+              "segments TEXT, edited INTEGER NOT NULL DEFAULT 0)")
+    if isinstance(c, PostgresConnection):
+        c.execute("ALTER TABLE interviews ADD COLUMN IF NOT EXISTS speaker TEXT NOT NULL DEFAULT 'family'")
+    elif 'speaker' not in {r[1] for r in c.execute('PRAGMA table_info(interviews)')}:
+        c.execute("ALTER TABLE interviews ADD COLUMN speaker TEXT NOT NULL DEFAULT 'family'")
 runner=jobqueue.Runner(db)
 if os.getenv('HEARTSTRINGS_PERSIST_VECTORS') == '1':
     if not os.getenv('HEARTSTRINGS_DATABASE_URL'):
@@ -289,7 +297,20 @@ def export(s:str,r:Request):
             z.writestr('story.json',json.dumps(data,indent=2));
             for f in data['media']: z.write(DATA/f['id'],'media/'+f['id'])
     return Response(b.getvalue(),media_type='application/zip',headers={'Content-Disposition':'attachment; filename=story.zip'})
-def corpus(c,s): return [dict(x) for x in c.execute("SELECT m.id,m.body,m.kind,mc.media AS media_id,mc.locator,it.field AS interview_field FROM memories m LEFT JOIN media_candidates mc ON mc.memory=m.id LEFT JOIN interview_turns it ON it.memory=m.id WHERE m.story=? AND m.approved=1 AND m.kind!='letter'",(s,))]
+MEMORY_COLUMNS=("m.id,m.body,m.kind,COALESCE(mc.media,ms.media) AS media_id,mc.locator,it.field AS interview_field,"
+                "ms.narrator,ms.segments FROM memories m LEFT JOIN media_candidates mc ON mc.memory=m.id "
+                "LEFT JOIN interview_turns it ON it.memory=m.id LEFT JOIN memory_sources ms ON ms.memory=m.id")
+def memory_docs(rows):
+    out=[]
+    for x in rows:
+        d={k:v for k,v in dict(x).items() if v is not None or k in ('media_id','locator','interview_field')}
+        if d.get('segments'): d['segments']=json.loads(d['segments'])
+        else: d.pop('segments',None)
+        if d.get('media_id') and not d.get('locator') and d.get('segments'):
+            d['locator']=f"{d['segments'][0]['start']:.2f}–{d['segments'][-1]['end']:.2f}s"
+        out.append(d)
+    return out
+def corpus(c,s): return memory_docs(c.execute(f"SELECT {MEMORY_COLUMNS} WHERE m.story=? AND m.approved=1 AND m.kind!='letter'",(s,)))
 from memory_assistant import answer as memory_answer
 
 @app.post('/api/stories/{s}/ask')
@@ -336,18 +357,33 @@ def memorial_data(s:str,r:Request):
             'WHERE mc.story=? AND m.approved=1 ORDER BY mc.media,mc.locator',(s,))]
         memories=[dict(x) for x in c.execute(
             "SELECT id,kind,body FROM memories WHERE story=? AND approved=1 AND kind!='letter'",(s,))]
+        spoken=[dict(x) for x in c.execute(
+            "SELECT ms.memory,ms.media,ms.narrator,ms.segments,m.body,it.field FROM memory_sources ms "
+            "JOIN memories m ON m.id=ms.memory LEFT JOIN interview_turns it ON it.memory=m.id "
+            "WHERE ms.story=? AND ms.media IS NOT NULL AND m.approved=1",(s,))]
+        # Recordings made for StoryGuide but never saved as an answer (a retake) stay private.
+        drafts={x[0] for x in c.execute("SELECT media FROM jobs WHERE story=? AND kind='voice_answer'",(s,))}
     bio=build_biography(docs,reviewed)
     confirmed={f['field']:f['value'] for f in reviewed['facts'] if f['status']=='confirmed'}
     timeline=build_graph(s,row['name'],reviewed['facts'],docs)['timeline']
     by_media={}
     for seg in segments: by_media.setdefault(seg['media'],[]).append({'locator':seg['locator'],'text':seg['body'],'memory':seg['memory']})
+    # Spoken StoryGuide answers: each transcript sentence plays its own seconds of the recording.
+    from interview import question_for
+    answered={}
+    for x in spoken:
+        if is_instruction(x['body']): continue
+        answered[x['media']]={'question':question_for(x['field'],x['narrator']) if x['field'] else None,'narrator':x['narrator']}
+        for g in json.loads(x['segments'] or '[]'):
+            by_media.setdefault(x['media'],[]).append({'locator':f"{g['start']:.2f}–{g['end']:.2f}s",'text':x['body'][g['char_start']:g['char_end']],'memory':x['memory']})
     transcribed={x['memory'] for x in segments}
     return {'id':s,'name':row['name'],'public':bool(row['public']),
             'born':{k:confirmed.get(k) for k in ('birth_year','birthplace')},
             'biography':bio,
             'timeline':[{'year':t['year'],'quote':t['quote'],'source_id':t['source_id']} for t in timeline],
             'photos':[dict(m,photo=pinfo.get(m['id'])) for m in media if m['mime'].startswith('image/')],
-            'voices':[dict(m,segments=by_media.get(m['id'],[])) for m in media if m['mime'].startswith(('audio/','video/'))],
+            'voices':[dict(m,segments=by_media.get(m['id'],[]),**answered.get(m['id'],{})) for m in media
+                      if m['mime'].startswith(('audio/','video/')) and (m['id'] in answered or m['id'] not in drafts)],
             # Memories containing instructions to an AI are never shown on the public page.
             'memories':[m for m in memories if m['id'] not in transcribed and m['kind']!='interview' and not is_instruction(m['body'])],
             'interview_answers':len([m for m in memories if m['kind']=='interview'])}
@@ -480,6 +516,9 @@ class InterviewTurn(BaseModel):
     field:str|None=None
     answer:str=Field(default='',max_length=20000)
     skip:bool=False
+    voice_media:str|None=Field(default=None,max_length=64)   # a recording from POST /interview/voice
+class Speaker(BaseModel):
+    speaker:str=Field(pattern='^(family|self)$')
 
 def model_facts(c,s,docs):
     """Validated StoryGuide extractions for memories in this view (verbatim values only)."""
@@ -508,11 +547,12 @@ def interview_state(c,s,u):
     row=c.execute('SELECT * FROM interviews WHERE story=? AND participant=?',(s,u)).fetchone()
     skipped=json.loads(row['skipped']) if row else []
     revision=row['revision'] if row else 0
-    docs=[dict(x) for x in c.execute("SELECT m.id,m.body,m.kind,it.field AS interview_field FROM memories m LEFT JOIN interview_turns it ON it.memory=m.id WHERE m.story=? AND m.kind!='letter' AND (m.approved=1 OR m.author=?)",(s,u))]
+    speaker=row['speaker'] if row else 'family'
+    docs=memory_docs(c.execute(f"SELECT {MEMORY_COLUMNS} WHERE m.story=? AND m.kind!='letter' AND (m.approved=1 OR m.author=?)",(s,u)))
     result=reviewed_facts(c,s,docs)
     history=[dict(x) for x in c.execute('SELECT it.revision,it.field,m.body AS answer FROM interview_turns it LEFT JOIN memories m ON m.id=it.memory WHERE it.story=? AND it.participant=? ORDER BY it.revision DESC LIMIT 50',(s,u))]
     history.reverse()
-    state=dict(plan(docs,skipped,result),revision=revision,skipped=skipped,mode='deterministic interview planner')
+    state=dict(plan(docs,skipped,result,speaker),revision=revision,skipped=skipped,speaker=speaker,mode='deterministic interview planner')
     state=enrich(state,history,result['facts'])
     latest=c.execute('SELECT revision,payload FROM interview_insights WHERE story=? AND participant=? ORDER BY revision DESC LIMIT 1',(s,u)).fetchone()
     state['understood']=None; state['follow_up']=None
@@ -532,10 +572,69 @@ def interview_get(s:str,r:Request):
     from interview import model_plan
     return model_plan(state)
 
+@app.put('/api/stories/{s}/interview/speaker')
+def interview_speaker(s:str,v:Speaker,r:Request):
+    """Who is answering: a relative ('family') or the remembered person themself ('self')."""
+    u=user(r)
+    with db() as c:
+        c.execute('BEGIN IMMEDIATE')
+        access(c,s,u,write=True)
+        c.execute("INSERT INTO interviews(story,participant,skipped,revision,speaker) VALUES(?,?,'[]',0,?) "
+                  "ON CONFLICT(story,participant) DO UPDATE SET speaker=excluded.speaker",(s,u,v.speaker))
+        state=interview_state(c,s,u)
+    from interview import model_plan
+    return model_plan(state)
+
+@app.post('/api/stories/{s}/interview/voice',status_code=202)
+async def interview_voice(s:str,r:Request,file:UploadFile=File(...)):
+    """A spoken answer: stored as an original recording, transcribed locally in the background.
+    The transcript comes back as a draft the speaker can check before saving it as the answer."""
+    import media_intelligence
+    u=user(r); mime=(file.content_type or '').split(';')[0]
+    if mime not in {'audio/webm','audio/ogg','audio/wav','audio/mpeg','audio/mp4','video/webm'}: raise HTTPException(415,'Unsupported recording')
+    reason=media_intelligence.unavailable('audio/'+mime.split('/')[1])
+    if reason: raise HTTPException(503,reason)
+    content=await file.read(25*1024*1024+1)
+    if not content: raise HTTPException(422,'Empty recording')
+    if len(content)>25*1024*1024: raise HTTPException(413,'Maximum 25 MB')
+    m=uid()
+    with db() as c:
+        c.execute('BEGIN IMMEDIATE')
+        row=access(c,s,u,write=True)
+        field=interview_state(c,s,u)['field'] or 'memory'
+        (DATA/m).write_bytes(content)
+        from intelligence import LABELS
+        name=f"StoryGuide answer – {LABELS.get(field,'memory')}.{ {'audio/webm':'webm','video/webm':'webm','audio/ogg':'ogg','audio/wav':'wav','audio/mpeg':'mp3','audio/mp4':'m4a'}[mime] }"
+        c.execute('INSERT INTO media VALUES(?,?,?,?,?,?)',(m,s,u,name,'audio/webm' if mime=='video/webm' else mime,int(row['owner']==u)))
+    return jobqueue.view(runner.enqueue(s,u,'voice_answer',media=m,payload={'field':field}))
+
+@jobqueue.handler('voice_answer')
+def voice_answer_job(job,progress):
+    import media_intelligence
+    progress(0.05,'Listening')
+    segments=media_intelligence.transcribe(DATA/job['media'],progress)
+    transcript=''; timed=[]
+    for seg in segments:
+        if transcript: transcript+=' '
+        timed.append({'start':seg['start'],'end':seg['end'],'char_start':len(transcript),'char_end':len(transcript)+len(seg['text'])})
+        transcript+=seg['text']
+    if not transcript: raise jobqueue.JobError('No speech was heard in the recording. Please try again closer to the microphone.')
+    return {'media_id':job['media'],'transcript':transcript,'segments':timed}
+
+def voice_transcript(c,s,u,media_id):
+    """The finished transcript of this person's own recorded answer, or a 4xx."""
+    f=c.execute('SELECT * FROM media WHERE story=? AND id=? AND author=?',(s,media_id,u)).fetchone()
+    if not f or not f['mime'].startswith('audio/'): raise HTTPException(404,'Recording not found')
+    job=c.execute("SELECT * FROM jobs WHERE story=? AND media=? AND kind='voice_answer' AND status='done' ORDER BY updated DESC LIMIT 1",(s,media_id)).fetchone()
+    if not job: raise HTTPException(409,'The recording is still being transcribed')
+    if c.execute('SELECT 1 FROM memory_sources WHERE media=?',(media_id,)).fetchone(): raise HTTPException(409,'This recording is already an answer')
+    return json.loads(job['result'])
+
 @app.post('/api/stories/{s}/interview')
 def interview_turn(s:str,v:InterviewTurn,r:Request):
     u=user(r)
     if v.skip == bool(v.answer.strip()): raise HTTPException(422,'Provide an answer or skip, not both')
+    if v.skip and v.voice_media: raise HTTPException(422,'A skipped question has no recording')
     # Read the current question, then understand the answer outside any write transaction:
     # a slow local model must never hold the database lock.
     with db() as c:
@@ -543,10 +642,11 @@ def interview_turn(s:str,v:InterviewTurn,r:Request):
         state=interview_state(c,s,u)
         if state['revision']!=v.revision or (v.field is not None and v.field!=state['field']): raise HTTPException(409,'Interview changed; refresh before answering')
         if state['complete']: raise HTTPException(409,'Interview complete')
+        if v.voice_media: voice_transcript(c,s,u,v.voice_media)
     insight=None
     if not v.skip:
         from interview import understand
-        insight=understand(v.answer.strip(),state['field'],state['history'],[row['name']])
+        insight=understand(v.answer.strip(),state['field'],state['history'],[row['name']],state['speaker'],row['relation'])
     with db() as c:
         c.execute('BEGIN IMMEDIATE')
         row=access(c,s,u,write=True)
@@ -556,10 +656,19 @@ def interview_turn(s:str,v:InterviewTurn,r:Request):
         skipped=state['skipped']; m=None
         if v.skip: skipped.append(state['field'])
         else:
-            m=uid()
-            c.execute('INSERT INTO memories VALUES(?,?,?,?,?,?)',(m,s,u,'interview',v.answer.strip(),int(row['owner']==u)))
+            m=uid(); answer=v.answer.strip()
+            c.execute('INSERT INTO memories VALUES(?,?,?,?,?,?)',(m,s,u,'interview',answer,int(row['owner']==u)))
             c.execute('INSERT INTO interview_insights VALUES(?,?,?,?,?)',(s,u,v.revision,m,json.dumps(insight)))
-        c.execute('INSERT INTO interviews VALUES(?,?,?,?) ON CONFLICT(story,participant) DO UPDATE SET skipped=excluded.skipped, revision=excluded.revision',(s,u,json.dumps(skipped),v.revision+1))
+            if v.voice_media or state['speaker']=='self':
+                voice=voice_transcript(c,s,u,v.voice_media) if v.voice_media else None
+                # Timings stay exact only if the words were kept as heard; a corrected transcript
+                # still links to the whole recording.
+                edited=bool(voice) and answer!=voice['transcript'].strip()
+                segments=json.dumps(voice['segments']) if voice and not edited else None
+                if voice and edited:
+                    segments=json.dumps([{'start':voice['segments'][0]['start'],'end':voice['segments'][-1]['end'],'char_start':0,'char_end':len(answer)}])
+                c.execute('INSERT INTO memory_sources VALUES(?,?,?,?,?,?)',(m,s,state['speaker'],v.voice_media,segments,int(edited)))
+        c.execute("INSERT INTO interviews(story,participant,skipped,revision,speaker) VALUES(?,?,?,?,?) ON CONFLICT(story,participant) DO UPDATE SET skipped=excluded.skipped, revision=excluded.revision",(s,u,json.dumps(skipped),v.revision+1,state['speaker']))
         c.execute('INSERT INTO interview_turns VALUES(?,?,?,?,?)',(s,u,v.revision,state['field'],m))
         updated=interview_state(c,s,u)
     from interview import model_plan

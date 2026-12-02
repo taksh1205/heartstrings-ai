@@ -88,7 +88,9 @@ function render(d) {
     d.voices.map((v) => {
       const audio = h('audio', { controls: true, preload: 'none' });
       mediaUrl(v.id).then((u) => { audio.src = u; }).catch(() => {});
-      return h('div', { class: 'voice' }, h('div', { class: 'voice-head' }, h('strong', {}, v.name), audio),
+      const title = v.question ? (v.narrator === 'self' ? 'Asked: ' : 'Family answer: ') + v.question : v.name;
+      return h('div', { class: 'voice' }, h('div', { class: 'voice-head' },
+        h('div', {}, v.narrator === 'self' ? h('span', { class: 'own-voice' }, 'Their own voice') : null, h('strong', {}, title)), audio),
         v.segments.map((s) => h('div', { class: 'segment' }, hearButton(v.id, s.locator),
           h('span', { class: 'locator' }, s.locator), h('span', {}, s.text))));
     })) : null;
